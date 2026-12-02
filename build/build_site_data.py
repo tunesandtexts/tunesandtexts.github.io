@@ -11,6 +11,8 @@ Reads only data/core/*.csv. Writes:
   appear.json    hymnal appearances  [text id, hymnal code, number, printed first line]
   hymnals.json   hymnal list
   tunenames.json Zahn no -> hymnary tune names (for 'listen / scores' links)
+  cpdl.json      text ID -> [CPDL text page, [[work, composer, catalogue no.]]] (outlinks.py, 2026-12-01)
+  tunelinks.json Zahn no -> {bwv: [[BWV, heading]], x: [[label, url]]} (outlinks.py, 2026-12-01)
   people.json    author / translator / composer index
   details/<bucket>.json   every non-empty column of each row, for the scholar view
   meta.json      counts + build date
@@ -427,6 +429,8 @@ _n_before = len(plist)
 plist, _auth_used, _auth_missing = authority.apply(plist)
 print(f'people: {_n_before} entries -> {len(plist)} after authority list ({len(_auth_used)} authority persons)')
 if _auth_missing: print('authority forms not found in index:', _auth_missing)
+import outlinks
+print('people with Wikidata links:', outlinks.people(plist))
 cnt = collections.Counter()
 for p in sorted(plist, key=lambda p: -(len(p['t']) + len(p['m']))):
     base = slug(p['name'])
@@ -525,6 +529,9 @@ def dump(name, obj, lines=False):
     return os.path.getsize(path)
 
 
+print('texts with Wikidata links:', outlinks.texts(texts))
+tunelinks = outlinks.tunes(tunenames, {tu[0] for tu in tunes})
+print('tunes with Bach settings:', sum(1 for v in tunelinks.values() if 'bwv' in v), '; tunes with Wikidata links:', sum(1 for v in tunelinks.values() if 'x' in v))
 sizes = {}
 sizes['texts.json'] = dump('texts.json', sorted(texts.values()), True)
 sizes['tunes.json'] = dump('tunes.json', tunes, True)
@@ -533,6 +540,10 @@ sizes['evidence.json'] = dump('evidence.json', ev, True)
 sizes['appear.json'] = dump('appear.json', appear, True)
 sizes['hymnals.json'] = dump('hymnals.json', hymnals, True)
 sizes['tunenames.json'] = dump('tunenames.json', tunenames)
+sizes['tunelinks.json'] = dump('tunelinks.json', tunelinks)
+cp = outlinks.cpdl()
+print('texts with CPDL settings or text page:', len(cp))
+sizes['cpdl.json'] = dump('cpdl.json', cp)
 sizes['people.json'] = dump('people.json', plist, True)
 dsz = 0
 for b, d in details.items():

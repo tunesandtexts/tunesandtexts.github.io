@@ -1,0 +1,222 @@
+text_id	qid	basis	enw	dew	daw	now	svw	cp	im
+DA-0091	Q10510319	label exact					https://sv.wikipedia.org/wiki/Guds_soldater,_rusta_eder		
+DA-0283	Q763041	label exact	https://en.wikipedia.org/wiki/Es_ist_ein_Ros_entsprungen	https://de.wikipedia.org/wiki/Es_ist_ein_Ros_entsprungen	https://da.wikipedia.org/wiki/En_rose_s%C3%A5_jeg_skyde	https://no.wikipedia.org/wiki/En_rose_er_utsprungen	https://sv.wikipedia.org/wiki/Det_%C3%A4r_en_ros_utsprungen	Es_ist_ein_Ros_entsprungen_(Michael_Praetorius)	Es_ist_ein_Ros_entsprungen_(Praetorius,_Michael)
+DA-0367	Q19372479	label exact			https://da.wikipedia.org/wiki/Den_yndigste_rose_er_funden	https://no.wikipedia.org/wiki/Den_yndigste_rose_er_funden			
+DA-0753	Q85966550	label exact			https://da.wikipedia.org/wiki/Dagen_viger_og_g%C3%A5r_bort				
+DE-00007	Q300642	label exact	https://en.wikipedia.org/wiki/A_solis_ortus_cardine	https://de.wikipedia.org/wiki/A_solis_ortus_cardine					
+DE-00063	Q1786147	label exact	https://en.wikipedia.org/wiki/Ach_Gott,_vom_Himmel_sieh_darein	https://de.wikipedia.org/wiki/Ach_Gott,_vom_Himmel_sieh_darein					
+DE-00241	Q30303950	label exact	https://en.wikipedia.org/wiki/Ach_wie_fl%C3%BCchtig,_ach_wie_nichtig						
+DE-00295	Q10405586	label exact	https://en.wikipedia.org/wiki/Allein_Gott_in_der_H%C3%B6h_sei_Ehr	https://de.wikipedia.org/wiki/Allein_Gott_in_der_H%C3%B6h_sei_Ehr			https://sv.wikipedia.org/wiki/Allena_Gud_i_himmelrik		
+DE-00382	Q482515	label exact	https://en.wikipedia.org/wiki/An_Wasserfl%C3%BCssen_Babylon	https://de.wikipedia.org/wiki/An_Wasserfl%C3%BCssen_Babylon			https://sv.wikipedia.org/wiki/Vid_%C3%A4lvarna_i_Babylon		
+DE-00467	Q31896752	label exact	https://en.wikipedia.org/wiki/Auf_meinen_lieben_Gott				https://sv.wikipedia.org/wiki/Auf_meinen_lieben_Gott		
+DE-00513	Q3615722	label prefix	https://en.wikipedia.org/wiki/Aus_tiefer_Not_schrei_ich_zu_dir	https://de.wikipedia.org/wiki/Aus_tiefer_Not_schrei_ich_zu_dir		https://no.wikipedia.org/wiki/Av_dypest_n%C3%B8d_jeg_rope_m%C3%A5	https://sv.wikipedia.org/wiki/Ur_djupen_ropar_jag_till_dig		
+DE-00520	Q685313	label exact	https://en.wikipedia.org/wiki/Ave_maris_stella	https://de.wikipedia.org/wiki/Ave_maris_stella		https://no.wikipedia.org/wiki/Ave_maris_stella	https://sv.wikipedia.org/wiki/Ave_Maris_Stella	Ave maris stella	
+DE-00541	Q814199	label exact	https://en.wikipedia.org/wiki/Befiehl_du_deine_Wege	https://de.wikipedia.org/wiki/Befiehl_du_deine_Wege		https://no.wikipedia.org/wiki/Velt_alle_dine_veie			Befiehl_du_deine_Wege_(Sothilander,_Georg_L.)
+DE-00623	Q104629010	label exact					https://sv.wikipedia.org/wiki/Christe_sann_dagsens_ljus_och_skeen		
+DE-00642	Q90003437	label exact	https://en.wikipedia.org/wiki/Lord_of_Our_Life_and_God_of_Our_Salvation						
+DE-00730	Q48989052	label prefix	https://en.wikipedia.org/wiki/Dank_sei_dir,_Vater,_f%C3%BCr_das_ewge_Leben						
+DE-00829	Q1183243	label exact		https://de.wikipedia.org/wiki/Dein_K%C3%B6nig_kommt_in_niedern_H%C3%BCllen					
+DE-00984	Q1195886	label exact	https://en.wikipedia.org/wiki/Der_Morgenstern_ist_aufgedrungen	https://de.wikipedia.org/wiki/Der_Morgenstern_ist_aufgedrungen					
+DE-01003	Q104605878	label exact					https://sv.wikipedia.org/wiki/Dagen_ifr%C3%A5n_oss_skrider		
+DE-01091	Q39056813	label prefix	https://en.wikipedia.org/wiki/Die_g%C3%BCldne_Sonne_voll_Freud_und_Wonne	https://de.wikipedia.org/wiki/Die_g%C3%BCldne_Sonne_voll_Freud_und_Wonne					
+DE-01112	Q127141086	label prefix		https://de.wikipedia.org/wiki/Die_Nacht_ist_kommen,_drin_wir_ruhen_sollen					
+DE-01157	Q1221339	label exact		https://de.wikipedia.org/wiki/Dies_ist_der_Tag,_den_Gott_gemacht					
+DE-01259	Q24906752	label exact	https://en.wikipedia.org/wiki/Du_meine_Seele_singe	https://de.wikipedia.org/wiki/Du_meine_Seele,_singe					
+DE-01298	Q1266849	label exact		https://de.wikipedia.org/wiki/Durch_Adams_Fall_ist_ganz_verderbt			https://sv.wikipedia.org/wiki/Af_Adams_fall_%C3%A4r_platt_f%C3%B6rderft		
+DE-01318	Q104709250	label prefix					https://sv.wikipedia.org/wiki/Gud!_Skynda_dig_att_fr%C3%A4lsa_mig		
+DE-01340	Q10469986	label prefix	https://en.wikipedia.org/wiki/Ein_L%C3%A4mmlein_geht_und_tr%C3%A4gt_die_Schuld				https://sv.wikipedia.org/wiki/Det_g%C3%A5r_ett_tyst_och_t%C3%A5ligt_lamm		
+DE-01429	Q1314698	label exact	https://en.wikipedia.org/wiki/Erhalt_uns,_Herr,_bei_deinem_Wort	https://de.wikipedia.org/wiki/Erhalt_uns,_Herr,_bei_deinem_Wort		https://no.wikipedia.org/wiki/Gud,_hold_oss_oppe_ved_ditt_ord	https://sv.wikipedia.org/wiki/O_Gud,_beh%C3%A5ll_oss_vid_ditt_ord		
+DE-01462	Q50839690	label exact	https://en.wikipedia.org/wiki/Erschienen_ist_der_herrlich_Tag						
+DE-01503	Q104709259	label exact					https://sv.wikipedia.org/wiki/Ett_kostligt_ting_och_gott_det_%C3%A4r		
+DE-01510	Q763041	label exact	https://en.wikipedia.org/wiki/Es_ist_ein_Ros_entsprungen	https://de.wikipedia.org/wiki/Es_ist_ein_Ros_entsprungen	https://da.wikipedia.org/wiki/En_rose_s%C3%A5_jeg_skyde	https://no.wikipedia.org/wiki/En_rose_er_utsprungen	https://sv.wikipedia.org/wiki/Det_%C3%A4r_en_ros_utsprungen	Es_ist_ein_Ros_entsprungen_(Michael_Praetorius)	Es_ist_ein_Ros_entsprungen_(Praetorius,_Michael)
+DE-01541	Q404201	label exact	https://en.wikipedia.org/wiki/Es_kommt_ein_Schiff,_geladen	https://de.wikipedia.org/wiki/Es_kommt_ein_Schiff,_geladen					
+DE-01556	Q42378030	label prefix	https://en.wikipedia.org/wiki/Es_spricht_der_Unweisen_Mund_wohl				https://sv.wikipedia.org/wiki/Then_ogudachtige_s%C3%A4ger_s%C3%A5		
+DE-01745	Q1498357	label exact	https://en.wikipedia.org/wiki/Geh_aus,_mein_Herz,_und_suche_Freud	https://de.wikipedia.org/wiki/Geh_aus,_mein_Herz,_und_suche_Freud			https://sv.wikipedia.org/wiki/I_denna_ljuva_sommartid		
+DE-01775	Q1144499	label exact	https://en.wikipedia.org/wiki/Gelobet_seist_du,_Jesu_Christ	https://de.wikipedia.org/wiki/Gelobet_seist_du,_Jesu_Christ		https://no.wikipedia.org/wiki/Du_vere_lova,_Jesus_Krist	https://sv.wikipedia.org/wiki/Dig_vare_lov,_o_Jesus_Krist		
+DE-01780	Q16838572	label exact	https://en.wikipedia.org/wiki/Gelobt_sei_Gott_im_h%C3%B6chsten_Thron	https://de.wikipedia.org/wiki/Gelobt_sei_Gott_im_h%C3%B6chsten_Thron					
+DE-01908	Q472720	label exact	https://en.wikipedia.org/wiki/Conditor_alme_siderum	https://de.wikipedia.org/wiki/Gott,_heilger_Sch%C3%B6pfer_aller_Stern					
+DE-01914	Q104658925	label prefix					https://sv.wikipedia.org/wiki/Hj%C3%A4lp_mig,_min_Gud,_min_sorg_mig_kv%C3%A4ver		
+DE-01928	Q10510255	label exact	https://en.wikipedia.org/wiki/Gott_ist_gegenw%C3%A4rtig	https://de.wikipedia.org/wiki/Gott_ist_gegenw%C3%A4rtig			https://sv.wikipedia.org/wiki/Gud_%C3%A4r_mitt_ibland_oss		
+DE-01983	Q1538888	label exact		https://de.wikipedia.org/wiki/Gott_sei_Dank_durch_alle_Welt					
+DE-02035	Q1538924	label exact		https://de.wikipedia.org/wiki/Gottes_Sohn_ist_kommen					
+DE-02069	Q66385375	label exact	https://en.wikipedia.org/wiki/Holy_God,_We_Praise_Thy_Name	https://de.wikipedia.org/wiki/Gro%C3%9Fer_Gott,_wir_loben_dich			https://sv.wikipedia.org/wiki/Gud,_v%C3%A5r_Gud,_vi_lovar_dig	Grosser_Gott,_wir_loben_dich	Großer_Gott,_wir_loben_dich_(Anonymous)
+DE-02148	Q122936316	label exact	https://en.wikipedia.org/wiki/Herr_Christ,_der_einig_Gotts_Sohn	https://de.wikipedia.org/wiki/Herr_Christ,_der_einig_Gotts_Sohn			https://sv.wikipedia.org/wiki/Kristus,_den_r%C3%A4tte_Herren		
+DE-02292	Q20204971	label exact	https://en.wikipedia.org/wiki/Herr_Jesu_Christ,_dich_zu_uns_wend	https://de.wikipedia.org/wiki/Herr_Jesu_Christ,_dich_zu_uns_wend			https://sv.wikipedia.org/wiki/O_Jesus_Krist,_dig_till_oss_v%C3%A4nd		
+DE-02355	Q19211092	label prefix	https://en.wikipedia.org/wiki/Herr,_st%C3%A4rke_mich,_dein_Leiden_zu_bedenken						
+DE-02403	Q1615177	label prefix	https://en.wikipedia.org/wiki/Herzliebster_Jesu	https://de.wikipedia.org/wiki/Herzliebster_Jesu,_was_hast_du_verbrochen			https://sv.wikipedia.org/wiki/O_Jesu_k%C3%A4r,_vad_har_v%C3%A4l_du_f%C3%B6rbrutit		
+DE-02422	Q87719516	label exact	https://en.wikipedia.org/wiki/Heut_triumphieret_Gottes_Sohn						
+DE-02553	Q15819849	label exact		https://de.wikipedia.org/wiki/Ich_bete_an_die_Macht_der_Liebe					
+DE-02567	Q61594951	label exact		https://de.wikipedia.org/wiki/Ich_bin_getauft_auf_deinen_Namen					
+DE-02674	Q10539091	label exact		https://de.wikipedia.org/wiki/Ich_habe_nun_den_Grund_gefunden			https://sv.wikipedia.org/wiki/Jag_nu_den_s%C3%A4kra_grunden_vunnit		
+DE-02725	Q18857126	label exact		https://de.wikipedia.org/wiki/Ich_ruf_zu_dir,_Herr_Jesu_Christ			https://sv.wikipedia.org/wiki/Till_dig_jag_ropar,_Herre_Krist		
+DE-02744	Q25303395	label exact	https://en.wikipedia.org/wiki/Ich_singe_dir_mit_Herz_und_Mund	https://de.wikipedia.org/wiki/Ich_singe_dir_mit_Herz_und_Mund			https://sv.wikipedia.org/wiki/Med_tacksam_r%C3%B6st_och_tacksam_sj%C3%A4l		
+DE-02775	Q104656599	label prefix					https://sv.wikipedia.org/wiki/Jag_vet_ett_blomster_sk%C3%B6nt_och_fint		
+DE-02799	Q17317904	label exact	https://en.wikipedia.org/wiki/Ich_will_dich_lieben,_meine_St%C3%A4rke	https://de.wikipedia.org/wiki/Ich_will_dich_lieben,_meine_St%C3%A4rke					
+DE-02866	Q1536801	label exact		https://de.wikipedia.org/wiki/Ihr_lieben_Christen,_freut_euch_nun					
+DE-02893	Q104605870	label exact					https://sv.wikipedia.org/wiki/Jag_l%C3%A5ter_Herrans_n%C3%A5de		
+DE-02904	Q10647807	label exact	https://en.wikipedia.org/wiki/In_dich_hab_ich_gehoffet,_Herr	https://de.wikipedia.org/wiki/In_dich_hab_ich_gehoffet,_Herr			https://sv.wikipedia.org/wiki/P%C3%A5_dig_jag_hoppas,_Herre_k%C3%A4r		
+DE-02911	Q1660736	label exact	https://en.wikipedia.org/wiki/In_dulci_jubilo	https://de.wikipedia.org/wiki/In_dulci_jubilo		https://no.wikipedia.org/wiki/In_dulci_jubilo	https://sv.wikipedia.org/wiki/In_dulci_jubilo		
+DE-02954	Q10725998	label exact		https://de.wikipedia.org/wiki/Ist_Gott_f%C3%BCr_mich,_so_trete			https://sv.wikipedia.org/wiki/%C3%84r_Gud_i_himlen_f%C3%B6r_mig		
+DE-03044	Q3716190	label exact	https://en.wikipedia.org/wiki/Jesu_dulcis_memoria	https://de.wikipedia.org/wiki/Jesu_dulcis_memoria		https://no.wikipedia.org/wiki/Jesu_dulcis_memoria			
+DE-03069	Q62056129	label exact		https://de.wikipedia.org/wiki/Jesu_Kreuz,_Leiden_und_Pein					
+DE-03143	Q111075574	label exact		https://de.wikipedia.org/wiki/Jesus_Christus_herrscht_als_K%C3%B6nig					
+DE-03148	Q18646470	label prefix	https://en.wikipedia.org/wiki/Jesus_Christus,_unser_Heiland,_der_den_Tod_%C3%BCberwand	https://de.wikipedia.org/wiki/Jesus_Christus,_unser_Heiland,_der_den_Tod_%C3%BCberwand					
+DE-03152	Q104626950	label exact					https://sv.wikipedia.org/wiki/Den_Herren_b%C3%A5ld_Guds_Faders_Son		
+DE-03240	Q19892963	label exact	https://en.wikipedia.org/wiki/Komm,_Gott_Sch%C3%B6pfer,_Heiliger_Geist					Komm, Gott Schöpfer	
+DE-03295	Q104641609	label exact					https://sv.wikipedia.org/wiki/Kommer_hit_till_mig_s%C3%A4ger_Guds_Son		
+DE-03316	Q1780309	label exact		https://de.wikipedia.org/wiki/Kommt_und_lasst_uns_Christum_ehren					
+DE-03395	Q47468170	label exact		https://de.wikipedia.org/wiki/Laus_tibi,_Christe					
+DE-03443	Q10551758	label exact	https://en.wikipedia.org/wiki/Liebster_Jesu,_wir_sind_hier				https://sv.wikipedia.org/wiki/K%C3%A4re_Jesus,_vi_%C3%A4r_h%C3%A4r		
+DE-03454	Q52911010	label exact	https://en.wikipedia.org/wiki/Lob_Gott_getrost_mit_Singen						
+DE-03466	Q17289671	label exact	https://en.wikipedia.org/wiki/Lobet_den_Herren_alle,_die_ihn_ehren	https://de.wikipedia.org/wiki/Lobet_den_Herren_alle,_die_ihn_ehren					
+DE-03507	Q15832617	label exact	https://en.wikipedia.org/wiki/Lobt_Gott,_ihr_Christen_alle_gleich	https://de.wikipedia.org/wiki/Lobt_Gott,_ihr_Christen_alle_gleich					
+DE-03524	Q1882741	label exact	https://en.wikipedia.org/wiki/Macht_hoch_die_T%C3%BCr	https://de.wikipedia.org/wiki/Macht_hoch_die_T%C3%BCr		https://no.wikipedia.org/wiki/Gj%C3%B8r_d%C3%B8ren_h%C3%B8y	https://sv.wikipedia.org/wiki/G%C3%B6r_porten_h%C3%B6g,_g%C3%B6r_d%C3%B6rren_bred	Macht hoch die Tür	Macht_hoch_die_Tür_(Anonymous)
+DE-03532	Q104631589	label exact					https://sv.wikipedia.org/wiki/Sorgen_f%C3%B6r_gl%C3%A4dien_g%C3%A5r		
+DE-03720	Q104709270	label exact					https://sv.wikipedia.org/wiki/Min_sj%C3%A4l_skall_utav_hj%C3%A4rtans_grund		
+DE-03814	Q109120712	label prefix	https://en.wikipedia.org/wiki/Mir_nach,_spricht_Christus,_unser_Held						
+DE-03843	Q27899289	label exact	https://en.wikipedia.org/wiki/Mitten_wir_im_Leben_sind	https://de.wikipedia.org/wiki/Mitten_wir_im_Leben_sind			https://sv.wikipedia.org/wiki/Vi_p%C3%A5_jorden_leva_h%C3%A4r		
+DE-03852	Q1767648	label exact	https://en.wikipedia.org/wiki/Morgenglanz_der_Ewigkeit	https://de.wikipedia.org/wiki/Morgenglanz_der_Ewigkeit					Morgenglanz_der_Ewigkeit_(Sothilander,_Georg_L.)
+DE-03854	Q20652514	label exact	https://en.wikipedia.org/wiki/Morgenstern_der_finstern_Nacht	https://de.wikipedia.org/wiki/Morgenstern_der_finstern_Nacht					
+DE-03927	Q2005040	label exact	https://en.wikipedia.org/wiki/Nun_bitten_wir_den_Heiligen_Geist	https://de.wikipedia.org/wiki/Nun_bitten_wir_den_Heiligen_Geist			https://sv.wikipedia.org/wiki/O_helge_Ande,_dig_vi_ber		
+DE-03930	Q54805481	label exact	https://en.wikipedia.org/wiki/Nun_danket_all_und_bringet_Ehr	https://de.wikipedia.org/wiki/Nun_danket_all_und_bringet_Ehr					
+DE-03931	Q2005051	label exact	https://en.wikipedia.org/wiki/Now_Thank_We_All_Our_God	https://de.wikipedia.org/wiki/Nun_danket_alle_Gott			https://sv.wikipedia.org/wiki/Nu_tacka_Gud,_allt_folk		Nun_danket_alle_Gott,_BWV_192_(Bach,_Johann_Sebastian)
+DE-03943	Q104626954	label prefix					https://sv.wikipedia.org/wiki/Nu_fr%C3%B6jdas_vi_med_gl%C3%A4dje_stor		
+DE-03985	Q55627123	label exact	https://en.wikipedia.org/wiki/Nun_jauchzt_dem_Herren,_alle_Welt	https://de.wikipedia.org/wiki/Nun_jauchzt_dem_Herren,_alle_Welt					
+DE-03986	Q2005036	label exact		https://de.wikipedia.org/wiki/Nun_jauchzet,_all_ihr_Frommen					
+DE-03990	Q690357	label exact	https://en.wikipedia.org/wiki/Nun_komm,_der_Heiden_Heiland	https://de.wikipedia.org/wiki/Nun_komm,_der_Heiden_Heiland		https://no.wikipedia.org/wiki/Folkefrelsar_til_oss_kom	https://sv.wikipedia.org/wiki/V%C3%A4rldens_Fr%C3%A4lsare_kom_h%C3%A4r		
+DE-03996	Q18452022	label exact	https://en.wikipedia.org/wiki/Nun_lasst_uns_den_Leib_begraben				https://sv.wikipedia.org/wiki/L%C3%A5t_oss_denna_kropp_begrava	Nun_lasst_uns_den_Leib_begraben	
+DE-03998	Q2005043	label exact	https://en.wikipedia.org/wiki/Nun_lasst_uns_gehn_und_treten	https://de.wikipedia.org/wiki/Nun_lasst_uns_gehn_und_treten					
+DE-04004	Q17012749	label exact	https://en.wikipedia.org/wiki/Nun_lob,_mein_Seel,_den_Herren	https://de.wikipedia.org/wiki/Nun_lob,_mein_Seel,_den_Herren			https://sv.wikipedia.org/wiki/Min_sj%C3%A4l_skall_lova_Herran		
+DE-04023	Q11618143	label exact	https://en.wikipedia.org/wiki/Nun_ruhen_alle_W%C3%A4lder	https://de.wikipedia.org/wiki/Nun_ruhen_alle_W%C3%A4lder			https://sv.wikipedia.org/wiki/Nu_vilar_folk_och_l%C3%A4nder		
+DE-04035	Q104867496	label prefix	https://en.wikipedia.org/wiki/Nun_singt_ein_neues_Lied_dem_Herren						
+DE-04093	Q61595114	label exact		https://de.wikipedia.org/wiki/O_dass_ich_tausend_Zungen_h%C3%A4tte					
+DE-04198	Q104605876	label prefix					https://sv.wikipedia.org/wiki/O_Gud!_Din_godhet_tacke_vi		
+DE-04222	Q1534665	label exact	https://en.wikipedia.org/wiki/O_Sacred_Head,_Now_Wounded	https://de.wikipedia.org/wiki/O_Haupt_voll_Blut_und_Wunden			https://sv.wikipedia.org/wiki/O_huvud,_blodigt,_s%C3%A5rat		
+DE-04263	Q104657110	label exact					https://sv.wikipedia.org/wiki/O_Herre_Gud_din_helga_Bud		
+DE-04394	Q11276318	label exact	https://en.wikipedia.org/wiki/O_Mensch,_bewein_dein_S%C3%BCnde_gro%C3%9F	https://de.wikipedia.org/wiki/O_Mensch,_bewein_dein_S%C3%BCnde_gro%C3%9F					
+DE-04421	Q111949378	label exact	https://en.wikipedia.org/wiki/O_Roma_nobilis	https://de.wikipedia.org/wiki/O_Roma_nobilis					
+DE-04491	Q2798626	label exact		https://de.wikipedia.org/wiki/O_Welt,_ich_muss_dich_lassen					
+DE-04492	Q17012758	label exact	https://en.wikipedia.org/wiki/O_Welt,_sieh_hier_dein_Leben						
+DE-04510	Q104657247	label exact					https://sv.wikipedia.org/wiki/Ack_vi_syndare_arme		
+DE-04562	Q1523292	label exact	https://en.wikipedia.org/wiki/Quem_pastores_laudavere	https://de.wikipedia.org/wiki/Quem_pastores_laudavere					
+DE-04637	Q2246860	label exact	https://en.wikipedia.org/wiki/Schm%C3%BCcke_dich,_o_liebe_Seele	https://de.wikipedia.org/wiki/Schm%C3%BCcke_dich,_o_liebe_Seele					
+DE-04646	Q43571530	label exact	https://en.wikipedia.org/wiki/Fairest_Lord_Jesus	https://de.wikipedia.org/wiki/Sch%C3%B6nster_Herr_Jesu					
+DE-04777	Q2282082	label exact	https://en.wikipedia.org/wiki/Sie_ist_mir_lieb,_die_werte_Magd	https://de.wikipedia.org/wiki/Sie_ist_mir_lieb,_die_werte_Magd					
+DE-04875	Q10688331	label exact	https://en.wikipedia.org/wiki/So_nimm_denn_meine_H%C3%A4nde	https://de.wikipedia.org/wiki/So_nimm_denn_meine_H%C3%A4nde		https://no.wikipedia.org/wiki/So_nimm_denn_meine_H%C3%A4nde	https://sv.wikipedia.org/wiki/S%C3%A5_tag_nu_mina_h%C3%A4nder	So nimm denn meine Hände (Friedrich Silcher)	So_nimm_denn_meine_Hände_(Silcher,_Friedrich)
+DE-04911	Q108732690	label exact	https://en.wikipedia.org/wiki/Sollt_ich_meinem_Gott_nicht_singen%3F	https://de.wikipedia.org/wiki/Sollt_ich_meinem_Gott_nicht_singen%3F					
+DE-04917	Q10689222	label exact					https://sv.wikipedia.org/wiki/S%C3%B6rj_f%C3%B6r_mig,_min_Fader_k%C3%A4r		
+DE-05126	Q18551141	label exact	https://en.wikipedia.org/wiki/Da_pacem_Domine	https://de.wikipedia.org/wiki/Verleih_uns_Frieden_gn%C3%A4diglich			https://sv.wikipedia.org/wiki/Giv_folken_fred,_giv_sj%C3%A4len_frid		
+DE-05167	Q1815167	label exact	https://en.wikipedia.org/wiki/Vom_Himmel_hoch,_da_komm_ich_her	https://de.wikipedia.org/wiki/Vom_Himmel_hoch,_da_komm_ich_her		https://no.wikipedia.org/wiki/Fra_himlen_h%C3%B8yt_jeg_kommer_her	https://sv.wikipedia.org/wiki/Av_himlens_h%C3%B6jd_oss_kommet_%C3%A4r	Vom_Himmel_hoch_da_komm_ich_her_(Martin_Luther)	
+DE-05168	Q2533019	label exact		https://de.wikipedia.org/wiki/Vom_Himmel_kam_der_Engel_Schar					
+DE-05214	Q18959956	label exact		https://de.wikipedia.org/wiki/Wach_auf,_wach_auf,_du_deutsches_Land					
+DE-05218	Q110150589	label exact		https://de.wikipedia.org/wiki/Wach_auf,_mein_Herz,_und_singe			https://sv.wikipedia.org/wiki/Vak_upp,_min_sj%C3%A4l,_giv_%C3%A4ra		
+DE-05250	Q25303396	label exact	https://en.wikipedia.org/wiki/Warum_sollt_ich_mich_denn_gr%C3%A4men						
+DE-05313	Q64759763	label prefix	https://en.wikipedia.org/wiki/Was_mein_Gott_will,_das_g%27scheh_allzeit	https://de.wikipedia.org/wiki/Was_mein_Gott_will,_das_g%E2%80%99scheh_allzeit					
+DE-05355	Q10433344	label exact					https://sv.wikipedia.org/wiki/Bort_med_tanken,_sorgsna_hj%C3%A4rta		
+DE-05397	Q104631378	label exact					https://sv.wikipedia.org/wiki/N%C3%A4r_tigh_g%C3%A5r_hungers_n%C3%B6dh_upp%C3%A5		
+DE-05418	Q19237868	label exact	https://en.wikipedia.org/wiki/Wenn_ich,_o_Sch%C3%B6pfer,_deine_Macht						
+DE-05491	Q951416	label exact	https://en.wikipedia.org/wiki/Wer_nur_den_lieben_Gott_l%C3%A4%C3%9Ft_walten	https://de.wikipedia.org/wiki/Wer_nur_den_lieben_Gott_l%C3%A4%C3%9Ft_walten			https://sv.wikipedia.org/wiki/Min_sj%C3%A4l,_l%C3%A5t_Gud_i_allt_f%C3%A5_r%C3%A5da	Wer_nur_den_lieben_Gott_läßt_walten	
+DE-05511	Q48723748	label exact	https://en.wikipedia.org/wiki/Wer_wei%C3%9F,_wie_nahe_mir_mein_Ende	https://de.wikipedia.org/wiki/Wer_wei%C3%9F,_wie_nahe_mir_mein_Ende					
+DE-05610	Q287208	label exact	https://en.wikipedia.org/wiki/Wie_sch%C3%B6n_leuchtet_der_Morgenstern	https://de.wikipedia.org/wiki/Wie_sch%C3%B6n_leuchtet_der_Morgenstern					
+DE-05624	Q2568149	label exact	https://en.wikipedia.org/wiki/Wie_soll_ich_dich_empfangen	https://de.wikipedia.org/wiki/Wie_soll_ich_dich_empfangen					
+DE-05710	Q51077268	label exact	https://en.wikipedia.org/wiki/Wir_wollen_alle_fr%C3%B6hlich_sein	https://de.wikipedia.org/wiki/Wir_wollen_alle_fr%C3%B6hlich_sein					
+DE-05896	Q104631418	label prefix					https://sv.wikipedia.org/wiki/Tu_ting,_o_Gudh!_bedz_jagh_af_tigh		
+DE-05915	Q97178611	label exact	https://en.wikipedia.org/wiki/O_Jesu_Christe,_wahres_Licht						
+DE-05933	Q18451059	label exact					https://sv.wikipedia.org/wiki/I_Kristi_s%C3%A5r_jag_somnar_in		
+DE-06414	Q1688381	label exact		https://de.wikipedia.org/wiki/Jesus_soll_die_Losung_sein					
+DE-06505	Q104658993	label exact					https://sv.wikipedia.org/wiki/Herre_som_ofta_n%C3%A5delig		
+DE-06506	Q104709256	label exact					https://sv.wikipedia.org/wiki/Din_%C3%B6ron,_Herre,_till_mig_b%C3%B6j		
+DE-07100	Q30592131	label exact	https://en.wikipedia.org/wiki/Es_woll_uns_Gott_gen%C3%A4dig_sein	https://de.wikipedia.org/wiki/Es_wolle_Gott_uns_gn%C3%A4dig_sein			https://sv.wikipedia.org/wiki/O_Herre_Gud,_oss_n%C3%A5dig_var		
+DE-07102	Q55201026	label exact	https://en.wikipedia.org/wiki/O_komm,_du_Geist_der_Wahrheit	https://de.wikipedia.org/wiki/O_komm,_du_Geist_der_Wahrheit					
+DE-07116	Q2008322	label exact	https://en.wikipedia.org/wiki/O_Heiland,_rei%C3%9F_die_Himmel_auf	https://de.wikipedia.org/wiki/O_Heiland,_rei%C3%9F_die_Himmel_auf					
+DE-07119	Q108557435	label exact		https://de.wikipedia.org/wiki/Die_ganze_Welt,_Herr_Jesu_Christ					
+DE-07128	Q2345586	label exact		https://de.wikipedia.org/wiki/Stern,_auf_den_ich_schaue					
+DE-07240	Q10551758	label exact	https://en.wikipedia.org/wiki/Liebster_Jesu,_wir_sind_hier				https://sv.wikipedia.org/wiki/K%C3%A4re_Jesus,_vi_%C3%A4r_h%C3%A4r		
+DE-07249	Q10647807	label exact	https://en.wikipedia.org/wiki/In_dich_hab_ich_gehoffet,_Herr	https://de.wikipedia.org/wiki/In_dich_hab_ich_gehoffet,_Herr			https://sv.wikipedia.org/wiki/P%C3%A5_dig_jag_hoppas,_Herre_k%C3%A4r		
+DE-07480	Q10551758	label prefix	https://en.wikipedia.org/wiki/Liebster_Jesu,_wir_sind_hier				https://sv.wikipedia.org/wiki/K%C3%A4re_Jesus,_vi_%C3%A4r_h%C3%A4r		
+DE-07487	Q30309453	label exact	https://en.wikipedia.org/wiki/Sonne_der_Gerechtigkeit	https://de.wikipedia.org/wiki/Sonne_der_Gerechtigkeit					
+DE-07599	Q20744313	label exact	https://en.wikipedia.org/wiki/Wei%C3%9Ft_du,_wie_viel_Sternlein_stehen	https://de.wikipedia.org/wiki/Wei%C3%9Ft_du,_wie_viel_Sternlein_stehen					
+DE-07667	Q425926	label exact		https://de.wikipedia.org/wiki/%E2%80%9ETr%C3%B6stet,_tr%C3%B6stet%E2%80%9C,_spricht_der_Herr					
+DE-07730	Q1164220	label exact	https://en.wikipedia.org/wiki/Danke_(song)	https://de.wikipedia.org/wiki/Danke_f%C3%BCr_diesen_guten_Morgen					
+DE-07732	Q10547253	label exact					https://sv.wikipedia.org/wiki/Kom,_v%C3%A4nner!_l%C3%A5t_oss_strida		
+DE-07770	Q1215056	label exact	https://en.wikipedia.org/wiki/Die_Nacht_ist_vorgedrungen	https://de.wikipedia.org/wiki/Die_Nacht_ist_vorgedrungen					
+DE-07952	Q2005051	label prefix	https://en.wikipedia.org/wiki/Now_Thank_We_All_Our_God	https://de.wikipedia.org/wiki/Nun_danket_alle_Gott			https://sv.wikipedia.org/wiki/Nu_tacka_Gud,_allt_folk		Nun_danket_alle_Gott,_BWV_192_(Bach,_Johann_Sebastian)
+DE-07964	Q1221339	label prefix		https://de.wikipedia.org/wiki/Dies_ist_der_Tag,_den_Gott_gemacht					
+DE-07977	Q48989052	label exact	https://en.wikipedia.org/wiki/Dank_sei_dir,_Vater,_f%C3%BCr_das_ewge_Leben						
+EN-00096	Q1534665	label exact	https://en.wikipedia.org/wiki/O_Sacred_Head,_Now_Wounded	https://de.wikipedia.org/wiki/O_Haupt_voll_Blut_und_Wunden			https://sv.wikipedia.org/wiki/O_huvud,_blodigt,_s%C3%A5rat		
+EN-00172	Q90003437	label exact	https://en.wikipedia.org/wiki/Lord_of_Our_Life_and_God_of_Our_Salvation						
+EN-00173	Q90003437	label prefix	https://en.wikipedia.org/wiki/Lord_of_Our_Life_and_God_of_Our_Salvation						
+EN-00233	Q3615722	label exact	https://en.wikipedia.org/wiki/Aus_tiefer_Not_schrei_ich_zu_dir	https://de.wikipedia.org/wiki/Aus_tiefer_Not_schrei_ich_zu_dir		https://no.wikipedia.org/wiki/Av_dypest_n%C3%B8d_jeg_rope_m%C3%A5	https://sv.wikipedia.org/wiki/Ur_djupen_ropar_jag_till_dig		
+EN-00335	Q1729571	hymnary text ID	https://en.wikipedia.org/wiki/Praise_to_the_Lord,_the_Almighty	https://de.wikipedia.org/wiki/Lobe_den_Herren,_den_m%C3%A4chtigen_K%C3%B6nig_der_Ehren		https://no.wikipedia.org/wiki/Lover_den_Herre	https://sv.wikipedia.org/wiki/Herren,_v%C3%A5r_Gud,_%C3%A4r_en_konung_i_makt_och_i_%C3%A4ra		
+EN-00336	Q1729571	hymnary text ID	https://en.wikipedia.org/wiki/Praise_to_the_Lord,_the_Almighty	https://de.wikipedia.org/wiki/Lobe_den_Herren,_den_m%C3%A4chtigen_K%C3%B6nig_der_Ehren		https://no.wikipedia.org/wiki/Lover_den_Herre	https://sv.wikipedia.org/wiki/Herren,_v%C3%A5r_Gud,_%C3%A4r_en_konung_i_makt_och_i_%C3%A4ra		
+EN-00337	Q2005051	label exact	https://en.wikipedia.org/wiki/Now_Thank_We_All_Our_God	https://de.wikipedia.org/wiki/Nun_danket_alle_Gott			https://sv.wikipedia.org/wiki/Nu_tacka_Gud,_allt_folk		Nun_danket_alle_Gott,_BWV_192_(Bach,_Johann_Sebastian)
+EN-00567	Q10688331	label exact	https://en.wikipedia.org/wiki/So_nimm_denn_meine_H%C3%A4nde	https://de.wikipedia.org/wiki/So_nimm_denn_meine_H%C3%A4nde		https://no.wikipedia.org/wiki/So_nimm_denn_meine_H%C3%A4nde	https://sv.wikipedia.org/wiki/S%C3%A5_tag_nu_mina_h%C3%A4nder	So nimm denn meine Hände (Friedrich Silcher)	So_nimm_denn_meine_Hände_(Silcher,_Friedrich)
+EN-02576	Q20744313	hymnary text ID	https://en.wikipedia.org/wiki/Wei%C3%9Ft_du,_wie_viel_Sternlein_stehen	https://de.wikipedia.org/wiki/Wei%C3%9Ft_du,_wie_viel_Sternlein_stehen					
+EN-03112	Q11976616	label prefix				https://no.wikipedia.org/wiki/I%E2%80%99m_a_Pilgrim			
+EN-03234	Q10605733	label prefix					https://sv.wikipedia.org/wiki/O_Jerusalem,_du_gyllne,_underbara_stad		
+EN-03556	Q89464436	label prefix					https://sv.wikipedia.org/wiki/Verka,_ty_natten_kommer		
+EN-03650	Q63759172	label exact	https://en.wikipedia.org/wiki/For_the_Lord_reigneth						
+EN-05006	Q2246860	label exact	https://en.wikipedia.org/wiki/Schm%C3%BCcke_dich,_o_liebe_Seele	https://de.wikipedia.org/wiki/Schm%C3%BCcke_dich,_o_liebe_Seele					
+EN-05007	Q11618143	label exact	https://en.wikipedia.org/wiki/Nun_ruhen_alle_W%C3%A4lder	https://de.wikipedia.org/wiki/Nun_ruhen_alle_W%C3%A4lder			https://sv.wikipedia.org/wiki/Nu_vilar_folk_och_l%C3%A4nder		
+EN-05011	Q1815167	label exact	https://en.wikipedia.org/wiki/Vom_Himmel_hoch,_da_komm_ich_her	https://de.wikipedia.org/wiki/Vom_Himmel_hoch,_da_komm_ich_her		https://no.wikipedia.org/wiki/Fra_himlen_h%C3%B8yt_jeg_kommer_her	https://sv.wikipedia.org/wiki/Av_himlens_h%C3%B6jd_oss_kommet_%C3%A4r	Vom_Himmel_hoch_da_komm_ich_her_(Martin_Luther)	
+EN-06174	Q18646470	label prefix	https://en.wikipedia.org/wiki/Jesus_Christus,_unser_Heiland,_der_den_Tod_%C3%BCberwand	https://de.wikipedia.org/wiki/Jesus_Christus,_unser_Heiland,_der_den_Tod_%C3%BCberwand					
+EN-06197	Q11281709	label exact				https://no.wikipedia.org/wiki/Jesus,_Lover_of_My_Soul	https://sv.wikipedia.org/wiki/Jesus,_du_som_%C3%A4lskar_mig		
+NO-0045	Q1815167	label exact	https://en.wikipedia.org/wiki/Vom_Himmel_hoch,_da_komm_ich_her	https://de.wikipedia.org/wiki/Vom_Himmel_hoch,_da_komm_ich_her		https://no.wikipedia.org/wiki/Fra_himlen_h%C3%B8yt_jeg_kommer_her	https://sv.wikipedia.org/wiki/Av_himlens_h%C3%B6jd_oss_kommet_%C3%A4r	Vom_Himmel_hoch_da_komm_ich_her_(Martin_Luther)	
+NO-0051	Q1882741	label prefix	https://en.wikipedia.org/wiki/Macht_hoch_die_T%C3%BCr	https://de.wikipedia.org/wiki/Macht_hoch_die_T%C3%BCr		https://no.wikipedia.org/wiki/Gj%C3%B8r_d%C3%B8ren_h%C3%B8y	https://sv.wikipedia.org/wiki/G%C3%B6r_porten_h%C3%B6g,_g%C3%B6r_d%C3%B6rren_bred	Macht hoch die Tür	Macht_hoch_die_Tür_(Anonymous)
+NO-0234	Q814199	label exact	https://en.wikipedia.org/wiki/Befiehl_du_deine_Wege	https://de.wikipedia.org/wiki/Befiehl_du_deine_Wege		https://no.wikipedia.org/wiki/Velt_alle_dine_veie			Befiehl_du_deine_Wege_(Sothilander,_Georg_L.)
+NO-0268	Q10551758	label exact	https://en.wikipedia.org/wiki/Liebster_Jesu,_wir_sind_hier				https://sv.wikipedia.org/wiki/K%C3%A4re_Jesus,_vi_%C3%A4r_h%C3%A4r		
+NO-0270	Q122936316	label exact	https://en.wikipedia.org/wiki/Herr_Christ,_der_einig_Gotts_Sohn	https://de.wikipedia.org/wiki/Herr_Christ,_der_einig_Gotts_Sohn			https://sv.wikipedia.org/wiki/Kristus,_den_r%C3%A4tte_Herren		
+NO-0274	Q10469986	label exact	https://en.wikipedia.org/wiki/Ein_L%C3%A4mmlein_geht_und_tr%C3%A4gt_die_Schuld				https://sv.wikipedia.org/wiki/Det_g%C3%A5r_ett_tyst_och_t%C3%A5ligt_lamm		
+NO-0277	Q915800	label exact	https://en.wikipedia.org/wiki/Ich_steh_an_deiner_Krippen_hier	https://de.wikipedia.org/wiki/Ich_steh_an_deiner_Krippen_hier				Ich_steh_an_deiner_Krippen_hier,_BWV_469_(Johann_Sebastian_Bach)	Ich_steh_an_deiner_Krippen_hier,_BWV_469_(Bach,_Johann_Sebastian)
+NO-0280	Q10688331	label exact	https://en.wikipedia.org/wiki/So_nimm_denn_meine_H%C3%A4nde	https://de.wikipedia.org/wiki/So_nimm_denn_meine_H%C3%A4nde		https://no.wikipedia.org/wiki/So_nimm_denn_meine_H%C3%A4nde	https://sv.wikipedia.org/wiki/S%C3%A5_tag_nu_mina_h%C3%A4nder	So nimm denn meine Hände (Friedrich Silcher)	So_nimm_denn_meine_Hände_(Silcher,_Friedrich)
+NO-0284	Q18551141	label exact	https://en.wikipedia.org/wiki/Da_pacem_Domine	https://de.wikipedia.org/wiki/Verleih_uns_Frieden_gn%C3%A4diglich			https://sv.wikipedia.org/wiki/Giv_folken_fred,_giv_sj%C3%A4len_frid		
+NO-0285	Q3317042	label exact	https://en.wikipedia.org/wiki/Mit_Fried_und_Freud_ich_fahr_dahin	https://de.wikipedia.org/wiki/Mit_Fried_und_Freud_ich_fahr_dahin		https://no.wikipedia.org/wiki/Med_fred_og_glede_lar_du_n%C3%A5_din_tjener_fare	https://sv.wikipedia.org/wiki/S%C3%A5_f%C3%A5r_jag_nu_med_frid_och_fr%C3%B6jd		
+NO-0305	Q3430672	label exact	https://en.wikipedia.org/wiki/Eg_veit_i_himmerik_ei_borg			https://no.wikipedia.org/wiki/Eg_veit_i_himmerik_ei_borg			
+NO-0309	Q1785908	label exact	https://en.wikipedia.org/wiki/Maria_durch_ein_Dornwald_ging	https://de.wikipedia.org/wiki/Maria_durch_ein_Dornwald_ging					
+SV-0008	Q104604432	label exact					https://sv.wikipedia.org/wiki/Ack,_Jesu_Krist,_mig_n%C3%A5d_bete		
+SV-0010	Q10405586	label exact	https://en.wikipedia.org/wiki/Allein_Gott_in_der_H%C3%B6h_sei_Ehr	https://de.wikipedia.org/wiki/Allein_Gott_in_der_H%C3%B6h_sei_Ehr			https://sv.wikipedia.org/wiki/Allena_Gud_i_himmelrik		
+SV-0012	Q10726012	label exact					https://sv.wikipedia.org/wiki/%C3%84r_jag_allen_en_fr%C3%A4mling_h%C3%A4r_p%C3%A5_jorden		
+SV-0022	Q18450182	label exact					https://sv.wikipedia.org/wiki/Du,_Herre,_i_din_h%C3%A4gnad_tar		
+SV-0023	Q10477248	label exact					https://sv.wikipedia.org/wiki/Du,_Herre,_ser_och_k%C3%A4nner_mig		
+SV-0025	Q123762510	label exact					https://sv.wikipedia.org/wiki/Du_som_f%C3%B6r_mig_s%C3%A5_innerlig		
+SV-0035	Q1882741	label exact	https://en.wikipedia.org/wiki/Macht_hoch_die_T%C3%BCr	https://de.wikipedia.org/wiki/Macht_hoch_die_T%C3%BCr		https://no.wikipedia.org/wiki/Gj%C3%B8r_d%C3%B8ren_h%C3%B8y	https://sv.wikipedia.org/wiki/G%C3%B6r_porten_h%C3%B6g,_g%C3%B6r_d%C3%B6rren_bred	Macht hoch die Tür	Macht_hoch_die_Tür_(Anonymous)
+SV-0038	Q118470178	label exact					https://sv.wikipedia.org/wiki/Gud,_fullkomlighetens_k%C3%A4lla		
+SV-0040	Q18450721	label exact					https://sv.wikipedia.org/wiki/Gud_l%C3%A5ter_sina_trogna_h%C3%A4r		
+SV-0043	Q10510249	label exact					https://sv.wikipedia.org/wiki/Gud_vare_tack_och_%C3%A4ra		
+SV-0044	Q10510317	label exact	https://en.wikipedia.org/wiki/O_Lamm_Gottes,_unschuldig	https://de.wikipedia.org/wiki/O_Lamm_Gottes,_unschuldig			https://sv.wikipedia.org/wiki/Guds_rena_Lamm,_oskyldig		
+SV-0045	Q118471115	label exact					https://sv.wikipedia.org/wiki/H%C3%A4r_ensam_p%C3%A5_mitt_pl%C3%A5gol%C3%A4ger		
+SV-0051	Q10527245	label prefix					https://sv.wikipedia.org/wiki/Hur_kan_och_skall_jag_dig		
+SV-0055	Q124703949	label exact					https://sv.wikipedia.org/wiki/I_Guds_f%C3%B6rsamling_Herren_Gud		
+SV-0057	Q118471085	label exact					https://sv.wikipedia.org/wiki/Jag_kommer,_Gud,_och_s%C3%B6ker_dig		
+SV-0060	Q10539158	label exact					https://sv.wikipedia.org/wiki/Jag_vill_i_denna_stund		
+SV-0064	Q10540075	label exact					https://sv.wikipedia.org/wiki/Jesus_allt_mitt_goda_%C3%A4r		
+SV-0067	Q10541013	label exact					https://sv.wikipedia.org/wiki/Ju_st%C3%B6rre_kors,_ju_b%C3%A4ttre_kristen		
+SV-0071	Q10547249	label exact					https://sv.wikipedia.org/wiki/Kom,_min_kristen,_Gud_till_%C3%A4ra		
+SV-0072	Q10572735	label exact					https://sv.wikipedia.org/wiki/L%C3%A5t_icke_det_f%C3%B6rtryta_dig		
+SV-0085	Q10586679	label exact					https://sv.wikipedia.org/wiki/Mitt_%C3%B6ga,_spar_nu_dina_t%C3%A5rar		
+SV-0086	Q124704662	label exact					https://sv.wikipedia.org/wiki/Mitt_samvet%27_ur_sin_l%C3%A5nga_dvala		
+SV-0089	Q10605760	label exact					https://sv.wikipedia.org/wiki/O_du_bittra_sorgek%C3%A4lla		
+SV-0091	Q10605706	label exact					https://sv.wikipedia.org/wiki/O_Gud,_o_Gud_s%C3%A5_from		
+SV-0092	Q10605709	label prefix					https://sv.wikipedia.org/wiki/O_Gud,_som_skiftar_allt		
+SV-0094	Q10605726	label exact					https://sv.wikipedia.org/wiki/O_Herre_Gud,_g%C3%B6r_n%C3%A5d_med_mig		
+SV-0099	Q10647787	label exact					https://sv.wikipedia.org/wiki/P%C3%A5_Gud,_och_ej_p%C3%A5_eget_r%C3%A5d		
+SV-0100	Q3317042	label exact	https://en.wikipedia.org/wiki/Mit_Fried_und_Freud_ich_fahr_dahin	https://de.wikipedia.org/wiki/Mit_Fried_und_Freud_ich_fahr_dahin		https://no.wikipedia.org/wiki/Med_fred_og_glede_lar_du_n%C3%A5_din_tjener_fare	https://sv.wikipedia.org/wiki/S%C3%A5_f%C3%A5r_jag_nu_med_frid_och_fr%C3%B6jd		
+SV-0101	Q10688294	label exact					https://sv.wikipedia.org/wiki/S%C3%A5_g%C3%A5r_en_dag_%C3%A4n_fr%C3%A5n_v%C3%A5r_tid		
+SV-0102	Q18449250	label exact					https://sv.wikipedia.org/wiki/S%C3%A4ll_%C3%A4r_den_man,_som_fruktar_Gud		
+SV-0103	Q10688450	label exact					https://sv.wikipedia.org/wiki/S%C3%A5som_hjorten_tr%C3%A4get_l%C3%A4ngtar		
+SV-0108	Q10668543	label exact					https://sv.wikipedia.org/wiki/Sion_klagar_med_stor_sm%C3%A4rta		
+SV-0112	Q18857126	label exact		https://de.wikipedia.org/wiki/Ich_ruf_zu_dir,_Herr_Jesu_Christ			https://sv.wikipedia.org/wiki/Till_dig_jag_ropar,_Herre_Krist		
+SV-0115	Q18449708	label exact					https://sv.wikipedia.org/wiki/Uti_din_n%C3%A5d,_o_Fader_blid		
+SV-0119	Q10712787	label exact					https://sv.wikipedia.org/wiki/Var_glad,_min_sj%C3%A4l,_och_fatta_mod		
+SV-0122	Q10712795	label exact					https://sv.wikipedia.org/wiki/Var_nu_redo,_sj%C3%A4l_och_tunga		
+SV-0123	Q18449884	label exact					https://sv.wikipedia.org/wiki/Ve_den,_som_s%C3%A4ger:_Gud_ej_%C3%A4r		
+SV-0130	Q763041	label exact	https://en.wikipedia.org/wiki/Es_ist_ein_Ros_entsprungen	https://de.wikipedia.org/wiki/Es_ist_ein_Ros_entsprungen	https://da.wikipedia.org/wiki/En_rose_s%C3%A5_jeg_skyde	https://no.wikipedia.org/wiki/En_rose_er_utsprungen	https://sv.wikipedia.org/wiki/Det_%C3%A4r_en_ros_utsprungen	Es_ist_ein_Ros_entsprungen_(Michael_Praetorius)	Es_ist_ein_Ros_entsprungen_(Praetorius,_Michael)
+SV-0132	Q18450590	label exact					https://sv.wikipedia.org/wiki/F%C3%B6rf%C3%A4ras_ej_du_lilla_hop		
+SV-0133	Q1759398	label exact	https://en.wikipedia.org/wiki/O_sanctissima						
+SV-0135	Q10547244	label exact	https://en.wikipedia.org/wiki/Komm,_Heiliger_Geist,_Herre_Gott	https://de.wikipedia.org/wiki/Komm,_Heiliger_Geist,_Herre_Gott			https://sv.wikipedia.org/wiki/Kom,_helge_Ande,_Herre_Gud		
+SV-0136	Q10547243	label exact					https://sv.wikipedia.org/wiki/Kom,_Helge_Ande,_till_mig_in		
+SV-0137	Q18451345	label exact					https://sv.wikipedia.org/wiki/Kom,_o_Jesu,_huru_l%C3%A4nge		
+SV-0139	Q18451059	label exact					https://sv.wikipedia.org/wiki/I_Kristi_s%C3%A5r_jag_somnar_in		
+SV-0141	Q10605708	label exact					https://sv.wikipedia.org/wiki/O_Gud,_som_h%C3%B6rer_allas_r%C3%B6st		
+SV-0145	Q10664894	label exact					https://sv.wikipedia.org/wiki/Se,_Jesus_%C3%A4r_ett_tr%C3%B6strikt_namn		
+SV-0151	Q10688301	label exact					https://sv.wikipedia.org/wiki/S%C3%A5_h%C3%B6gt_har_Gud,_oss_till_stor_fr%C3%B6jd		

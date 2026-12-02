@@ -6,6 +6,8 @@ Compiled by John Hutchins.
 
 **New in this build (2026-11-23):** `data/core/persons.csv` (authority list of 377 authors, translators and composers with dates and GND/VIAF IDs) and `data/core/text_guidance.csv` (place in the family tree, own/borrowed tunes, copyright guidance per text); German and Danish first lines spell/OCR-checked.
 
+**Update 2026-12-01 (same data, more links):** `data/core/outside_links.csv` — 2,646 links from 320 persons, 221 texts and 4 tunes to Wikidata, Wikipedia, IMSLP, CPDL, hymnary.org, Deutsche Biographie and Bach digital (persons matched by GND ID; texts by first line against Wikidata hymn items); `data/core/cpdl_settings.csv` — 1,911 choral settings and 149 text pages on the Choral Public Domain Library (CPDL) for 762 texts, matched by first line; `data/core/bach_settings.csv` — J. S. Bach's chorale settings (BWV) of 292 Zahn tunes, from bach-chorales.com; a Wikidata column in `persons.csv`.
+
 ## What this is
 A linked index of Lutheran hymn **tunes** and **texts**:
 - **9,538 tunes** — every melody in Johannes Zahn, *Die Melodien der deutschen evangelischen Kirchenlieder* (6 vols., 1889–1893), with its Zahn number, source, meter and opening notes, and a link to the scan of the tune.

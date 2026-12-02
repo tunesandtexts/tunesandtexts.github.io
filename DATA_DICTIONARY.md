@@ -1160,6 +1160,17 @@ From: Tunes_and_Texts_DATA_2026-11-23_v95.xlsx, sheet 'DE ID changes'.
 ## persons.csv (core, added 2026-11-23)
 Authority list: one row per identified author, translator or composer. **Person key** stable ID; **Preferred name** "Surname, Given"; **Name (display)**; **Born / Died** years (German National Library GND where it has the person, otherwise hymnological reference works); **Role**; **GND / GND URL / VIAF** authority-file IDs; **Texts (n) / Tunes (n)** and **Text IDs / Zahn nos.** the texts and tunes credited to the person; **Printed forms** the credits as printed in the sources that were merged into this person. 377 persons, about 83 % of author/composer credits; the rest stay as printed.
 
+## outside_links.csv (core, added 2026-12-01)
+One row per outside link. **Kind** person / text / tune; **ID** Person key, Text ID or Zahn no.; **Name or first line**; **Site** Wikidata, Wikipedia (language), IMSLP, CPDL, hymnary.org, Deutsche Biographie or Bach digital; **URL**. Persons are matched to Wikidata by their GND ID; texts by first line against Wikidata items of hymns and chorales (exact after spelling normalisation, or the start of the line where only one text matches), and English texts also by hymnary.org text ID; tunes by hymnary.org tune name. The other links are those on the Wikidata item. Built by build/outlinks.py from build/links/.
+
+## cpdl_settings.csv (core, added 2026-12-01)
+One row per CPDL page matched to one of our texts. **Text ID**, **First line**; **CPDL page** its title on cpdl.org; **Kind** *text page* (CPDL's page for the text, listing every setting) or *setting* (a score); **Composer**, **Catalogue no.** (SWV, BWV, BuxWV … where CPDL's title gives it); **URL**. Matched by first line (spelling normalised) against CPDL's list of 70,087 page titles of 2026-12-01: same line, or one is the start of the other where only one of our texts begins that way. A setting of a text may use another melody than ours. Built by build/links/cpdl_match.py and build/outlinks.py.
+
+## bach_settings.csv (core, added 2026-12-01)
+One row per chorale setting by J. S. Bach. **Zahn no.**; **BWV** (cantata/movement as 1.6; 147.6=147.10 where a movement is repeated; *deest* = not in BWV); **Chorale heading** text of the setting (stanza in brackets on the source); **Source** bach-chorales.com "Sortable Index of the Chorales by J.S. Bach", after the NBA III/2.1–2.2 commentaries. 536 settings of 292 tunes.
+
+**Wikidata** (persons.csv, added 2026-12-01): the person's Wikidata item, matched by GND ID.
+
 ## text_guidance.csv (core, added 2026-11-23)
 One row per text. **Place in family tree**: original (no original linked above it) or translation; **Original (top of tree)** the text at the top. **Original's own tune(s)**: Zahn tunes of the original that Zahn prints under the original itself (they first appeared with it). **Original's borrowed tune(s)**: tunes the original was sung to that Zahn prints under another text (an original with only "also sung to" tunes counts as borrowed). **Other melodies**: tunes linked to this text that the original does not have. **Copyright status (guidance)**: public domain (printed in a book before 1931, hymnary.org "Public Domain", or every credited person died by 1930) / likely public domain, life + 70 (every credited person died 1931–1955, no printing before 1931 found) / probably in copyright (hymnary.org © notice, or a credited person died 1956 or later or is living) / not known; **Copyright basis** the reason. Guidance from dates, not legal advice.
 

@@ -91,7 +91,7 @@
 
   function load() {
     var names = ['texts.json', 'tunes.json', 'links.json', 'evidence.json', 'appear.json', 'hymnals.json',
-      'people.json', 'tunenames.json', 'meta.json'];
+      'people.json', 'tunenames.json', 'meta.json', 'tunelinks.json', 'cpdl.json'];
     var done = 0;
     return Promise.all(names.map(function (n) {
       return getJSON(n).then(function (d) {
@@ -102,7 +102,7 @@
       });
     })).then(function (r) {
       var texts = r[0], tunes = r[1], links = r[2];
-      S.ev = r[3]; S.appear = r[4]; S.hymnals = r[5]; S.people = r[6]; S.tunenames = r[7]; S.meta = r[8];
+      S.ev = r[3]; S.appear = r[4]; S.hymnals = r[5]; S.people = r[6]; S.tunenames = r[7]; S.meta = r[8]; S.tunelinks = r[9] || {}; S.cpdl = r[10] || {};
       texts.forEach(function (t) {
         S.texts[t[0]] = t;
         t.n = norm(t[2]);
@@ -597,7 +597,7 @@
       '<div class="two"><div class="section"><h2>Family of translations <span class="count">' + treeSize + ' text' + (treeSize === 1 ? '' : 's') + '</span></h2>' +
       (treeSize === 1 ? '<p class="muted">No translation or original of this text is recorded yet.</p>' : '') +
       '<ul class="tree">' + nodeHtml(root, id, 0) + '</ul></div>' +
-      '<div class="section"><h2>Tunes</h2>' + tunesHtml + '<h2>In hymnals</h2>' + apHtml + '</div></div>' +
+      '<div class="section"><h2>Tunes</h2>' + tunesHtml + '<h2>In hymnals</h2>' + apHtml + cpdlTextHtml(id) + '</div></div>' +
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
     if (S.scholar) renderDetails(id, $('#rec'));
   }
@@ -682,12 +682,58 @@
       fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7])) + fact('First source', esc(u[8])) + fact('Year', esc(u[9])) +
       fact('Meter type', esc(u[3])) + fact('Time', esc(u[11])) + fact('Same melody as', same.map(tuneLink).join(', ')) +
       fact('Duplicate of', esc(u[17] ? 'master row ' + u[17] : '')) + '</div>' +
+      settingsHtml(no, u) +
       '<div class="section"><h2>Listen / scores</h2>' + (listen.length ? '<p class="muted">Settings of this tune or text on hymnary.org. A setting may follow a different variant than Zahn ' + esc(no) + '.</p><ul class="plain">' +
         listen.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p class="muted">No hymnary.org tune is matched to this Zahn number yet. The scan above shows the full melody.</p>') + '</div>' +
       '</div><div class="section"><h2>Texts sung to this tune <span class="count">' + ls.length + ' links</span></h2>' + (textsHtml || '<p class="muted">No text is linked to this tune.</p>') + '</div></div>' +
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
     if (u[12]) drawIncipit($('#inc'), u[12], u[10]);
     if (S.scholar) renderDetails(no, $('#rec'));
+  }
+
+  function bwvLabel(b) {
+    if (b === 'deest') return 'BWV deest';
+    var m = /^(\d+)\.0*(\d+)(.*)$/.exec(b);
+    return m ? 'BWV ' + m[1] + '/' + m[2] + m[3].replace(/=(\d+)\.0*(\d+)/, ' = ' + '$1/$2') : 'BWV ' + b;
+  }
+  var CPDL = 'https://www.cpdl.org/wiki/index.php/';
+  function cpdlUrl(t) { return CPDL + encodeURIComponent(t.replace(/ /g, '_')).replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%28/g, '(').replace(/%29/g, ')'); }
+  function cpdlWorks(ws, max) {
+    var h = '<ul class="plain">' + ws.slice(0, max).map(function (w) {
+      return '<li><a href="' + esc(cpdlUrl(w[0])) + '" rel="noopener">' + esc(w[1] || w[0]) + '</a>' + (w[2] ? ' <span class="mono">' + esc(w[2]) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+    return h + (ws.length > max ? '<p class="muted">and ' + (ws.length - max) + ' more on CPDL.</p>' : '');
+  }
+  function cpdlTextHtml(id) {
+    var c = S.cpdl[id];
+    if (!c) return '';
+    return '<h2>Choral settings (CPDL) <span class="count">' + c[1].length + '</span></h2>' +
+      (c[0] ? '<p><a href="' + esc(cpdlUrl(c[0])) + '" rel="noopener">CPDL text page “' + esc(c[0]) + '”</a> <span class="muted">(every setting of this text, with translations)</span></p>' : '') +
+      (c[1].length ? cpdlWorks(c[1], 15) + '<p class="muted">Free scores on the Choral Public Domain Library, matched by first line. A setting may use another melody than the ones listed here.</p>' : '');
+  }
+  function settingsHtml(no, u) {
+    var L = S.tunelinks[no] || {};
+    var q = (u[5] || '').replace(/[.,;:!?].*$/, '').trim();
+    var h = '<div class="section"><h2>Settings and outside links</h2>';
+    if (L.bwv) h += '<p><b>Set by J. S. Bach:</b> ' + L.bwv.map(function (b) { return '<span title="' + esc(b[1]) + '">' + esc(bwvLabel(b[0])) + '</span>'; }).join(' · ') +
+      ' <span class="muted">(<a href="https://www.bach-chorales.com/BachChoraleTable.htm" rel="noopener">bach-chorales.com</a> table, after NBA III/2)</span></p>';
+    var x = (L.x || []).slice();
+    if (q) {
+      x.push(['Search CPDL', 'https://www.cpdl.org/wiki/index.php?search=' + encodeURIComponent(q)]);
+      x.push(['Search IMSLP', 'https://imslp.org/index.php?search=' + encodeURIComponent(q)]);
+    }
+    var seen = {}, cw = [], tp = [];
+    (S.byTune[no] || []).forEach(function (l) {
+      if (l[2] !== 'own' && l[2] !== 'supp') return;
+      var c = S.cpdl[l[0]]; if (!c) return;
+      if (c[0] && tp.indexOf(c[0]) < 0) tp.push(c[0]);
+      c[1].forEach(function (w) { if (!seen[w[0]]) { seen[w[0]] = 1; cw.push(w); } });
+    });
+    if (cw.length || tp.length) h += '<p><b>Choral settings on CPDL</b> of the texts printed with this tune' + (tp.length ? ' (text page' + (tp.length > 1 ? 's' : '') + ': ' + tp.map(function (t) { return '<a href="' + esc(cpdlUrl(t)) + '" rel="noopener">' + esc(t) + '</a>'; }).join(', ') + ')' : '') + ':</p>' +
+      (cw.length ? cpdlWorks(cw, 12) + '<p class="muted">Not every setting uses this melody.</p>' : '');
+    if (x.length) h += '<div class="extlinks">' + x.map(function (l) { return '<a href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + '</a>'; }).join('') + '</div>';
+    if (q) h += '<p class="muted">The searches look for “' + esc(q) + '”; choral and organ settings there may use another variant of the tune.</p>';
+    return h + '</div>';
   }
 
   // browse tunes
@@ -769,7 +815,9 @@
     var texts = p.t.filter(T).sort(function (a, b) { var A = T(a), B = T(b); return (LORDER.indexOf(A[1]) - LORDER.indexOf(B[1])) || natcmp(A[2], B[2]); });
     var tunes = p.m.slice().sort(natcmp);
     view('<div class="crumbs"><a href="#people-' + p.letter + '">Authors</a><span>›</span></div><h1>' + esc(p.name) + '</h1>' +
+      (p.born || p.died ? '<p class="lede">' + esc((p.born || '?') + '–' + (p.died || '?')) + (p.role ? ' · ' + esc(p.role) : '') + '</p>' : '') +
       (p.variants && p.variants.length ? '<p class="variants">Also printed as: ' + p.variants.map(esc).join(' · ') + '</p>' : '') +
+      (p.x && p.x.length ? '<div class="extlinks">' + p.x.map(function (l) { return '<a href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + '</a>'; }).join('') + '</div>' : '') +
       '<div class="two"><div class="section"><h2>Texts <span class="count">' + texts.length + '</span></h2>' +
       (texts.length ? '<ul class="rows">' + texts.map(textRow).join('') + '</ul>' : '<p class="muted">None.</p>') + '</div>' +
       '<div class="section"><h2>Tunes (as composer or source) <span class="count">' + tunes.length + '</span></h2>' +

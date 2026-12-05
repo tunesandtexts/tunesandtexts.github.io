@@ -721,7 +721,7 @@
     var x = (L.x || []).slice();
     if (q) {
       x.push(['Search CPDL', 'https://www.cpdl.org/wiki/index.php?search=' + encodeURIComponent(q)]);
-      x.push(['Search IMSLP', 'https://imslp.org/index.php?search=' + encodeURIComponent(q)]);
+      x.push(['Search IMSLP', 'https://www.google.com/search?q=' + encodeURIComponent('site:imslp.org ' + q)]);
     }
     var seen = {}, cw = [], tp = [];
     (S.byTune[no] || []).forEach(function (l) {

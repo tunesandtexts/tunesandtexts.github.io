@@ -262,7 +262,7 @@
       html += '<h3>' + GROUPNAME[gi] + ' <span class="count">' + g.length + '</span></h3><ul class="rows">' +
         g.map(function (l) {
           var u = S.tunes[l[1]] || [];
-          return '<li><span class="lang tune">' + esc(u[1] || '') + '</span><div class="main">' + tuneLink(l[1]) +
+          return '<li><span class="lang tune">' + (u[1] ? 'Vol. ' + esc(u[1]) : '') + '</span><div class="main">' + tuneLink(l[1]) +
             ' <span class="first">' + esc(u[5] || '') + '</span>' + badge(l[3]) + '</div>' +
             '<div class="sub">' + esc([u[7], u[9]].filter(Boolean).join(', ')) + ' · ' + esc(REL[l[2]] || l[2]) + kindNote(l) + '</div>' +
             (S.ev[l[4]] ? '<div class="sub evidence">' + esc(S.ev[l[4]]) + '</div>' : '') + '</li>';
@@ -357,7 +357,7 @@
   }
   function tuneRow(no) {
     var u = S.tunes[no];
-    return '<li><span class="lang tune">' + esc(u[1]) + '</span><div class="main">' + tuneLink(no) + ' <span class="first">' + esc(u[5]) + '</span></div>' +
+    return '<li><span class="lang tune">Vol. ' + esc(u[1]) + '</span><div class="main">' + tuneLink(no) + ' <span class="first">' + esc(u[5]) + '</span></div>' +
       '<div class="sub">' + esc([u[7], u[9], u[4]].filter(Boolean).join(' · ')) + '</div></li>';
   }
 
@@ -557,6 +557,7 @@
     var same = flagVal(t, 'same:');
     if (same && T(same)) notes.push('<div class="notice amber">Same text as ' + textLink(same) + ' <span class="id">' + esc(same) + '</span> (another spelling or printing).</div>');
     if (hasFlag(t, 'nd')) notes.push('<div class="notice">Kept for the record: this row is not a hymn first line (an import artefact or heading).</div>');
+    if (hasFlag(t, 'weltl')) notes.push('<div class="notice">Zahn marks this as a secular song (<i>weltl.</i>) in his register.</div>');
     if (hasFlag(t, 'title')) notes.push('<div class="notice amber">A title, not a first line.</div>');
     if (hasFlag(t, 'notr')) notes.push('<div class="notice amber">Not a translation of a German text.</div>');
     if (t[6] && parent) notes.push('<div class="notice amber">The link to the original is <b>' + BADGE[t[6]] + '</b>.' +
@@ -996,7 +997,7 @@
       box.innerHTML = '<div class="section"><h2>Matching tunes <span class="count">' + fmt(r.length) + '</span></h2>' +
         (r.length ? '<ul class="rows">' + r.slice(0, lim).map(function (x, i) {
           var u = S.tunes[x[0]];
-          return '<li><span class="lang tune">' + esc(u[1]) + '</span><div class="main">' + tuneLink(x[0]) + ' <span class="first">' + esc(u[5]) + '</span>' +
+          return '<li><span class="lang tune">Vol. ' + esc(u[1]) + '</span><div class="main">' + tuneLink(x[0]) + ' <span class="first">' + esc(u[5]) + '</span>' +
             (x[1] ? ' <span class="badge n">from note ' + (x[1] + 1) + '</span>' : '') + '</div><div class="sub">' + esc([u[7], u[9], u[4]].filter(Boolean).join(' · ')) + '</div>' +
             '<div class="sub mini" id="mi' + i + '"></div></li>';
         }).join('') + '</ul>' + (r.length > lim ? '<p class="muted">First ' + lim + ' shown. Add a note to narrow the search.</p>' : '')
@@ -1042,7 +1043,7 @@
       '<h2>Copyright status</h2><p>Each text carries a copyright label, worked out from dates; it is guidance, not legal advice. <b>Public domain</b>: printed in a book before 1931 (public domain in the United States), marked Public Domain on hymnary.org, or every credited author and translator died by 1930. <b>Likely public domain (life + 70)</b>: every credited person died 1931–1955 and no printing before 1931 was found; public domain where the term is life + 70 years, but check before using it in the United States. <b>Probably in copyright</b>: hymnary.org gives a copyright notice, or a credited person died in 1956 or later or is living. <b>Not known</b>: no print date or death date to go on. A revised wording can be in copyright even when the older version is free. Death dates come from the authority list (German National Library, GND). Melodies from Zahn (1889–1893) are all public domain; harmonizations in modern hymnals may not be.</p>' +
       '<h2>Method</h2><p>Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed the open questions and decided them. Quality control: seeded random samples in 16 batches (QC #2), an automated check of every row and a 500-row random sample (QC #3: serious-error rate at most about 1 % at 95 % confidence), and a full read of the last additions.</p>' +
       '<h2>Credit and license</h2><p>Compiled by John Hutchins. <b>CC0 1.0</b> for this project\'s own contributions: IDs, links, decisions, corrections and readings. Values drawn from the listed sources remain subject to those sources\' terms; see <a href="#sources">Sources</a>. Please credit the sources you use.</p>' +
-      '<h2>How to cite</h2><p>Hutchins, John (comp.). <i>Tunes and Texts: Lutheran Hymns in German, Scandinavian and English</i>, release 0.9 (provisional, 2026-11-20). https://tunesandtexts.github.io/</p>' +
+      '<h2>How to cite</h2><p>Hutchins, John (comp.). <i>Tunes and Texts: Lutheran Hymns in German, Scandinavian and English</i>, release 0.9 (provisional, ' + esc(S.meta.built || '') + '). https://tunesandtexts.github.io/</p>' +
       '<h2>Data</h2><p>Every table is free to download: <a href="#data">CSV files and one Excel workbook</a>.</p>' +
       '<h2>Corrections</h2><p>Use <b>Suggest a correction</b> at the foot of any page: open a GitHub issue, or write to <span class="mono">' + EMAIL + '</span>.</p></div>');
   }
@@ -1078,7 +1079,7 @@
   function correctionBar() {
     var c = S.current;
     var label = c ? (c.kind === 'tune' ? 'tune ' : c.kind === 'text' ? 'text ' : c.kind === 'hymnal' ? 'hymnal ' : '') + c.id : 'this page';
-    $('#correct-slot').innerHTML = '<div class="correct-bar"><span>Something wrong on this page? Sources and readers are invited to say so.</span>' +
+    $('#correct-slot').innerHTML = '<div class="correct-bar"><span>Found a mistake on this page? Corrections from sources and readers are welcome.</span>' +
       '<button type="button" class="btn primary" id="correct">Suggest a correction to ' + esc(label) + '</button></div>';
     $('#correct').addEventListener('click', openCorrection);
   }

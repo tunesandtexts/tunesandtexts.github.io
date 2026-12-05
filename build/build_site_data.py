@@ -127,6 +127,10 @@ for r in rd('zahn_texts.csv'):
     flags = []
     if clean(r.get('First line correction (QC2 r4 2026-11-15)')).upper().startswith('NOT '):
         flags.append('nd')
+    # secular songs (2026-12-01): Zahn's '(weltl.)' is kept as a flag, not in the first line
+    if re.search(r'\(weltl[.,]\)', first) or 'Secular song' in clean(r.get('Owner review (2026-12-01)')):
+        first = re.sub(r'\s*\.?\s*\(weltl[.,]\)\s*$', '', first).rstrip(' .')
+        flags.append('weltl')
     author = clean(r.get('Author (Carver post, QC2 r5)')) or clean(r['Text author'])
     if author == '?':
         author = ''

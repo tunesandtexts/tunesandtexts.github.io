@@ -198,6 +198,10 @@ for r in rd('en_texts.csv'):
         links.append(['hymnary.org', clean(r['hymnary URL'])])
     if clean(r['Hymnoglypt post (Carver) URL']):
         links.append(['Hymnoglypt (Carver)', clean(r['Hymnoglypt post (Carver) URL'])])
+    # Free Lutheran Chorale-Book (Neuendorf): the page URL sits at the end of the credit column (2026-12-07)
+    m = re.search(r'https?://(?:www\.)?lutheranchoralebook\.com/\S+', r.get('Free Lutheran Chorale-Book (Neuendorf, 2026-11-10)', '') or '')
+    if m:
+        links.append(['Free Lutheran Chorale-Book', m.group(0).rstrip('.,;)')])
     links += julian_links(r['Julian'])
     if links:
         flags.append({'links': links})

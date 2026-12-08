@@ -295,7 +295,7 @@
       '<details class="adv" id="adv"' + (filtersOn(f) ? ' open' : '') + '><summary>Advanced search</summary><div class="adv-grid">' +
       '<div><span style="font-size:var(--t-sm);font-weight:500">Language of the text</span><div class="langs">' + FILTER_LANGS.map(function (l) {
         return '<label><input type="checkbox" name="fl" value="' + l[0] + '"' + (f.langs.indexOf(l[0]) >= 0 ? ' checked' : '') + '> ' + l[1] + '</label>'; }).join('') + '</div></div>' +
-      '<label for="f-origin">Language of the original<select id="f-origin"><option value="">Any</option>' + [['de', 'German'], ['la', 'Latin (via German)'], ['da', 'Danish'], ['no', 'Norwegian'], ['sv', 'Swedish'], ['en', 'English (no other original)'], ['cs', 'Czech'], ['fi', 'Finnish'], ['none', 'Original not identified']].map(function (o) {
+      '<label for="f-origin">Language of the original<select id="f-origin"><option value="">Any</option>' + [['de', 'German'], ['la', 'Latin (via German)'], ['da', 'Danish'], ['no', 'Norwegian'], ['sv', 'Swedish'], ['en', 'English'], ['cs', 'Czech'], ['fi', 'Finnish'], ['none', 'Unconfirmed (no earlier original found)']].map(function (o) {
         return '<option value="' + o[0] + '"' + (f.origin === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       '<div style="' + PAIR + '"><label for="f-hymnal">In hymnal<select id="f-hymnal"><option value="">Any</option>' + hs.map(function (h) {
         return '<option value="' + esc(h.code) + '"' + (f.hymnal === h.code ? ' selected' : '') + '>' + esc(h.name) + '</option>'; }).join('') + '</select></label>' +
@@ -316,12 +316,12 @@
         return '<option value="' + o[0] + '"' + (f.link === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       '<label for="f-pd">Copyright status<select id="f-pd">' + [['', 'Any (show everything)'], ['pd', 'Public domain'], ['pd+', 'Public domain or likely (life + 70)'], ['cr', 'Probably in copyright'], ['unk', 'Not known']].map(function (o) {
         return '<option value="' + o[0] + '"' + (f.pd === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
-      '<label for="f-tfrom">Tune year from<input type="text" id="f-tfrom" inputmode="numeric" value="' + esc(f.tfrom) + '" placeholder="1524"></label>' +
-      '<label for="f-tto">Tune year to<input type="text" id="f-tto" inputmode="numeric" value="' + esc(f.tto) + '" placeholder="1700"></label>' +
-      '<label for="f-from">Text year from<input type="text" id="f-from" inputmode="numeric" value="' + esc(f.from) + '" placeholder="1520"></label>' +
-      '<label for="f-to">Text year to<input type="text" id="f-to" inputmode="numeric" value="' + esc(f.to) + '" placeholder="1800"></label>' +
+      '<label for="f-tfrom">Tune year from<input type="text" id="f-tfrom" inputmode="numeric" value="' + esc(f.tfrom) + '"></label>' +
+      '<label for="f-tto">Tune year to<input type="text" id="f-tto" inputmode="numeric" value="' + esc(f.tto) + '"></label>' +
+      '<label for="f-from">Text year from<input type="text" id="f-from" inputmode="numeric" value="' + esc(f.from) + '"></label>' +
+      '<label for="f-to">Text year to<input type="text" id="f-to" inputmode="numeric" value="' + esc(f.to) + '"></label>' +
       '</div><div class="adv-actions"><button type="button" class="btn primary" id="f-apply">Apply filters</button><button type="button" class="btn" id="f-clear">Clear filters</button>' +
-      '<span class="muted" style="font-size:var(--t-sm)">Filters work with or without words in the search box, and all filters must match (AND). Tick “Exclude” to turn the hymnal or author filter round (NOT). “Has no translation by…” keeps texts none of whose translations, at any step down the family tree, credits that name: e.g. German + Originals only + Has no translation by Carver. Starting note and first notes are pitches as Zahn prints the tune, in his key, not as a modern hymnal may set it; type first notes with spaces (B A G, Bb A G, or German fis/es); the octave is ignored. “Own tune” means Zahn prints the tune under the original hymn (it first appeared with it); “only borrowed” means the original had no tune of its own: every melody it was sung to was first printed with another text; “another melody” is a tune the original does not have. Tune years narrow to those tunes. “Originals” are the hymns at the top of a family tree, whatever their tune; a text with no original linked counts as an original. The year is the date the source gives for the text (Zahn\'s earliest tune year for German texts). Copyright status is guidance from print dates and death dates, not legal advice: see <a href="#about">About</a>.</span></div></details>' +
+      '<span class="muted" style="font-size:var(--t-sm)">Filters work with or without words in the search box, and all filters must match (AND). “Language of the original” follows each text up its family tree to the text that started it, and covers that text as well as its translations; a text with no earlier original identified counts as the original itself. “Unconfirmed” keeps the families whose top text is a non-German text not yet confirmed as an original (an earlier, often German, source may still turn up). Tick “Exclude” to turn the hymnal or author filter round (NOT). “Has no translation by…” keeps texts none of whose translations, at any step down the family tree, credits that name: e.g. German + Originals only + Has no translation by Carver. Starting note and first notes are pitches as Zahn prints the tune, in his key, not as a modern hymnal may set it; type first notes with spaces (B A G, Bb A G, or German fis/es); the octave is ignored. “Own tune” means Zahn prints the tune under the original hymn (it first appeared with it); “only borrowed” means the original had no tune of its own: every melody it was sung to was first printed with another text; “another melody” is a tune the original does not have. Tune years narrow to those tunes. “Originals” are the hymns at the top of a family tree, whatever their tune; a text with no original linked counts as an original. The year is the date the source gives for the text (Zahn\'s earliest tune year for German texts). Copyright status is guidance from print dates and death dates, not legal advice: see <a href="#about">About</a>.</span></div></details>' +
       '<div id="results"></div></div>' +
       '<aside class="browse card"><div><h3>Browse tunes</h3><ul><li><a href="#tunes-az">By first line, A–Z</a></li>' +
       '<li><a href="#tunes-zahn">By Zahn number</a></li><li><a href="#tunes-meter">By meter</a></li></ul></div>' +
@@ -385,11 +385,19 @@
     }
     return '';
   }
+  // The language of the text at the top of the family tree: what started it all.
+  // A text with no earlier original identified counts as the original itself.
   function originLang(t) {
-    var r = T(rootOf(t[0]));
-    if (!t[5]) return '';
-    if (r && r[1] === 'de' && /latin|lat\./i.test(r[3] + ' ' + (r[9] || ''))) return 'la';
-    return r ? r[1] : '';
+    var r = T(rootOf(t[0])) || t;
+    if (r[1] === 'de' && /latin|lat\./i.test(r[3] + ' ' + (r[9] || ''))) return 'la';
+    return r[1];
+  }
+  // A non-German text at the top of its tree is an original only by default unless the
+  // data states it ("Danish original", not marked probable): an earlier source may yet turn up.
+  function originUnsure(r) {
+    if (!r || r[5] || r[1] === 'de') return false;
+    var b = String(r[9] || '');
+    return !(/^\s*[A-Za-z]+ original\b/.test(b) && !/^\s*[A-Za-z]+ original\s*\|\s*probable/.test(b));
   }
   function byName(id, na) {
     var t = T(id);
@@ -462,9 +470,8 @@
     if (f.langs.length && f.langs.indexOf(t[1]) < 0) return false;
     if (f.origin) {
       var o = originLang(t);
-      if (f.origin === 'none') { if (t[5] || t[1] === 'de') return false; }
-      else if (f.origin === 'en') { if (t[1] !== 'en' || t[5]) return false; }
-      else if (f.origin === 'de') { if (!(t[5] && (o === 'de' || o === 'la'))) return false; }
+      if (f.origin === 'none') { if (!originUnsure(T(rootOf(t[0])))) return false; }
+      else if (f.origin === 'de') { if (!(o === 'de' || o === 'la')) return false; }
       else if (o !== f.origin) return false;
     }
     if (f.hymnal) {
@@ -646,6 +653,8 @@
     if (hasFlag(t, 'weltl')) notes.push('<div class="notice">Zahn marks this as a secular song (<i>weltl.</i>) in his register.</div>');
     if (hasFlag(t, 'title')) notes.push('<div class="notice amber">A title, not a first line.</div>');
     if (hasFlag(t, 'notr')) notes.push('<div class="notice amber">Not a translation of a German text.</div>');
+    if (originUnsure(t)) notes.push('<div class="notice amber scholar-only">No earlier original has been identified, so this text counts as the original of its family. That status is not confirmed: an earlier (often German) source may still turn up.' +
+      (t[9] ? ' Basis: ' + esc(t[9]) : '') + '</div>');
     if (t[6] && parent) notes.push('<div class="notice amber">The link to the original is <b>' + BADGE[t[6]] + '</b>.' +
       (t[9] ? ' <span class="scholar-only">Basis: ' + esc(t[9]) + '</span>' : ' Turn on scholar view to see the evidence.') + '</div>');
     var people = S.pByText[id] || [];
@@ -807,7 +816,7 @@
     var x = (L.x || []).slice();
     if (q) {
       x.push(['Search CPDL', 'https://www.cpdl.org/wiki/index.php?search=' + encodeURIComponent(q)]);
-      x.push(['Search IMSLP', 'https://www.google.com/search?q=' + encodeURIComponent('site:imslp.org ' + q)]);
+      x.push(['Search IMSLP', 'https://imslp.org/index.php?search=' + encodeURIComponent(q)]);
     }
     var seen = {}, cw = [], tp = [];
     (S.byTune[no] || []).forEach(function (l) {

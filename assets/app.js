@@ -274,8 +274,11 @@
   // ------------------------------------------------------------------ views
   var FILTER_LANGS = [['de', 'German'], ['en', 'English'], ['da', 'Danish'], ['no', 'Norwegian'], ['nn', 'Nynorsk'], ['sv', 'Swedish'], ['fi', 'Finnish'], ['cs', 'Czech'], ['sk', 'Slovak'], ['pl', 'Polish'], ['es', 'Spanish']];
   var PDLABEL = { pd: 'Public domain', pd70: 'Likely public domain (life + 70)', cr: 'Probably in copyright', '': 'Copyright not known' };
-  function blankFilters() { return { langs: [], origin: '', hymnal: '', author: '', meter: '', tune: '', link: '', from: '', to: '', pd: '', tfrom: '', tto: '', fam: '' }; }
-  function filtersOn(f) { return f.langs.length || f.origin || f.hymnal || f.author || f.meter || f.tune || f.link || f.from || f.to || f.pd || f.tfrom || f.tto || f.fam; }
+  function blankFilters() { return { langs: [], origin: '', hymnal: '', hymnalNot: false, author: '', authorNot: false, trBy: '', trMode: 'has', start: '', notes: '', meter: '', tune: '', link: '', from: '', to: '', pd: '', tfrom: '', tto: '', fam: '' }; }
+  function filtersOn(f) { return f.langs.length || f.origin || f.hymnal || f.author || f.trBy || f.start || f.notes || f.meter || f.tune || f.link || f.from || f.to || f.pd || f.tfrom || f.tto || f.fam; }
+  var PAIR = 'display:flex;flex-direction:column;gap:6px';
+  var EXCL = 'display:flex;flex-direction:row;align-items:center;gap:6px;font-weight:400;font-size:var(--t-sm)';
+  var START_NOTES = [['', 'Any'], ['0', 'C'], ['1', 'C♯ / D♭'], ['2', 'D'], ['3', 'E♭ / D♯'], ['4', 'E'], ['5', 'F'], ['6', 'F♯ / G♭'], ['7', 'G'], ['8', 'A♭ / G♯'], ['9', 'A'], ['10', 'B♭ / A♯'], ['11', 'B']];
 
   function viewHome() {
     setTitle('');
@@ -294,12 +297,19 @@
         return '<label><input type="checkbox" name="fl" value="' + l[0] + '"' + (f.langs.indexOf(l[0]) >= 0 ? ' checked' : '') + '> ' + l[1] + '</label>'; }).join('') + '</div></div>' +
       '<label for="f-origin">Language of the original<select id="f-origin"><option value="">Any</option>' + [['de', 'German'], ['la', 'Latin (via German)'], ['da', 'Danish'], ['no', 'Norwegian'], ['sv', 'Swedish'], ['en', 'English (no other original)'], ['cs', 'Czech'], ['fi', 'Finnish'], ['none', 'Original not identified']].map(function (o) {
         return '<option value="' + o[0] + '"' + (f.origin === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
-      '<label for="f-hymnal">In hymnal<select id="f-hymnal"><option value="">Any</option>' + hs.map(function (h) {
+      '<div style="' + PAIR + '"><label for="f-hymnal">In hymnal<select id="f-hymnal"><option value="">Any</option>' + hs.map(function (h) {
         return '<option value="' + esc(h.code) + '"' + (f.hymnal === h.code ? ' selected' : '') + '>' + esc(h.name) + '</option>'; }).join('') + '</select></label>' +
-      '<label for="f-author">Author or translator<input type="text" id="f-author" value="' + esc(f.author) + '" placeholder="e.g. Gerhardt"></label>' +
+      '<label style="' + EXCL + '"><input type="checkbox" id="f-hymnal-not"' + (f.hymnalNot ? ' checked' : '') + '> Exclude: not in this hymnal</label></div>' +
+      '<div style="' + PAIR + '"><label for="f-author">Author or translator<input type="text" id="f-author" value="' + esc(f.author) + '" placeholder="e.g. Gerhardt"></label>' +
+      '<label style="' + EXCL + '"><input type="checkbox" id="f-author-not"' + (f.authorNot ? ' checked' : '') + '> Exclude: not by this name</label></div>' +
+      '<div style="' + PAIR + '"><label for="f-trmode">Translations<select id="f-trmode"><option value="has"' + (f.trMode !== 'not' ? ' selected' : '') + '>Has a translation by…</option><option value="not"' + (f.trMode === 'not' ? ' selected' : '') + '>Has no translation by…</option></select></label>' +
+      '<input type="text" id="f-trby" aria-label="Translator" value="' + esc(f.trBy) + '" placeholder="translator, e.g. Carver"></div>' +
       '<label for="f-meter">Meter<input type="text" id="f-meter" value="' + esc(f.meter) + '" placeholder="e.g. 8.7.8.7"></label>' +
       '<label for="f-tune">Tune<select id="f-tune">' + [['', 'Any'], ['yes', 'Has a Zahn tune'], ['orig', 'Original\'s melody (own or borrowed)'], ['own', 'Own tune'], ['borrowed', 'Only borrowed tunes'], ['other', 'Another melody'], ['unk', 'Tune, original unknown'], ['no', 'No tune recorded']].map(function (o) {
         return '<option value="' + o[0] + '"' + (f.tune === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+      '<label for="f-start">Tune\'s starting note (Zahn)<select id="f-start">' + START_NOTES.map(function (o) {
+        return '<option value="' + o[0] + '"' + (f.start === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+      '<label for="f-notes">Tune\'s first notes (Zahn)<input type="text" id="f-notes" value="' + esc(f.notes) + '" placeholder="e.g. B A G or Bb A G" spellcheck="false"></label>' +
       '<label for="f-fam">Place in the family tree<select id="f-fam">' + [['', 'Any'], ['orig', 'Originals only (top of the tree)'], ['origk', 'Originals that have translations'], ['tr', 'Translations only']].map(function (o) {
         return '<option value="' + o[0] + '"' + (f.fam === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       '<label for="f-link">Link to the original<select id="f-link">' + [['', 'Any'], ['sure', 'From the source (no label)'], ['p', 'Probable'], ['c', 'Check'], ['none', 'No original linked']].map(function (o) {
@@ -311,7 +321,7 @@
       '<label for="f-from">Text year from<input type="text" id="f-from" inputmode="numeric" value="' + esc(f.from) + '" placeholder="1520"></label>' +
       '<label for="f-to">Text year to<input type="text" id="f-to" inputmode="numeric" value="' + esc(f.to) + '" placeholder="1800"></label>' +
       '</div><div class="adv-actions"><button type="button" class="btn primary" id="f-apply">Apply filters</button><button type="button" class="btn" id="f-clear">Clear filters</button>' +
-      '<span class="muted" style="font-size:var(--t-sm)">Filters work with or without words in the search box, and all filters must match (AND). “Own tune” means Zahn prints the tune under the original hymn (it first appeared with it); “only borrowed” means the original had no tune of its own: every melody it was sung to was first printed with another text; “another melody” is a tune the original does not have. Tune years narrow to those tunes. “Originals” are the hymns at the top of a family tree, whatever their tune; a text with no original linked counts as an original. The year is the date the source gives for the text (Zahn\'s earliest tune year for German texts). Copyright status is guidance from print dates and death dates, not legal advice: see <a href="#about">About</a>.</span></div></details>' +
+      '<span class="muted" style="font-size:var(--t-sm)">Filters work with or without words in the search box, and all filters must match (AND). Tick “Exclude” to turn the hymnal or author filter round (NOT). “Has no translation by…” keeps texts none of whose translations, at any step down the family tree, credits that name: e.g. German + Originals only + Has no translation by Carver. Starting note and first notes are pitches as Zahn prints the tune, in his key, not as a modern hymnal may set it; type first notes with spaces (B A G, Bb A G, or German fis/es); the octave is ignored. “Own tune” means Zahn prints the tune under the original hymn (it first appeared with it); “only borrowed” means the original had no tune of its own: every melody it was sung to was first printed with another text; “another melody” is a tune the original does not have. Tune years narrow to those tunes. “Originals” are the hymns at the top of a family tree, whatever their tune; a text with no original linked counts as an original. The year is the date the source gives for the text (Zahn\'s earliest tune year for German texts). Copyright status is guidance from print dates and death dates, not legal advice: see <a href="#about">About</a>.</span></div></details>' +
       '<div id="results"></div></div>' +
       '<aside class="browse card"><div><h3>Browse tunes</h3><ul><li><a href="#tunes-az">By first line, A–Z</a></li>' +
       '<li><a href="#tunes-zahn">By Zahn number</a></li><li><a href="#tunes-meter">By meter</a></li></ul></div>' +
@@ -332,6 +342,9 @@
     function readFilters() {
       f.langs = Array.prototype.slice.call(v.querySelectorAll('input[name="fl"]:checked')).map(function (x) { return x.value; });
       f.origin = $('#f-origin', v).value; f.hymnal = $('#f-hymnal', v).value; f.author = $('#f-author', v).value.trim();
+      f.hymnalNot = $('#f-hymnal-not', v).checked; f.authorNot = $('#f-author-not', v).checked;
+      f.trMode = $('#f-trmode', v).value; f.trBy = $('#f-trby', v).value.trim();
+      f.start = $('#f-start', v).value; f.notes = $('#f-notes', v).value.trim();
       f.meter = $('#f-meter', v).value.trim(); f.tune = $('#f-tune', v).value; f.link = $('#f-link', v).value; f.fam = $('#f-fam', v).value;
       f.from = $('#f-from', v).value.trim(); f.to = $('#f-to', v).value.trim(); f.pd = $('#f-pd', v).value; f.tfrom = $('#f-tfrom', v).value.trim(); f.tto = $('#f-tto', v).value.trim();
     }
@@ -378,6 +391,73 @@
     if (r && r[1] === 'de' && /latin|lat\./i.test(r[3] + ' ' + (r[9] || ''))) return 'la';
     return r ? r[1] : '';
   }
+  function byName(id, na) {
+    var t = T(id);
+    if (!t || !na) return false;
+    if (t.na.indexOf(na) >= 0) return true;
+    return (S.pByText[id] || []).some(function (p) { return p.n.indexOf(na) >= 0; });
+  }
+  // duplicate rows and other spellings of the same text share their translations
+  var famAlias = null;
+  function aliases(id) {
+    if (!famAlias) {
+      famAlias = {};
+      S.tlist.forEach(function (t) {
+        ['dup:', 'same:'].forEach(function (p) {
+          var v = flagVal(t, p);
+          if (v) { (famAlias[v] = famAlias[v] || []).push(t[0]); (famAlias[t[0]] = famAlias[t[0]] || []).push(v); }
+        });
+      });
+    }
+    return famAlias[id] || [];
+  }
+  // true if any translation below this text (any depth) credits the name
+  function hasTrBy(id, na) {
+    var seen = {}, stack = [id].concat(aliases(id)), guard = 0;
+    stack.forEach(function (x) { seen[x] = 1; });
+    while (stack.length && guard++ < 20000) {
+      var ks = S.kids[stack.pop()] || [];
+      for (var i = 0; i < ks.length; i++) {
+        var k = ks[i];
+        if (seen[k]) continue;
+        seen[k] = 1;
+        if (byName(k, na)) return true;
+        stack.push(k);
+      }
+    }
+    return false;
+  }
+  // typed notes -> pitch classes (B, Bb, F#, fis, es; octave digits ignored)
+  function notePcs(s) {
+    var out = [];
+    String(s || '').replace(/[,;\-–]/g, ' ').split(/\s+/).forEach(function (tok) {
+      var p = /^([A-Ga-g])(#{1,2}|b{1,2}|♯|♭|is|es|s)?\d?$/.exec(tok.trim());
+      if (!p) return;
+      var acc = p[2] || '';
+      var a = (acc === 'is' || acc === '♯') ? 1 : (acc === 'es' || acc === 's' || acc === '♭') ? -1 : acc ? (acc[0] === '#' ? acc.length : -acc.length) : 0;
+      out.push(((BASE[p[1].toUpperCase()] + a) % 12 + 12) % 12);
+    });
+    return out;
+  }
+  var tunePcCache = {};
+  function tunePcs(no) {
+    if (tunePcCache[no]) return tunePcCache[no];
+    var u = S.tunes[no];
+    var r = u && u[12] ? u[12].split(/\s+/).map(midiOf).filter(function (m) { return m != null; }).map(function (m) { return ((m % 12) + 12) % 12; }) : [];
+    return (tunePcCache[no] = r);
+  }
+  function tuneNotesOk(no, f) {
+    if (!f.start && !f.notes) return true;
+    var ns = tunePcs(no);
+    if (!ns.length) return false;
+    if (f.start && ns[0] !== +f.start) return false;
+    if (f.notes) {
+      var q = notePcs(f.notes);
+      if (!q.length || q.length > ns.length) return false;
+      for (var i = 0; i < q.length; i++) if (ns[i] !== q[i]) return false;
+    }
+    return true;
+  }
   function matchFilters(t, f) {
     if (f.langs.length && f.langs.indexOf(t[1]) < 0) return false;
     if (f.origin) {
@@ -387,18 +467,23 @@
       else if (f.origin === 'de') { if (!(t[5] && (o === 'de' || o === 'la'))) return false; }
       else if (o !== f.origin) return false;
     }
-    if (f.hymnal && !(S.apByText[t[0]] || []).some(function (a) { return a[1] === f.hymnal; })) return false;
+    if (f.hymnal) {
+      var inH = (S.apByText[t[0]] || []).some(function (a) { return a[1] === f.hymnal; });
+      if (inH === !!f.hymnalNot) return false;
+    }
     if (f.author) {
-      var na = norm(f.author), ps = S.pByText[t[0]] || [];
-      if (t.na.indexOf(na) < 0 && !ps.some(function (p) { return p.n.indexOf(na) >= 0; })) return false;
+      if (byName(t[0], norm(f.author)) === !!f.authorNot) return false;
+    }
+    if (f.trBy) {
+      if (hasTrBy(t[0], norm(f.trBy)) !== (f.trMode !== 'not')) return false;
     }
     if (f.meter && String(t[4] || '').replace(/[^0-9A-Za-z]+/g, '.').indexOf(f.meter.replace(/[^0-9A-Za-z]+/g, '.')) !== 0) return false;
-    if (f.tune || f.tfrom || f.tto) {
+    if (f.tune || f.tfrom || f.tto || f.start || f.notes) {
       var sp = tuneSplit(t[0]);
       if (f.tune === 'unk' && sp.known) return false;
       var pool = f.tune === 'own' ? sp.own : f.tune === 'borrowed' ? (sp.own.length ? [] : sp.borrowed) : f.tune === 'orig' ? sp.orig.filter(function (n) { return sp.all.indexOf(n) >= 0; }) : f.tune === 'other' ? (sp.known ? sp.other : []) : sp.all;
       if (f.tune === 'no') { if (sp.all.length) return false; }
-      else if (!pool.some(function (n) { return tuneYearOk(n, f); })) return false;
+      else if (!pool.some(function (n) { return tuneYearOk(n, f) && tuneNotesOk(n, f); })) return false;
     }
     if (f.fam) {
       if (f.fam === 'tr' && !t[5]) return false;
@@ -512,6 +597,7 @@
         'Link to original': t[5] ? (BADGE[t[6]] || 'from the source') : '',
         'Original (root) ID': o ? o[0] : '', 'Original (root) first line': o ? o[2] : '', 'Original language': o ? (LANGS[o[1]] || o[1]) : '',
         'Zahn tunes': tunes.join(' '),
+        'First notes of first tune (Zahn)': tunes.length && S.tunes[tunes[0]] ? (S.tunes[tunes[0]][12] || '') : '',
         'Original\'s melodies': (function () { var sp = tuneSplit(id); return sp.orig.filter(function (n) { return sp.all.indexOf(n) >= 0; }).join(' '); })(),
         'Own tune': (function () { return tuneSplit(id).own.join(' '); })(),
         'Borrowed tunes': (function () { return tuneSplit(id).borrowed.join(' '); })(),

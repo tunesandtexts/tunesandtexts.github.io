@@ -23,6 +23,12 @@ def apply(people):
     for key, name, b, d, role, forms in P:
         for f in forms:
             form2key[fold(f)] = key
+    # 2026-12-14: credits filled with full names (DATA v186–v190) now give index forms like 'Decius, Nicolaus';
+    # the preferred name itself, and two spellings, also count as forms of the person.
+    for key, name, b, d, role, forms in P:
+        form2key.setdefault(fold(re.sub(r' \(.*\)$', '', name)), key)
+    for f, key in (('Decius, Nicolaus', 'decius'), ('Flittner, Johann', 'flitner')):
+        form2key.setdefault(fold(f), key)
     by_key, out, used = {}, [], set()
     for p in people:
         k = form2key.get(fold(p['sort']))

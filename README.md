@@ -1,10 +1,14 @@
 # Tunes and Texts: Lutheran Hymns in German, Scandinavian and English
 
-Release 0.9, provisional and under review: built 2026-12-04 from the working database DATA v98, Zahn master v17 and Zahn texts and links v13. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
+Release 0.9, provisional and under review: built 2026-12-14 from the working database DATA v194, Zahn master v17 and Zahn texts and links v18. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
 
 Compiled by John Hutchins.
 
 ## Recent changes
+- **2026-12-14 (DATA v194):** links to the page in a public-domain scan for 1,211 rows of six Danish and Norwegian books: Pontoppidan 1740, Breitendich 1764, Guldberg 1779, Belsheim 1876, Foltmar 1785 and Kingo's hymnal (column 'Scan page (link, 2026-12-14)'). The scans are on archive.org, nb.no and Google Books, and each page rule was checked on the page images. `data/sources/songbook_links.csv` lists the 78 hymnals and chorale books our tables cite: full title, public-domain status, scan, how its page links work, and whether it can be a source of settings (only public-domain books that print music). Tune pages now link to the page of Breitendich (1764) or Foltmar (1785) that prints the tune.
+- **2026-12-14 (DATA v191–v193):** Den Danske Salmebog (1953) matched to 721 Danish rows (credit line and melody heading); 36 duplicate Danish rows merged; 259 rows dated earlier from its credits.
+- **2026-12-08 to 12-12 (DATA v99–v190, Zahn texts v18):** Danish, Norwegian and Swedish texts grew from 1,106 to 3,025 rows (Swedish hymnals of 1695 and 1819, the Danish Reformation hymnals, Norwegian-American and Danish-American hymnals), and other-language texts from 475 to 1,783 (Finnish hymnals of 1701 and 1886, Icelandic). Every text now has its earliest known year, with what kind of year it is and its source. German texts were checked against Fischer's Kirchenlieder-Lexicon, Fischer–Tümpel, Wackernagel, Koch and König (1738).
+- **2026-12-12, charts:** a new Charts page (how hymns moved between languages, who translated whom, translation coverage by German author, a map of where the tunes were first printed, the meter landscape, which hymnals share which hymns, the most printed hymns); a "Life in print" chart on tune pages, and "In the hymnals, over time" and "A hymn's journey" on hymn pages. Drawn in the browser from the site data and `site-data/viz.json` (`build/viz/viz_data.py`); D3 and the map outlines are in `assets/vendor/`.
 - **2026-12-04 (DATA v98):** accents restored on 234 Czech first lines, which came from hymnary.org without diacritics; 21 lines that were misread in that source are marked for checking against the print.
 - **2026-12-01 (DATA v97, Zahn master v17, Zahn texts v13):** 3 cut-off first lines of Matthew Carver's translations completed; 2 titles from Julian marked as duplicates; a German line taken out of the English list; headings for 16 Zahn tunes as Zahn prints them; notes in brackets moved out of 191 first lines (Zahn's *weltl.* is now a secular-song mark).
 - **2026-12-01, links out:** `data/core/outside_links.csv` (2,646 links from 320 people, 221 texts and 4 tunes to Wikidata, Wikipedia, IMSLP, CPDL, hymnary.org, Deutsche Biographie and Bach digital); `data/core/cpdl_settings.csv` (1,911 choral settings and 149 text pages on the Choral Public Domain Library, for 762 texts); `data/core/bach_settings.csv` (J. S. Bach's settings of 292 Zahn tunes, from bach-chorales.com); a Wikidata column in `persons.csv`.
@@ -15,10 +19,10 @@ Every version of the working database is listed in `CHANGELOG.md`.
 ## What this is
 A linked index of Lutheran hymn **tunes** and **texts**:
 - **9,538 tunes** — every melody in Johannes Zahn, *Die Melodien der deutschen evangelischen Kirchenlieder* (6 vols., 1889–1893), with its Zahn number, source, meter and opening notes, and a link to the scan of the tune.
-- **German texts** — 5,897 from Zahn's text register (DE-00001…DE-05897) and 2,066 added by this project (DE-05898…DE-07977; 33 of them are marked DUPLICATE of a Zahn text and kept only for the record), each with the tunes it is sung to (11,789 text–tune links from Zahn).
-- **7,388 English texts** (first lines), 6,229 linked to the German (or Latin) text they translate, and to Zahn tunes (3,914 English–tune links).
-- **1,106 Danish, Norwegian and Swedish texts**, linked to their German originals and to Zahn tunes (1,003 links), including the whole of Pontoppidan's *Den nye Psalme-Bog* (1740) checked against Breitendich's melody book (1764).
-- **475 Finnish, Czech, Slovak, Polish and Spanish texts**: Finnish translations from the Finnish hymnal of 1986 (FI-, 169), biblical-Czech translations of the Tranoscius tradition from the Cithara Sanctorum (CS-, 236) and their modern Slovak forms from the Evanjelický spevník (SK-, 58), and a few Polish (PL-, 10) and Spanish (ES-, 2) translations found among hymnary.org's records of German hymns, with 361 links to Zahn tunes — 63 of them the melody Finland sang, chosen with Zahn's citations of the Finnish chorale book (Helsingfors 1888) and the hymnal's melody notes.
+- **German texts** — 5,897 from Zahn's text register (DE-00001…DE-05897) and 2,079 added by this project (DE-05898…DE-07995; 33 of them are marked DUPLICATE of a Zahn text and kept only for the record), each with the tunes it is sung to (11,789 text–tune links from Zahn).
+- **7,388 English texts** (first lines), 6,229 linked to the German (or Latin) text they translate, and to Zahn tunes (3,980 English–tune links).
+- **3,025 Danish, Norwegian and Swedish texts** (Danish 1,565, Swedish 1,062, Norwegian 398), linked to their German originals and to Zahn tunes (1,003 links; more tunes in the column 'Nordic tune(s)'), including the whole of Pontoppidan's *Den nye Psalme-Bog* (1740) checked against Breitendich's melody book (1764).
+- **1,783 Finnish, Icelandic, Czech, Slovak and other texts**: Finnish (FI-, 1,200: the hymnals of 1701, 1886 and 1986), Icelandic (IS-, 276), biblical-Czech translations of the Tranoscius tradition from the Cithara Sanctorum (CS-, 236) and their modern Slovak forms from the Evanjelický spevník (SK-, 58), and a few Polish (PL-, 10), Spanish (ES-, 2) and Faroese (FO-, 1) texts.
 
 The question it answers: *which tune goes with this text, where does the text come from, and is there already a translation?*
 
@@ -31,6 +35,7 @@ The site is static (no server): `index.html`, `assets/` and `site-data/`, which 
 
 ```
 python3 build/build_site_data.py . site-data
+python3 build/viz/viz_data.py                        # charts: map and tunes' life in print
 python3 build/build_repo.py <release folder> .   # only when a new release export replaces data/
 ```
 
@@ -54,17 +59,17 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | File | Rows | From sheet |
 |---|---|---|
 | `data/core/en_texts.csv` | 7,388 | EN Texts |
-| `data/core/en_tune_links.csv` | 3,914 | EN-Tune links |
-| `data/core/scandinavian_texts.csv` | 1,106 | Scandinavian texts |
+| `data/core/en_tune_links.csv` | 3,980 | EN-Tune links |
+| `data/core/scandinavian_texts.csv` | 3,025 | Scandinavian texts |
 | `data/core/scandinavian_tune_links.csv` | 1,003 | Scandinavian–Tune links |
-| `data/core/scandinavian_english_links.csv` | 38 | Scandinavian–English links |
-| `data/core/de_texts_added.csv` | 2,066 | New DE texts |
+| `data/core/scandinavian_english_links.csv` | 277 | Scandinavian–English links |
+| `data/core/de_texts_added.csv` | 2,079 | New DE texts |
 | `data/core/becker_psalter_schuetz.csv` | 159 | Becker Psalter (Schütz) |
 | `data/core/translators.csv` | 29 | Translators |
 | `data/core/hymnal_appearances.csv` | 7,906 | Hymnal appearances |
-| `data/core/scandinavian_appearances.csv` | 1,760 | Scandinavian appearances |
-| `data/core/other_language_texts.csv` | 475 | Other-language texts |
-| `data/core/other_language_tune_links.csv` | 361 | Other-language–Tune links |
+| `data/core/scandinavian_appearances.csv` | 2,202 | Scandinavian appearances |
+| `data/core/other_language_texts.csv` | 1,783 | Other-language texts |
+| `data/core/other_language_tune_links.csv` | 376 | Other-language–Tune links |
 | `data/core/other_language_appearances.csv` | 494 | Other-language appearances |
 | `data/core/tune_names_to_zahn.csv` | 1,783 | Tune names → Zahn |
 | `data/core/tune_evidence.csv` | 531 | Tune evidence |
@@ -78,7 +83,7 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/sources/berggreen_origins.csv` | 143 | Berggreen origins |
 | `data/sources/kingo_hymnal_melody_lines.csv` | 59 | Kingo hymnal melody lines |
 | `data/sources/guldberg_1779_melody_lines.csv` | 159 | Guldberg 1779 melody lines |
-| `data/sources/pontoppidan_1740_check.csv` | 549 | Pontoppidan 1740 check |
+| `data/sources/pontoppidan_1740_check.csv` | 550 | Pontoppidan 1740 check |
 | `data/sources/pontoppidan_1740_breitendich.csv` | 189 | Pontoppidan – Breitendich |
 | `data/sources/neuendorf_translations.csv` | 70 | Neuendorf translations |
 | `data/sources/hm_2004_register.csv` | 432 | HM 2004 register |
@@ -89,13 +94,14 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/sources/julian_article_rows.csv` | 2,936 | Julian article rows |
 | `data/sources/hymnoglypt_left_out.csv` | 72 | Hymnoglypt left out |
 | `data/sources/norsk_salmebok_1985.csv` | 106 | Norsk salmebok 1985 |
-| `data/sources/n13_versemaal_haavik.csv` | 120 | N13 versemål (Haavik) |
+| `data/sources/n13_versemaal_haavik.csv` | 190 | N13 versemål (Haavik) |
 | `data/sources/n13_german_authors_km_2012.csv` | 83 | N13 German authors (KM 2012) |
 | `data/sources/troens_rare_klenodie_1894.csv` | 355 | Troens rare Klenodie 1894 |
+| `data/sources/songbook_links.csv` | 78 | Songbook links |
 | `data/work/julian_ocr_check_2026_11_11.csv` | 1,688 | Julian OCR check 2026-11-11 |
 | `data/work/meter_check_2026_11_12.csv` | 332 | Meter check 2026-11-12 |
 | `data/work/data_issues.csv` | 17 | Data issues |
-| `data/work/scandinavian_id_changes.csv` | 111 | Scandinavian ID changes |
+| `data/work/scandinavian_id_changes.csv` | 149 | Scandinavian ID changes |
 | `data/work/en_id_changes.csv` | 26 | EN ID changes |
 | `data/work/de_id_changes.csv` | 1 | DE ID changes |
 | `data/core/zahn_tunes.csv` | 9,538 | Sheet1 |
@@ -104,7 +110,7 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 
 ## IDs
 - **Tunes:** Zahn number, with Zahn's variant letter (e.g. 4429a).
-- **Texts:** DE- (German), DA- (Danish), NO- (Norwegian), SV- (Swedish), FI- (Finnish), CS- (Czech: the biblical Czech of the Tranoscius hymnals, which Slovak Lutherans sang into the 20th century), SK- (modern Slovak), PL- (Polish), ES- (Spanish) + number; DE-00001…05897 are Zahn's register; higher numbers were added by this project.
+- **Texts:** DE- (German), DA- (Danish), NO- (Norwegian), SV- (Swedish), FI- (Finnish), IS- (Icelandic), FO- (Faroese), CS- (Czech: the biblical Czech of the Tranoscius hymnals, which Slovak Lutherans sang into the 20th century), SK- (modern Slovak), PL- (Polish), ES- (Spanish) + number; DE-00001…05897 are Zahn's register; higher numbers were added by this project.
 - **English:** EN- + number.
 
 ## How sure is each link?
@@ -121,6 +127,7 @@ Evidence tags for links taken from Julian: **PR** printed page (certain), **SC/J
 - **QC #2** (2026-11-14 to 11-19): seeded random samples in 16 batches, one per way the data were made. A batch passed at no more than 1 serious error in 60 or more rows; every error found was fixed and looked for wherever else it could occur.
 - **QC #3** (2026-11-20): an automated check of every row, a full read of the latest changes, and a 500-row random sample with 1 serious error, so the serious-error rate is at most about 1 % at 95 % confidence. That error and 25 mislabelled rows found by the sweep were fixed.
 - **Last additions** (DATA v89): Finnish melodies re-read from the hymnal's printed music and Czech links checked against the Evangelický zpěvník 2021; 2 serious errors found and fixed in DATA v90.
+- **Since 2026-12-08** (DATA v99–v194): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
 
 ## Method
 Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed the open questions and decided them (columns "Owner's decision" / "Owner's review …"). Scans are linked, not copied.
@@ -135,7 +142,7 @@ Zahn I–VI (1889–1893); Julian, *A Dictionary of Hymnology* (1892; 2nd ed. 19
 Rows whose 'First-line QC (2026-11-13)' starts with NOT … are kept for the record but are not hymn first lines; leave them out of first-line searches. In `zahn_tunes.csv`, 'Zahn no.' is Zahn's number (the ID) and 'Sort key' is only for ordering. In `zahn_text_tune_links.csv` the corrected composer and year come from Zahn master v16 (after the QC re-reading of the composer fills). German texts marked DUPLICATE in `de_texts_added.csv` name the Zahn text that replaces them; no link uses them. For the Czech texts the German original is usually the compiler's identification from the Czech first line and the author credit (marked probable), because the Czech and Slovak hymnals do not name the originals.
 
 ## How to cite
-Hutchins, John (comp.). *Tunes and Texts: Lutheran Hymns in German, Scandinavian and English*, release 0.9 (provisional, 2026-12-04). Please cite the release number; a DOI will be given with release 1.0.
+Hutchins, John (comp.). *Tunes and Texts: Lutheran Hymns in German, Scandinavian and English*, release 0.9 (provisional, 2026-12-14). Please cite the release number; a DOI will be given with release 1.0.
 
 ## Corrections
 Corrections and objections are welcome, especially from the sources listed in `SOURCES.md`: use **Suggest a correction** on any page of the site, open an issue on this repository, or write to jhutchns@gmail.com.

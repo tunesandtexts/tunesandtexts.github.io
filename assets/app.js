@@ -9,8 +9,8 @@
   var DATA = 'site-data/';
 
   var LANGS = { de: 'German', da: 'Danish', no: 'Norwegian', nn: 'Nynorsk', sv: 'Swedish', en: 'English',
-    fi: 'Finnish', cs: 'Czech', sk: 'Slovak', pl: 'Polish', es: 'Spanish' };
-  var LORDER = ['de', 'da', 'no', 'nn', 'sv', 'en', 'fi', 'cs', 'sk', 'pl', 'es'];
+    fi: 'Finnish', is: 'Icelandic', fo: 'Faroese', cs: 'Czech', sk: 'Slovak', pl: 'Polish', es: 'Spanish' };
+  var LORDER = ['de', 'da', 'no', 'nn', 'sv', 'en', 'fi', 'is', 'fo', 'cs', 'sk', 'pl', 'es'];
   var BADGE = { p: 'probable', c: 'check', x: 'rejected' };
   var REL = {
     own: 'Melody in Zahn\'s register', supp: 'Melody in Zahn\'s supplement', also: 'Also sung to (Zahn register)',
@@ -272,7 +272,7 @@
   }
 
   // ------------------------------------------------------------------ views
-  var FILTER_LANGS = [['de', 'German'], ['en', 'English'], ['da', 'Danish'], ['no', 'Norwegian'], ['nn', 'Nynorsk'], ['sv', 'Swedish'], ['fi', 'Finnish'], ['cs', 'Czech'], ['sk', 'Slovak'], ['pl', 'Polish'], ['es', 'Spanish']];
+  var FILTER_LANGS = [['de', 'German'], ['en', 'English'], ['da', 'Danish'], ['no', 'Norwegian'], ['nn', 'Nynorsk'], ['sv', 'Swedish'], ['fi', 'Finnish'], ['is', 'Icelandic'], ['fo', 'Faroese'], ['cs', 'Czech'], ['sk', 'Slovak'], ['pl', 'Polish'], ['es', 'Spanish']];
   var PDLABEL = { pd: 'Public domain', pd70: 'Likely public domain (life + 70)', cr: 'Probably in copyright', '': 'Copyright not known' };
   function blankFilters() { return { langs: [], origin: '', hymnal: '', hymnalNot: false, author: '', authorNot: false, trBy: '', trMode: 'has', start: '', notes: '', meter: '', tune: '', link: '', from: '', to: '', pd: '', tfrom: '', tto: '', fam: '' }; }
   function filtersOn(f) { return f.langs.length || f.origin || f.hymnal || f.author || f.trBy || f.start || f.notes || f.meter || f.tune || f.link || f.from || f.to || f.pd || f.tfrom || f.tto || f.fam; }
@@ -288,7 +288,7 @@
     var v = view(
       '<div class="home-grid"><div class="section">' +
       '<h1>Which tune goes with this text, where does it come from, and is there already a translation?</h1>' +
-      '<p class="lede">Search a first line in German, Danish, Norwegian, Swedish, English, Finnish, Czech or Slovak, an author or translator, a Zahn number or a text ID (EN-05224, de 295).</p>' +
+      '<p class="lede">Search a first line in German, Danish, Norwegian, Swedish, English, Finnish, Icelandic, Czech or Slovak, an author or translator, a Zahn number or a text ID (EN-05224, de 295).</p>' +
       '<form class="searchbox" role="search" id="sform"><label for="q" class="skip">Search</label>' +
       '<input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="e.g. Nun danket alle Gott, Winkworth, 5142, Af Dybsens Nød"></form>' +
       '<p class="search-hint">Old spellings match modern ones (Thür and Tür, seyn and sein). Diacritics are ignored.</p>' +
@@ -331,7 +331,7 @@
       '<div><h3>In the index</h3><div class="stats">' +
       '<div><b>' + fmt(m.tunes) + '</b>Zahn tunes</div><div><b>' + fmt(L.de || 0) + '</b>German texts</div>' +
       '<div><b>' + fmt(L.en || 0) + '</b>English texts</div><div><b>' + fmt((L.da || 0) + (L.no || 0) + (L.nn || 0) + (L.sv || 0)) + '</b>Scandinavian texts</div>' +
-      '<div><b>' + fmt((L.fi || 0) + (L.cs || 0) + (L.sk || 0) + (L.pl || 0) + (L.es || 0)) + '</b>Finnish, Czech, Slovak …</div><div><b>' + fmt(m.links) + '</b>text–tune links</div>' +
+      '<div><b>' + fmt((L.fi || 0) + (L.is || 0) + (L.fo || 0) + (L.cs || 0) + (L.sk || 0) + (L.pl || 0) + (L.es || 0)) + '</b>Finnish, Icelandic, Czech …</div><div><b>' + fmt(m.links) + '</b>text–tune links</div>' +
       '</div></div></aside></div>');
     var q = $('#q', v);
     q.value = S.state.q || '';
@@ -694,7 +694,10 @@
       (treeSize === 1 ? '<p class="muted">No translation or original of this text is recorded yet.</p>' : '') +
       '<ul class="tree">' + nodeHtml(root, id, 0) + '</ul></div>' +
       '<div class="section"><h2>Tunes</h2>' + tunesHtml + '<h2>In hymnals</h2>' + apHtml + cpdlTextHtml(id) + '</div></div>' +
+      '<div id="inbooks"></div><div id="journey"></div>' +
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
+    if (window.TTCharts) window.TTCharts.journey(id, $('#journey'));
+    if (window.TTCharts) window.TTCharts.hymnalStrip(id, $('#inbooks'));
     if (S.scholar) renderDetails(id, $('#rec'));
   }
   function countTree(id, d) {
@@ -778,12 +781,13 @@
       fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7])) + fact('First source', esc(u[8])) + fact('Year', esc(u[9])) +
       fact('Meter type', esc(u[3])) + fact('Time', esc(u[11])) + fact('Same melody as', same.map(tuneLink).join(', ')) +
       fact('Duplicate of', esc(u[17] ? 'master row ' + u[17] : '')) + '</div>' +
-      settingsHtml(no, u) +
+      '<div id="tune-life"></div>' + settingsHtml(no, u) +
       '<div class="section"><h2>Listen / scores</h2>' + (listen.length ? '<p class="muted">Settings of this tune or text on hymnary.org. A setting may follow a different variant than Zahn ' + esc(no) + '.</p><ul class="plain">' +
         listen.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p class="muted">No hymnary.org tune is matched to this Zahn number yet. The scan above shows the full melody.</p>') + '</div>' +
       '</div><div class="section"><h2>Texts sung to this tune <span class="count">' + ls.length + ' links</span></h2>' + (textsHtml || '<p class="muted">No text is linked to this tune.</p>') + '</div></div>' +
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
     if (u[12]) drawIncipit($('#inc'), u[12], u[10]);
+    if (window.TTCharts) window.TTCharts.tuneLife(no, $('#tune-life'));
     if (S.scholar) renderDetails(no, $('#rec'));
   }
 
@@ -813,6 +817,9 @@
     var h = '<div class="section"><h2>Settings and outside links</h2>';
     if (L.bwv) h += '<p><b>Set by J. S. Bach:</b> ' + L.bwv.map(function (b) { return '<span title="' + esc(b[1]) + '">' + esc(bwvLabel(b[0])) + '</span>'; }).join(' · ') +
       ' <span class="muted">(<a href="https://www.bach-chorales.com/BachChoraleTable.htm" rel="noopener">bach-chorales.com</a> table, after NBA III/2)</span></p>';
+    if (L.pg && L.pg.length) h += '<p><b>In public-domain chorale books</b> <span class="muted">(link to the page of the scan)</span>:</p><ul class="pglinks">' +
+      L.pg.map(function (l) { return '<li><a href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + '</a>' + (l[2] ? ' <span class="muted">(' + esc(l[2]) + ')</span>' : '') + '</li>'; }).join('') +
+      '</ul><p class="muted">The form of the melody in these books may differ from Zahn\'s. Every book we link to, and whether it is public domain, is listed in <code>data/sources/songbook_links.csv</code>.</p>';
     var x = (L.x || []).slice();
     if (q) {
       x.push(['Search CPDL', 'https://www.cpdl.org/wiki/index.php?search=' + encodeURIComponent(q)]);
@@ -1129,7 +1136,7 @@
       '<li><b>' + fmt(L.de || 0) + ' German texts</b>: Zahn\'s text register, and texts added by this project from Julian, hymnary.org, Carver\'s Hymnoglypt and the Kirchen-Gesangbuch of 1862.</li>' +
       '<li><b>' + fmt(L.en || 0) + ' English texts</b>, most linked to the German (or Latin) text they translate.</li>' +
       '<li><b>' + fmt((L.da || 0) + (L.no || 0) + (L.nn || 0) + (L.sv || 0)) + ' Danish, Norwegian and Swedish texts</b>, including the whole of Pontoppidan\'s <i>Den nye Psalme-Bog</i> (1740) checked against Breitendich\'s melody book (1764).</li>' +
-      '<li><b>' + fmt((L.fi || 0) + (L.cs || 0) + (L.sk || 0) + (L.pl || 0) + (L.es || 0)) + ' Finnish, Czech, Slovak, Polish and Spanish texts.</b></li></ul>' +
+      '<li><b>' + fmt((L.fi || 0) + (L.is || 0) + (L.fo || 0) + (L.cs || 0) + (L.sk || 0) + (L.pl || 0) + (L.es || 0)) + ' Finnish, Icelandic, Faroese, Czech, Slovak, Polish and Spanish texts.</b></li></ul>' +
       '<p><b>No hymn texts are included</b>: only first lines, authors and translators, and sources, as in Julian\'s <i>Dictionary of Hymnology</i> and on hymnary.org.</p>' +
       '<h2>How sure is each link?</h2><ul><li><b>No label</b>: taken from the source itself (Zahn\'s register, the printed hymnal, the translator\'s own note), or checked against it.</li>' +
       '<li><span class="badge p">probable</span> one source, or a reading that is very likely but not certain. Shown on purpose, with its evidence.</li>' +
@@ -1216,6 +1223,7 @@
     else if ((m = /^hymnal-(.+)$/.exec(h))) { viewHymnal(m[1]); nav = 'hymnals'; }
     else if ((m = /^compare(?:-(.+))?$/.exec(h))) { if (m[1]) S.state.cmpA = m[1]; viewCompare(m[1]); nav = 'compare'; }
     else if (h === 'melody') { viewMelody(); nav = 'melody'; }
+    else if (h === 'charts') { if (window.TTCharts) window.TTCharts.page(); else viewMissing('The charts could not be loaded.'); nav = 'charts'; }
     else if (h === 'about') { viewAbout(); nav = 'about'; }
     else if (h === 'sources') { viewSources(); nav = 'about'; }
     else if (h === 'data') { viewData(); nav = 'about'; }
@@ -1249,5 +1257,7 @@
     $('#main').innerHTML = '<div class="loading"><p>The index could not be loaded.</p><p class="muted">' + esc(e.message) + '</p></div>';
   });
 
-  window.TT = { S: S, search: search, toAbc: toAbc, melodyMatch: melodyMatch, parseNotes: parseNotes };
+  window.TT = { S: S, search: search, toAbc: toAbc, melodyMatch: melodyMatch, parseNotes: parseNotes,
+    T: T, kidsOf: kidsOf, rootOf: rootOf, view: view, setTitle: setTitle, esc: esc, fmt: fmt, LANGS: LANGS, LORDER: LORDER,
+    hasFlag: hasFlag, flagVal: flagVal, meterKey: meterKey, getJSON: getJSON };
 })();

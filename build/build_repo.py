@@ -45,6 +45,7 @@ The site is static (no server): `index.html`, `assets/` and `site-data/`, which 
 
 ```
 python3 build/build_site_data.py . site-data
+python3 build/viz/viz_data.py                        # charts: map and tunes' life in print
 python3 build/build_repo.py <release folder> .   # only when a new release export replaces data/
 ```
 
@@ -79,7 +80,7 @@ order = {'core': 0, 'sources': 1, 'work': 2}
 csvs.sort(key=lambda p: (order.get(os.path.basename(os.path.dirname(p)), 9), os.path.basename(p)))
 readme_ws = wb.create_sheet('README')
 readme_ws.append(['Tunes and Texts: Lutheran Hymns in German, Scandinavian and English — release 0.9, provisional, under review'])
-readme_ws.append(['Built from DATA v98, Zahn master v17, Zahn texts and links v13 (release 0.9, 2026-12-04). One sheet per CSV file in data/; columns are explained in DATA_DICTIONARY.md.'])
+readme_ws.append(['Built from DATA v194, Zahn master v17, Zahn texts and links v18 (release 0.9, 2026-12-14). One sheet per CSV file in data/; columns are explained in DATA_DICTIONARY.md.'])
 readme_ws.append(['CC0 1.0 for the project\'s own contributions; values drawn from sources remain subject to their terms (SOURCES.md).'])
 readme_ws.append([])
 readme_ws.append(['Sheet', 'File', 'Rows', 'Columns'])

@@ -12,7 +12,7 @@ Reads only data/core/*.csv. Writes:
   hymnals.json   hymnal list
   tunenames.json Zahn no -> hymnary tune names (for 'listen / scores' links)
   cpdl.json      text ID -> [CPDL text page, [[work, composer, catalogue no.]]] (outlinks.py, 2026-12-01)
-  tunelinks.json Zahn no -> {bwv: [[BWV, heading]], x: [[label, url]]} (outlinks.py, 2026-12-01)
+  tunelinks.json Zahn no -> {bwv: [[BWV, heading]], x: [[label, url]], pg: [[label, url, note]]} (outlinks.py, 2026-12-01; pg = settings_pages.py, 2026-12-14)
   people.json    author / translator / composer index
   details/<bucket>.json   every non-empty column of each row, for the scholar view
   meta.json      counts + build date
@@ -94,8 +94,9 @@ def add_detail(key, section, fields):
 # ---------------------------------------------------------------- texts
 texts = {}   # id -> list
 LANG = {'Danish': 'da', 'Norwegian': 'no', 'Swedish': 'sv', 'Nynorsk': 'nn', 'Finnish': 'fi',
-        'Czech': 'cs', 'Slovak': 'sk', 'Polish': 'pl', 'Spanish': 'es'}
-ID_RE = re.compile(r'\b(?:DE|DA|NO|SV|FI|CS|SK|PL|ES|EN)-\d{4,5}\b')
+        'Czech': 'cs', 'Slovak': 'sk', 'Polish': 'pl', 'Spanish': 'es',
+        'Icelandic': 'is', 'Faroese': 'fo'}   # is/fo: 2026-12-14 (DATA v194)
+ID_RE = re.compile(r'\b(?:DE|DA|NO|SV|FI|CS|SK|PL|ES|IS|FO|EN)-\d{4,5}\b')
 
 
 def first_id(s):
@@ -429,7 +430,7 @@ for r in rd('tune_names_to_zahn.csv'):
 # ---------------------------------------------------------------- people (cleaned and merged: people_clean.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import people_clean
-entries = [(t[3], 't', t[0]) for t in texts.values() if t[1] not in ('fi', 'cs', 'sk', 'pl', 'es') and 'nd' not in t[7] and t[3]]
+entries = [(t[3], 't', t[0]) for t in texts.values() if t[1] not in ('fi', 'cs', 'sk', 'pl', 'es', 'is', 'fo') and 'nd' not in t[7] and t[3]]
 entries += [(tu[7], 'm', tu[0]) for tu in tunes if tu[7]]
 plist, rejected_credits, _ = people_clean.build(entries)
 import authority
@@ -539,6 +540,10 @@ def dump(name, obj, lines=False):
 
 print('texts with Wikidata links:', outlinks.texts(texts))
 tunelinks = outlinks.tunes(tunenames, {tu[0] for tu in tunes})
+import settings_pages   # 2026-12-14: pages of public-domain chorale books that print the tune
+for no, pg in settings_pages.pages(REL, {tu[0] for tu in tunes}).items():
+    tunelinks.setdefault(no, {})['pg'] = pg
+print('tunes with chorale-book pages:', sum(1 for v in tunelinks.values() if 'pg' in v))
 print('tunes with Bach settings:', sum(1 for v in tunelinks.values() if 'bwv' in v), '; tunes with Wikidata links:', sum(1 for v in tunelinks.values() if 'x' in v))
 sizes = {}
 sizes['texts.json'] = dump('texts.json', sorted(texts.values()), True)

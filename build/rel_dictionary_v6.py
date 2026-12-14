@@ -1,0 +1,148 @@
+# 2026-12-14 (v6): for DATA v194 (Master v17, Zahn texts v18); old dictionary = the 2026-12-04 release's; + meanings of the columns added v99–v194 and of songbook_links.csv.
+# 2026-11-20 (v4): as dictionary_v3, for DATA v90; + meanings of the 3 EZ21 columns.
+"""2026-11-19: regenerate DATA_DICTIONARY.md for release 0.9 (2026-11-19) from the CSVs; meanings carried over from the 2026-11-13 dictionary
+by file + column (then by column name alone), new columns described here. Usage: python ... <release dir> <old dictionary>"""
+import sys, json, re, csv, pandas as pd
+REL, OLDD = sys.argv[1:3]
+old=open(OLDD,encoding='utf-8').read().split('\n')
+byfile={}; bycol={}; cur=None
+for ln in old:
+    m=re.match(r'#+ (?:sources/)?(\S+\.csv)',ln)
+    if m: cur=m.group(1); continue
+    m=re.match(r'\| (.+?) \| [\d,]+ \| .*? \| (.*) \|$',ln)
+    if m and cur and m.group(1)!='Column':
+        byfile[(cur,m.group(1))]=m.group(2); bycol.setdefault(m.group(1),m.group(2))
+NEWM={'Language':'Language of the text (Finnish; Czech of the Tranoscius tradition; Slovak; Polish; Spanish).',
+ 'First line correction (QC3 2026-11-20)':'Corrected first line (QC #3: OCR damage in Zahn\'s register; the register spelling is kept in "Register spelling(s) if different").','First line correction basis (QC3)':'Basis for that correction.',
+ 'Relation':'How the text relates to its source, or how the text relates to the tune.',
+ 'German first line (our list)':'First line of the linked German text, as in our German lists.',
+ 'Original title (as named in the source)':'The German original as the source names it (virsikirja.fi for Finnish).',
+ 'Candidates / note':'For unidentified rows: the credited author\'s German texts in our lists, as candidates.',
+ 'Author / translator credit (as in the source)':'Author and translator credit as printed or given by the source.',
+ 'Via Swedish (FI)':'For Finnish: the Swedish translation the Finnish one was made from, if the source says so.',
+ 'First translation into this language':'Who first translated it into this language, and when (as the source gives it).',
+ 'Into the hymnal (year)':'Year the text entered the Finnish hymnal.',
+ 'Melody note (as printed)':'The hymnal\'s melody note, as printed (Finnish).',
+ 'Melody note: meaning (Claude)':'What the melody note says, in English (folk variant, Swedish psalmbook melody, composer + year…).',
+ 'Vanha virsikirja 1701 no.':'Number in the old Finnish hymnal (Vanha virsikirja, 1701).',
+ '1701 first line (Väinölä stanza index)':'First line in the 1701 hymnal, from Väinölä\'s stanza index.',
+ '1701 match':'How sure the 1701 identification is.',
+ 'German original (via CS, for SK)':'For Slovak texts: the German original reached through the Czech text.',
+ 'Basis':'What the German link rests on.',
+ 'Text ID(s)':'Our text ID(s) for this hymnal appearance.','Hymnal':'Hymnal.','Number':'Hymn number in that hymnal.',
+ 'Authors':'Author credit as given by the hymnal.','Variant family (chosen by incipit)':'All a/b/c forms of one melody, when they fit equally.',
+ 'Evidence':'The evidence the link rests on.','Status':'confirmed / probable / check / structural (see top of page).'}
+NEWM.update({'Copyright (hymnary, 2026-11-14)':'Copyright note hymnary.org gives for the text.',
+ 'Original language (QC2 r7, owner 2026-11-19)':'Original language when it is not German (e.g. Latin), as decided in QC #2 round 7.',
+ 'Troens rare Klenodie 1894 (QC 2026-11-13)':'Where the text is in Troens rare Klenodie (1894 ed.), and what that check found.',
+ 'Author/translator (from Troens rare Klenodie)':'Author/translator credit taken from Troens rare Klenodie.',
+ 'Author (hymnary, 2026-11-14)':'Author, from hymnary.org or (where noted) another source.','Author source (hymnary, 2026-11-14)':'Where that author comes from.',
+ 'Date (first known)':'Earliest known date of the text.','Date source':'Where that date comes from.',
+ 'hymnary German text page':'hymnary.org page of the German text, if there is one.',
+ 'Author (hymnary German page, QC2 r4)':'Author on that hymnary.org German page (QC #2 round 4).',
+ 'Author (Carver post, QC2 r5)':'Author named in Carver\'s Hymnoglypt post (QC #2 round 5).','Author check (QC2 r5)':'How the author was checked.',
+ 'Author basis (Carver post, QC2 r5)':'Basis for the author taken from Carver\'s post.',
+ 'First line, fuller form (Carver post, QC2 r5)':'Longer form of the first line as Carver gives it.',
+ 'Composer fill recheck (QC2 2026-11-14)':'Re-reading of the composer fill against Zahn\'s composer list (QC #2, B04): kept, marked (?) or removed, with the reason.',
+ 'Incipit correction (QC2 r3 2026-11-14)':'Correction to the opening notes from the scan (QC #2 round 3).',
+ 'Page correction (QC2 r4 2026-11-15)':'Correction to the Zahn page (QC #2 round 4).',
+ 'Incipit correction (QC2 r4 owner 2026-11-16)':'Correction to the opening notes, checked by the owner on the scan.',
+ 'Incipit correction (QC2 r5 owner 2026-11-16)':'Correction to the opening notes, checked by the owner on the scan.',
+ 'Incipit correction (QC2 r6 owner 2026-11-16)':'Correction to the opening notes, checked by the owner on the scan.',
+ 'Author note (QC2 2026-11-14)':'Note on the author attribution (QC #2).',
+ 'First line correction (QC2 r4 2026-11-15)':'Corrected first line (QC #2 round 4).','First line correction basis':'Basis for that correction.',
+ 'First line correction (QC2 r5 2026-11-16)':'Corrected first line (QC #2 round 5).','First line correction basis (QC2 r5)':'Basis for that correction.',
+ 'Column':'Column of the printed page.','TrK ID':'Our ID for the hymn in Troens rare Klenodie.',
+ 'Hymn no. (1894 ed.)':'Hymn number in the 1894 edition.','Hymn no. basis':'How that number was found.','Part':'Part of the book.',
+ 'Scan (Project Runeberg)':'Link to the page scan on Project Runeberg.','First line (register, OCR)':'First line as in the register (OCR).',
+ 'First line (on the page, OCR)':'First line as printed on the page (OCR).','Melody (OCR)':'Melody line as printed (OCR).',
+ 'Register-to-page match score':'How well the register line matches the page line (0–1).',
+ 'Texts in this database (QC 2026-11-13)':'Our Danish/Norwegian text IDs for this hymn.'})
+NEWM.update({'EZ21 (Evangelický zpěvník 2021): no. / first line':'Number and first line (modern form) of the same Czech text in the Evangelický zpěvník 2021 (EZ21), if it is there.',
+ 'EZ21 credits (words | music)':'Words and music credits EZ21 gives for that hymn (as printed in its OpenLP export).',
+ 'EZ21 check (2026-11-20)':'What the EZ21 credit says about our German link: agrees / identifies the original / possible / different song.'})
+
+NEWM.update({
+ 'Year (2026-12-09)':'Earliest known year of the text (2026-12-09 dating pass; later passes v186–v190 filled the last gaps).',
+ 'Year kind (2026-12-09)':'What that year is: printed in (a dated book), written, author\'s death year (latest possible), mentioned in (a source), printed by, etc.',
+ 'Year source (2026-12-09)':'The book, register or page the year comes from.',
+ 'Fischer, Kirchenlieder-Lexicon (2026-12-10)':'Entry in A. F. W. Fischer, Kirchenlieder-Lexicon (1878–79): author, first printing as Fischer gives them (OCR, read 2026-12-10/12).',
+ 'Writer check (2026-12-10)':'How our author credit compares with Fischer and the other sources: agrees / differs / added.',
+ 'Fischer–Tümpel (2026-12-10)':'Where the text is in Fischer–Tümpel, Das deutsche evangelische Kirchenlied des 17. Jahrhunderts (vol., no.).',
+ 'Fischer–Tümpel match (2026-12-10)':'How sure that match is: confirmed / probable / check / rejected (re-read 2026-12-12).',
+ 'Wackernagel (2026-12-11)':'Where the text is in Wackernagel, Das deutsche Kirchenlied (vol., no.).',
+ 'Wackernagel match (2026-12-11)':'How sure that match is: confirmed / probable / check / rejected (re-read 2026-12-12).',
+ 'Koch 3rd ed. (2026-12-11)':'Mention in E. E. Koch, Geschichte des Kirchenlieds, 3rd ed. (vol., page).',
+ 'König 1738 (2026-12-11)':'Number in J. B. König, Harmonischer Liederschatz (1738), and the melody König gives.',
+ 'Melody read (virsikirja.fi, 2026-12-08)':'The melody as virsikirja.fi names it for the Finnish hymn.',
+ 'Swedish 1695 counterpart (2026-12-09)':'The Swedish 1695 hymn the Finnish text corresponds to (our SV- ID and number).',
+ '1701 / 1886 pair (2026-12-09)':'The same hymn in the Finnish 1701 and 1886 hymnals (our IDs).',
+ 'Hallio 1936 (2026-12-11)':'What Hallio, Virsikirjamme virret (1936) says of the hymn\'s origin.',
+ 'Tune resolved (index v2 / Zahn, 2026-12-09)':'The melody of this appearance resolved through the Nordic tune index (v2) to a Zahn number or a Nordic tune ID.',
+ 'Author (Danish originals recheck 2026-12-08)':'Author after the 2026-12-08 recheck of the "Danish original" rows.',
+ 'Origin evidence (Danish originals recheck 2026-12-08)':'What that recheck rests on (hymnal registers, salmehistorie, web sources).',
+ 'DDS 2002: author, year (2026-12-09)':'Author and year as Den Danske Salmebog (2002) credits them.',
+ 'Högmarck 1736 (2026-12-09)':'What Högmarck, Psalmopoeographia (1736), says of the Swedish hymn and its author.',
+ 'Nordic tune(s) (index v2, 2026-12-09)':'The hymn\'s melody or melodies in the Nordic tune index (v2): Zahn number or Nordic tune ID.',
+ '1695 / 1819 pair (2026-12-09)':'The same hymn in the Swedish 1695 and 1819 hymnals (our IDs).',
+ 'Malling, Dansk Salmehistorie (2026-12-09)':'What Malling, Dansk Salmehistorie, says of the hymn (author, source, year).',
+ 'Skaar, Norsk Salmehistorie (2026-12-09)':'What Skaar, Norsk Salmehistorie (1879–80), says of the hymn.',
+ 'Hauge 1863 (2026-12-09)':'Number in Hauge\'s hymnal (1863).',
+ 'HCH 1927 (Hymnal for Church and Home) (2026-12-09)':'Number in the Danish-American Hymnal for Church and Home (1927), and its English text.',
+ 'GGG 2nd ed. (2026-12-09)':'Number in Gamle og nye Psalmer / GGG 2nd edition (the Norwegian-American hymnal), with its melody.',
+ 'koralbogen.dk melodies (2026-12-09)':'The melody or melodies koralbogen.dk gives for the hymn.',
+ 'Bielefeldt 1900 melodies (Psalmebog for Kirke og Hjem) (2026-12-10)':'Melody number(s) in Bielefeldt, Melodier til Psalmebog for Kirke og Hjem (1900).',
+ 'Thomissøn 1569 (2026-12-10)':'Where the hymn is in Hans Thomissøn\'s Den danske Psalmebog (1569).',
+ 'Jespersen 1573 (2026-12-10)':'Where the hymn is in Niels Jespersen\'s Graduale (1573).',
+ 'Beckman 1845 (2026-12-11)':'What Beckman, Försök till svensk psalmhistoria (1845), says of the Swedish hymn.',
+ 'Haeffner 1820 melody (2026-12-11)':'Melody number in Haeffner, Svensk Choral-Bok (1820), and its tie to Zahn.',
+ 'Den Danske Salmebog 1953 (2026-12-14)':'Number in Den Danske Salmebog (1953) (in copyright: a reference only).',
+ 'Note (2026-12-08)':'Note from the 2026-12-08 check.',
+ 'Scan check (2026-12-08)':'What the 2026-12-08 check of the page scan found (page, number, first line, Mel.).',
+ 'Scan page (link, 2026-12-14)':'Link to this row\'s page in a public-domain scan of the book (archive.org, nb.no or Google Books; label = scan page or printed page). Page rules in songbook_links.csv.',
+ 'Zahn no._Original':'Zahn number as in the master file (with a/b/c variant).',
+ 'Book ID':'Our ID for the book: language code + number.','Book (as in our data)':'Short name of the book as our tables use it.',
+ 'Full title':'Full title of the book.','Year':'Year of the edition.','Lang':'Language.','Kind':'hymnal / chorale book / melody book / reference.',
+ 'Music printed':'What music the book prints: SATB, melody + bass, melodies, words only.',
+ 'Rows in DATA v190':'How many rows of our database refer to the book.',
+ 'Public domain (US)':'yes = published before 1931 (owner decisions noted).',
+ 'Scan host':'Where the scan we link to is hosted.','Scan ID / code':'The scan\'s ID at that host (archive.org identifier, hymnary code, nb.no URN…).',
+ 'Link by':'What a page link is built from: hymn number, printed page, scan page.',
+ 'Link template':'URL pattern, with {no} / {page} / {leaf} to fill in.',
+ 'Example link':'One link built from the template.','Link tested':'yes = the example was opened and shows the right page.',
+ 'Status':'confirmed / probable / check / structural (see top of page); in songbook_links.csv: how far the page links are.',
+ 'Settings link?':'yes = public domain and prints music, so tune pages may link to its settings; in-copyright books are appearance links only.',
+ 'Notes':'Notes.',
+ 'Sort key':'Zahn number without its a/b/c letter, for sorting.'})
+GROUPS=[('Core tables (the database proper)','core'),('Source tables (one per source read)','sources'),('Work logs (checks, ID changes)','work')]
+M=json.load(open(f'{REL}/manifest.json'))
+out=['# Data dictionary — Tunes and Texts: Lutheran Hymns in German, Scandinavian and English, release 0.9 (provisional, under review)','',
+ 'Generated 2026-12-14 from the 0.9 CSV export (DATA v194, Zahn tune master v17, Zahn texts and links v18; columns trimmed per SOURCE_AUDIT.csv are not listed). One section per CSV file: every column, how many rows have a value, an example, and what it means. Columns ending in **URL** hold the link that the spreadsheet cell to their left carried (Zahn scan, hymnary.org page, Julian page, source scan).','',
+ '**IDs:** tunes = Zahn no. (with a/b/c variant); texts = DE-/DA-/NO-/SV-/FI-/CS-/SK-/PL-/ES- + number (DE-00001–05897 from Zahn\'s register, higher DE numbers added by us — provisional unless a source is given); English = EN-xxxxx; sources = vol. VI bibliography numbers.',
+ '**Status words:** confirmed (checked against the source or two agreeing sources) / probable / check (needs a look) / structural (implied by another link).',
+ '**Evidence tags in \'DE link basis\' (Julian rows, DATA v24 on):** PR printed page (certain) · SC Julian\'s scanned text, IMSLP copy (probable) · JV Julian 1907 scanned text, archive.org (probable) · KN Claude\'s judgement only (probable).',
+ '**Anonymisation:** the project owner\'s review columns are headed "Owner\'s review …"; notes say "owner".',
+ '**REJECTED links** are kept, never deleted: Status \'REJECTED (who, date: why) | was: …\'. **DUPLICATE** German texts are kept and name the text that replaces them.','']
+unk=[]
+for title,folder in GROUPS:
+    out+=[f'## {title}','']
+    for m in [x for x in M if x['file'].startswith(f'data/{folder}/')]:
+        fn=m['file'].split('/')[-1]; df=pd.read_csv(f"{REL}/{m['file']}",dtype=str,keep_default_na=False)
+        out+=[f"### {fn} ({m['rows']:,} rows)",'',f"From: {m['source_file']}, sheet '{m['sheet']}'.",'','| Column | Filled | Example | Meaning |','|---|---|---|---|']
+        for c in df.columns:
+            col=df[c]; filled=(col.str.strip()!='').sum(); ex=next((v for v in col if v.strip()),'')
+            ex=re.sub(r'\s+',' ',ex)[:60].replace('|','/')
+            mean=byfile.get((fn,c)) or NEWM.get(c) or bycol.get(c)
+            if fn.startswith('other_language') and c in ('Text ID','Text ID(s)'): mean='Project text ID: FI- Finnish, CS- Czech (Tranoscius tradition), SK- Slovak, PL- Polish, ES- Spanish + number.'
+            if fn=='other_language_texts.csv' and c=='Translated from': mean='ID of the text this translates: the German original (DE-), or for Slovak texts the Czech text (CS-) they revise.'
+            if not mean:
+                mm=re.match(r'(.+) URL$',c)
+                if mm: mean=f"Link carried by '{mm.group(1)}' (as a URL)."
+                elif re.match(r'QC',c): mean='Note from that quality-control round (what was checked or changed).'
+                elif c.startswith('Tune composer (corrected / filled, master v16)'): mean='Tune composer from Zahn master v16 (corrected, or filled from Zahn\'s composer list; "(?)" = hedged).'
+                elif c.startswith('Tune source year (corrected, master v16)'): mean='Tune source year from Zahn master v16 (corrected).'
+                else: mean='—'; unk.append((fn,c))
+            out.append(f'| {c} | {filled:,} | {ex} | {mean} |')
+        out.append('')
+open(f'{REL}/DATA_DICTIONARY.md','w',encoding='utf-8').write('\n'.join(out)+'\n')
+print('columns without a meaning:',len(unk)); [print(' ',u) for u in unk[:60]]

@@ -1,10 +1,11 @@
 # Tunes and Texts: Lutheran Hymns in German, Scandinavian and English
 
-Release 0.9, provisional and under review: built 2026-12-14 from the working database DATA v194, Zahn master v17 and Zahn texts and links v18. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
+Release 0.9, provisional and under review: built 2026-12-14 from the working database DATA v195, Zahn master v17 and Zahn texts and links v18. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
 
 Compiled by John Hutchins.
 
 ## Recent changes
+- **2026-12-14 (DATA v195):** tune pages now also link to the page that prints the tune in Berggreen's four-voice *Melodier* (1st ed., 1853), Bielefeldt's *Melodier til Psalmebog for Kirke og Hjem* (1900), Haeffner's *Svensk Choralbok* (1820) and Kingo's *Gradual* (1699), all public-domain scans on archive.org. Melody-by-melody page indexes of the first three books (`data/sources/bielefeldt_1900_melodies.csv`, `haeffner_1820_melodies.csv`, and the Berggreen columns of `berggreen_origins.csv`) and 17 melodies of the Gradual (`kingo_graduale_1699_melodies.csv`); a melody is tied to a Zahn tune only by name through data we already held, or where its opening was read, and every such tie is marked *probable*.
 - **2026-12-14 (DATA v194):** links to the page in a public-domain scan for 1,211 rows of six Danish and Norwegian books: Pontoppidan 1740, Breitendich 1764, Guldberg 1779, Belsheim 1876, Foltmar 1785 and Kingo's hymnal (column 'Scan page (link, 2026-12-14)'). The scans are on archive.org, nb.no and Google Books, and each page rule was checked on the page images. `data/sources/songbook_links.csv` lists the 78 hymnals and chorale books our tables cite: full title, public-domain status, scan, how its page links work, and whether it can be a source of settings (only public-domain books that print music). Tune pages now link to the page of Breitendich (1764) or Foltmar (1785) that prints the tune.
 - **2026-12-14 (DATA v191–v193):** Den Danske Salmebog (1953) matched to 721 Danish rows (credit line and melody heading); 36 duplicate Danish rows merged; 259 rows dated earlier from its credits.
 - **2026-12-08 to 12-12 (DATA v99–v190, Zahn texts v18):** Danish, Norwegian and Swedish texts grew from 1,106 to 3,025 rows (Swedish hymnals of 1695 and 1819, the Danish Reformation hymnals, Norwegian-American and Danish-American hymnals), and other-language texts from 475 to 1,783 (Finnish hymnals of 1701 and 1886, Icelandic). Every text now has its earliest known year, with what kind of year it is and its source. German texts were checked against Fischer's Kirchenlieder-Lexicon, Fischer–Tümpel, Wackernagel, Koch and König (1738).
@@ -97,7 +98,10 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/sources/n13_versemaal_haavik.csv` | 190 | N13 versemål (Haavik) |
 | `data/sources/n13_german_authors_km_2012.csv` | 83 | N13 German authors (KM 2012) |
 | `data/sources/troens_rare_klenodie_1894.csv` | 355 | Troens rare Klenodie 1894 |
-| `data/sources/songbook_links.csv` | 78 | Songbook links |
+| `data/sources/songbook_links.csv` | 79 | Songbook links |
+| `data/sources/bielefeldt_1900_melodies.csv` | 272 | Bielefeldt 1900 melodies |
+| `data/sources/haeffner_1820_melodies.csv` | 296 | Haeffner 1820 melodies |
+| `data/sources/kingo_graduale_1699_melodies.csv` | 17 | Kingo Graduale 1699 melodies |
 | `data/work/julian_ocr_check_2026_11_11.csv` | 1,688 | Julian OCR check 2026-11-11 |
 | `data/work/meter_check_2026_11_12.csv` | 332 | Meter check 2026-11-12 |
 | `data/work/data_issues.csv` | 17 | Data issues |

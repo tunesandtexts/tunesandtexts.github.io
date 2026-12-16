@@ -9,8 +9,8 @@
   var DATA = 'site-data/';
 
   var LANGS = { de: 'German', da: 'Danish', no: 'Norwegian', nn: 'Nynorsk', sv: 'Swedish', en: 'English',
-    fi: 'Finnish', is: 'Icelandic', fo: 'Faroese', cs: 'Czech', sk: 'Slovak', pl: 'Polish', es: 'Spanish' };
-  var LORDER = ['de', 'da', 'no', 'nn', 'sv', 'en', 'fi', 'is', 'fo', 'cs', 'sk', 'pl', 'es'];
+    fi: 'Finnish', is: 'Icelandic', fo: 'Faroese', cs: 'Czech', sk: 'Slovak', pl: 'Polish', lt: 'Lithuanian', kl: 'Greenlandic', es: 'Spanish' };
+  var LORDER = ['de', 'da', 'no', 'nn', 'sv', 'en', 'fi', 'is', 'fo', 'cs', 'sk', 'pl', 'lt', 'kl', 'es'];
   var BADGE = { p: 'probable', c: 'check', x: 'rejected' };
   var REL = {
     own: 'Melody in Zahn\'s register', supp: 'Melody in Zahn\'s supplement', also: 'Also sung to (Zahn register)',
@@ -272,7 +272,7 @@
   }
 
   // ------------------------------------------------------------------ views
-  var FILTER_LANGS = [['de', 'German'], ['en', 'English'], ['da', 'Danish'], ['no', 'Norwegian'], ['nn', 'Nynorsk'], ['sv', 'Swedish'], ['fi', 'Finnish'], ['is', 'Icelandic'], ['fo', 'Faroese'], ['cs', 'Czech'], ['sk', 'Slovak'], ['pl', 'Polish'], ['es', 'Spanish']];
+  var FILTER_LANGS = [['de', 'German'], ['en', 'English'], ['da', 'Danish'], ['no', 'Norwegian'], ['nn', 'Nynorsk'], ['sv', 'Swedish'], ['fi', 'Finnish'], ['is', 'Icelandic'], ['fo', 'Faroese'], ['cs', 'Czech'], ['sk', 'Slovak'], ['pl', 'Polish'], ['lt', 'Lithuanian'], ['kl', 'Greenlandic'], ['es', 'Spanish']];
   var PDLABEL = { pd: 'Public domain', pd70: 'Likely public domain (life + 70)', cr: 'Probably in copyright', '': 'Copyright not known' };
   function blankFilters() { return { langs: [], origin: '', hymnal: '', hymnalNot: false, author: '', authorNot: false, trBy: '', trMode: 'has', start: '', notes: '', meter: '', tune: '', link: '', from: '', to: '', pd: '', tfrom: '', tto: '', fam: '' }; }
   function filtersOn(f) { return f.langs.length || f.origin || f.hymnal || f.author || f.trBy || f.start || f.notes || f.meter || f.tune || f.link || f.from || f.to || f.pd || f.tfrom || f.tto || f.fam; }
@@ -1136,7 +1136,7 @@
       '<li><b>' + fmt(L.de || 0) + ' German texts</b>: Zahn\'s text register, and texts added by this project from Julian, hymnary.org, Carver\'s Hymnoglypt and the Kirchen-Gesangbuch of 1862.</li>' +
       '<li><b>' + fmt(L.en || 0) + ' English texts</b>, most linked to the German (or Latin) text they translate.</li>' +
       '<li><b>' + fmt((L.da || 0) + (L.no || 0) + (L.nn || 0) + (L.sv || 0)) + ' Danish, Norwegian and Swedish texts</b>, including the whole of Pontoppidan\'s <i>Den nye Psalme-Bog</i> (1740) checked against Breitendich\'s melody book (1764).</li>' +
-      '<li><b>' + fmt((L.fi || 0) + (L.is || 0) + (L.fo || 0) + (L.cs || 0) + (L.sk || 0) + (L.pl || 0) + (L.es || 0)) + ' Finnish, Icelandic, Faroese, Czech, Slovak, Polish and Spanish texts.</b></li></ul>' +
+      '<li><b>' + fmt((L.fi || 0) + (L.is || 0) + (L.fo || 0) + (L.cs || 0) + (L.sk || 0) + (L.pl || 0) + (L.lt || 0) + (L.kl || 0) + (L.es || 0)) + ' Finnish, Icelandic, Faroese, Czech, Slovak, Polish, Lithuanian, Greenlandic and Spanish texts.</b></li></ul>' +
       '<p><b>No hymn texts are included</b>: only first lines, authors and translators, and sources, as in Julian\'s <i>Dictionary of Hymnology</i> and on hymnary.org.</p>' +
       '<h2>How sure is each link?</h2><ul><li><b>No label</b>: taken from the source itself (Zahn\'s register, the printed hymnal, the translator\'s own note), or checked against it.</li>' +
       '<li><span class="badge p">probable</span> one source, or a reading that is very likely but not certain. Shown on purpose, with its evidence.</li>' +

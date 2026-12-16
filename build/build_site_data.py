@@ -95,8 +95,9 @@ def add_detail(key, section, fields):
 texts = {}   # id -> list
 LANG = {'Danish': 'da', 'Norwegian': 'no', 'Swedish': 'sv', 'Nynorsk': 'nn', 'Finnish': 'fi',
         'Czech': 'cs', 'Slovak': 'sk', 'Polish': 'pl', 'Spanish': 'es',
-        'Icelandic': 'is', 'Faroese': 'fo'}   # is/fo: 2026-12-14 (DATA v194)
-ID_RE = re.compile(r'\b(?:DE|DA|NO|SV|FI|CS|SK|PL|ES|IS|FO|EN)-\d{4,5}\b')
+        'Icelandic': 'is', 'Faroese': 'fo',   # is/fo: 2026-12-14 (DATA v194)
+        'Lithuanian': 'lt', 'Greenlandic': 'kl'}   # lt/kl: 2026-12-14 (DATA v197–v198)
+ID_RE = re.compile(r'\b(?:DE|DA|NO|SV|FI|CS|SK|PL|ES|IS|FO|LT|KL|EN)-\d{4,5}\b')
 
 
 def first_id(s):
@@ -394,6 +395,11 @@ HYMNALS = {
     'CSPD1952 (Cithara Sanctorum – Písně duchovní)': ('Cithara Sanctorum – Písně duchovní', '1952', 'edition of 1952 [hymnary CSPD1952]', 'cs', 'hymnal'),
     'Evangelický zpěvník 2021 (EZ21, ČCE)': ('Evangelický zpěvník (Českobratrská církev evangelická)', '2021', 'Prague: ČCE', 'cs', 'hymnal'),
     'Evanjelický spevník': ('Evanjelický spevník (ECAV na Slovensku)', '1992', 'text edition (owner\'s copy)', 'sk', 'hymnal'),
+    # 2026-12-14 (DATA v196–v198), from the scans in Seth's shared folder:
+    'Heczko Kancjonał (Cieszyn, 16th ed. [1914?])': ('Kancjonał czyli Śpiewnik dla chrześcijan ewangelickich (Heczko)', '1914', 'Cieszyn, 16th edition [1914?]; first ed. 1865', 'pl', 'hymnal'),
+    'Bretkūnas, Giesmes Duchaunas (Königsberg 1589)': ('Giesmes Duchaunas (Jonas Bretkūnas)', '1589', 'Königsberg: Georg Osterberger; ed. G. Michelini, Vilnius 2001', 'lt', 'hymnal'),
+    'Sálmabók 1886 (1899 printing)': ('Sálmabók til kirkju- og heimasöngs', '1886', 'Reykjavík; 1899 printing', 'is', 'hymnal'),   # 2026-12-15 (DATA v202)
+    'Tuksiautit (Moravian Greenlandic hymnal, Gnadau 1818)': ('Tuksiautit attuagækset illageennut innuit nunænnetunnut (Moravian Greenlandic hymnal)', '1818', 'Gnadau', 'kl', 'hymnal'),
 }
 appear = []
 hcount = collections.Counter()
@@ -408,8 +414,10 @@ for name, idc, titlec, langdef in [('hymnal_appearances.csv', 'EN ID', 'Title', 
         for tid in ID_RE.findall(r[idc]):
             if tid in texts:
                 jl = julian_links(r['Number']) if h == 'Julian' else []
+                # 2026-12-16 (DATA v204): a scan-page link of the row ('Scan page (link, <date>) URL') shows as the number's "(scan)" link
+                sc = next((clean(v) for k, v in r.items() if re.match(r'Scan page \(link, \d{4}-\d{2}-\d{2}\) URL$', k) and clean(v)), '')
                 appear.append([tid, h, clean(r['Number']), clean(r[titlec]), zt, clean(r.get('Tune name', '')),
-                               'c' if 'check' in tm.lower() or 'differs' in tm.lower() else '', jl[0][1] if jl else ''])
+                               'c' if 'check' in tm.lower() or 'differs' in tm.lower() else '', jl[0][1] if jl else sc])
                 hcount[h] += 1
                 hlang.setdefault(h, collections.Counter())[texts[tid][1]] += 1
 hymnals = []
@@ -430,7 +438,7 @@ for r in rd('tune_names_to_zahn.csv'):
 # ---------------------------------------------------------------- people (cleaned and merged: people_clean.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import people_clean
-entries = [(t[3], 't', t[0]) for t in texts.values() if t[1] not in ('fi', 'cs', 'sk', 'pl', 'es', 'is', 'fo') and 'nd' not in t[7] and t[3]]
+entries = [(t[3], 't', t[0]) for t in texts.values() if t[1] not in ('fi', 'cs', 'sk', 'pl', 'es', 'is', 'fo', 'lt', 'kl') and 'nd' not in t[7] and t[3]]
 entries += [(tu[7], 'm', tu[0]) for tu in tunes if tu[7]]
 plist, rejected_credits, _ = people_clean.build(entries)
 import authority

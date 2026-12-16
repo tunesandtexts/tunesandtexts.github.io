@@ -1,0 +1,79 @@
+"""v9 (2026-12-16): Recent changes line for DATA v206.
+v8 (2026-12-16): Recent changes line for DATA v205 (HathiTrust page links).
+v7 (2026-12-16): + Recent changes line for DATA v204 (links into scans and texts).
+v6 (2026-12-15): + Recent changes line for DATA v203 (12 more originals of Icelandic hymns named).
+v5 (2026-12-15): + Recent changes line for DATA v202 (Icelandic Sálmabók 1886).
+v4 (2026-12-14): + Recent changes line for DATA v196–v198 (Polish, Lithuanian and Greenlandic texts of German origin); counts of LT- and KL- rows.
+v3 (2026-12-14): + Recent changes line for DATA v195 (settings pages from Berggreen 1853, Bielefeldt 1900, Haeffner 1820 and Kingo's Gradual 1699).
+v2 (2026-12-14): + Recent changes for DATA v99–v194 (scan-page links, songbook list, DDS 1953, the Nordic and dating work); the
+"What this is" counts and the file table are recomputed from the CSVs and manifest.json; a line on the checks since v99.
+README top, rewritten for readers (2026-12-04, wording clean-up): a two-sentence status, a dated list of
+recent changes, and the quality-control detail moved into its own short section. Idempotent: run after
+rel_docs_patch and again after rel_postpatch_v2 (which re-adds the old 'New in this build' / 'Update' lines).
+Usage: python3 rel_readme_v1.py <release dir> <DATA v> <master v> <texts v> <date>"""
+import sys, re
+R, DV, MV, TV, DATE = sys.argv[1:6]
+f = f'{R}/README.md'; s = open(f, encoding='utf-8').read()
+head = f"""# Tunes and Texts: Lutheran Hymns in German, Scandinavian and English
+
+Release 0.9, provisional and under review: built {DATE} from the working database DATA v{DV}, Zahn master v{MV} and Zahn texts and links v{TV}. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
+
+Compiled by John Hutchins.
+
+## Recent changes
+- **2026-12-16 (DATA v206):** page links for 100 hymns in Andreas Hauge's *Psalmebog til Kirke- og Huus-Andagt* (Skien 1863, HathiTrust).
+- **2026-12-16 (DATA v205):** HathiTrust page links for the Swedish hymnal of 1819 (Rock Island 1885 printing; 130 rows) and Landstad's *Kirkesalmebog* (Bergen 1899 copy; 183 rows, incl. the 1869 numbers).
+- **2026-12-16 (DATA v204):** links from 2,580 rows to the hymn's page in a public-domain scan or text: the Finnish hymnals of 1886 and 1701 (each hymn's text on koraali.fi), the Icelandic *Sálmabók* (1899 printing, HathiTrust), Heczko's Polish *Kancjonał* and the Greenlandic *Tuksiautit* (1818), and Landstad's *Kirkesalmebog* with Blix's *Nokre Salmar* ([1893], with three-part settings), the last three uploaded by the compiler to archive.org. `data/sources/songbook_links.csv` now also lists scans found on HathiTrust for the Swedish hymnal of 1819, the Norwegian Synod's hymnal (1903),.
+- **2026-12-15 (DATA v203):** 12 more of the hymns the *Sálmabók* of 1886 marks as translated now name their original (5 German, 5 Danish, 2 English, e.g. *Lobe den Herren*, *Wenn mein Stündlein vorhanden ist*, *Abide with me*), each marked *probable*.
+- **2026-12-15 (DATA v202):** the Icelandic *Sálmabók* of 1886 (1899 printing): 171 hymns already in the data now show this book among their hymnals, and 466 more Icelandic texts were added from its first-line index — 266 Icelandic originals and 200 hymns the book marks as translated (20 with the German or Danish original named; the rest still to identify).
+- **2026-12-14 (DATA v196–v201):** texts of German origin in three more languages, from books shared by a reader: Polish (PL-) from Heczko's *Kancjonał* (Cieszyn, 16th ed. [1914?]), taking only the hymns the book itself marks as translated from German; Lithuanian (LT-) from Bretkūnas's *Giesmes Duchaunas* (1589), the hymns translated from the German *Geistliche Lieder* and those reprinted from Mažvydas that follow a German hymn; and Greenlandic (KL-) from the Moravian hymnal *Tuksiautit* (Gnadau 1818), which prints the German hymn or stanza each hymn renders. German originals named from the books' own marks are *probable*; the Greenlandic headings were read by OCR, and about 85 hymns are still to add.
+- **2026-12-14 (DATA v195):** tune pages now also link to the page that prints the tune in Berggreen's four-voice *Melodier* (1st ed., 1853), Bielefeldt's *Melodier til Psalmebog for Kirke og Hjem* (1900), Haeffner's *Svensk Choralbok* (1820) and Kingo's *Gradual* (1699), all public-domain scans on archive.org. Melody-by-melody page indexes of the first three books (`data/sources/bielefeldt_1900_melodies.csv`, `haeffner_1820_melodies.csv`, and the Berggreen columns of `berggreen_origins.csv`) and 17 melodies of the Gradual (`kingo_graduale_1699_melodies.csv`); a melody is tied to a Zahn tune only by name through data we already held, or where its opening was read, and every such tie is marked *probable*.
+- **2026-12-14 (DATA v194):** links to the page in a public-domain scan for 1,211 rows of six Danish and Norwegian books: Pontoppidan 1740, Breitendich 1764, Guldberg 1779, Belsheim 1876, Foltmar 1785 and Kingo's hymnal (column 'Scan page (link, 2026-12-14)'). The scans are on archive.org, nb.no and Google Books, and each page rule was checked on the page images. `data/sources/songbook_links.csv` lists the 78 hymnals and chorale books our tables cite: full title, public-domain status, scan, how its page links work, and whether it can be a source of settings (only public-domain books that print music). Tune pages now link to the page of Breitendich (1764) or Foltmar (1785) that prints the tune.
+- **2026-12-14 (DATA v191–v193):** Den Danske Salmebog (1953) matched to 721 Danish rows (credit line and melody heading); 36 duplicate Danish rows merged; 259 rows dated earlier from its credits.
+- **2026-12-08 to 12-12 (DATA v99–v190, Zahn texts v18):** Danish, Norwegian and Swedish texts grew from 1,106 to 3,025 rows (Swedish hymnals of 1695 and 1819, the Danish Reformation hymnals, Norwegian-American and Danish-American hymnals), and other-language texts from 475 to 1,783 (Finnish hymnals of 1701 and 1886, Icelandic). Every text now has its earliest known year, with what kind of year it is and its source. German texts were checked against Fischer's Kirchenlieder-Lexicon, Fischer–Tümpel, Wackernagel, Koch and König (1738).
+- **2026-12-12, charts:** a new Charts page (how hymns moved between languages, who translated whom, translation coverage by German author, a map of where the tunes were first printed, the meter landscape, which hymnals share which hymns, the most printed hymns); a "Life in print" chart on tune pages, and "In the hymnals, over time" and "A hymn's journey" on hymn pages. Drawn in the browser from the site data and `site-data/viz.json` (`build/viz/viz_data.py`); D3 and the map outlines are in `assets/vendor/`.
+- **2026-12-04 (DATA v98):** accents restored on 234 Czech first lines, which came from hymnary.org without diacritics; 21 lines that were misread in that source are marked for checking against the print.
+- **2026-12-01 (DATA v97, Zahn master v17, Zahn texts v13):** 3 cut-off first lines of Matthew Carver's translations completed; 2 titles from Julian marked as duplicates; a German line taken out of the English list; headings for 16 Zahn tunes as Zahn prints them; notes in brackets moved out of 191 first lines (Zahn's *weltl.* is now a secular-song mark).
+- **2026-12-01, links out:** `data/core/outside_links.csv` (2,646 links from 320 people, 221 texts and 4 tunes to Wikidata, Wikipedia, IMSLP, CPDL, hymnary.org, Deutsche Biographie and Bach digital); `data/core/cpdl_settings.csv` (1,911 choral settings and 149 text pages on the Choral Public Domain Library, for 762 texts); `data/core/bach_settings.csv` (J. S. Bach's settings of 292 Zahn tunes, from bach-chorales.com); a Wikidata column in `persons.csv`.
+- **2026-11-23:** `data/core/persons.csv` (377 authors, translators and composers with dates and GND/VIAF IDs) and `data/core/text_guidance.csv` (place in the family tree, own or borrowed tune, copyright guidance); German and Danish first lines spell- and OCR-checked.
+
+Every version of the working database is listed in `CHANGELOG.md`.
+
+"""
+qc = """## How it was checked
+- **QC #2** (2026-11-14 to 11-19): seeded random samples in 16 batches, one per way the data were made. A batch passed at no more than 1 serious error in 60 or more rows; every error found was fixed and looked for wherever else it could occur.
+- **QC #3** (2026-11-20): an automated check of every row, a full read of the latest changes, and a 500-row random sample with 1 serious error, so the serious-error rate is at most about 1 % at 95 % confidence. That error and 25 mislabelled rows found by the sweep were fixed.
+- **Last additions** (DATA v89): Finnish melodies re-read from the hymnal's printed music and Czech links checked against the Evangelický zpěvník 2021; 2 serious errors found and fixed in DATA v90.
+- **Since 2026-12-08** (DATA v99–v206): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
+
+"""
+i = s.index('## What this is')
+if '**Since 2026-12-08**' not in s:
+    s = s.replace("fixed in DATA v90.\n\n## Method", "fixed in DATA v90.\n- **Since 2026-12-08** (DATA v99–v206): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.\n\n## Method", 1)
+s = head + s[i:]
+if '## How it was checked' not in s:
+    s = s.replace('## Method', qc + '## Method', 1)
+s = re.sub(r'release 0\.9 \(provisional, \d{4}-\d{2}-\d{2}\)', f'release 0.9 (provisional, {DATE})', s)
+# counts and file table from the CSVs (2026-12-14)
+import csv, json, collections
+def rows(n):
+    with open(f'{R}/data/core/{n}', encoding='utf-8-sig') as g: return list(csv.DictReader(g))
+nd = rows('de_texts_added.csv'); sc = rows('scandinavian_texts.csv'); ol = rows('other_language_texts.csv')
+c = collections.Counter(r['Text ID'][:2] for r in sc); o = collections.Counter(r['Text ID'][:2] for r in ol)
+fmt = lambda n: f'{n:,}'
+ndup = sum('DUPLICATE' in r['Status'] for r in nd); last = max(r['Text ID'] for r in nd)
+s = re.sub(r'and [\d,]+ added by this project \(DE-05898…DE-\d+; \d+ of them', f'and {fmt(len(nd))} added by this project (DE-05898…{last}; {ndup} of them', s)
+s = re.sub(r'\(([\d,]+) English–tune links\)', f"({fmt(len(rows('en_tune_links.csv')))} English–tune links)", s)
+s = re.sub(r'- \*\*[\d,]+ Danish, Norwegian and Swedish texts\*\*, linked to their German originals and to Zahn tunes \([\d,]+ links\)',
+           f"- **{fmt(len(sc))} Danish, Norwegian and Swedish texts** (Danish {fmt(c['DA'])}, Swedish {fmt(c['SV'])}, Norwegian {fmt(c['NO'])}), linked to their German originals and to Zahn tunes ({fmt(len(rows('scandinavian_tune_links.csv')))} links; more tunes in the column 'Nordic tune(s)')", s)
+s = re.sub(r'- \*\*[\d,]+ Finnish, Czech, Slovak, Polish and Spanish texts\*\*:[^\n]*',
+           f"- **{fmt(len(ol))} Finnish, Icelandic, Czech, Slovak and other texts**: Finnish (FI-, {fmt(o['FI'])}: the hymnals of 1701, 1886 and 1986), Icelandic (IS-, {o['IS']}), biblical-Czech translations of the Tranoscius tradition from the Cithara Sanctorum (CS-, {o['CS']}) and their modern Slovak forms from the Evanjelický spevník (SK-, {o['SK']}), Polish (PL-, {o['PL']}), Lithuanian (LT-, {o['LT']}) and Greenlandic (KL-, {o['KL']}) texts of German origin, and a few Spanish (ES-, {o['ES']}) and Faroese (FO-, {o['FO']}) texts.", s)
+M = json.load(open(f'{R}/manifest.json'))
+tab = '| File | Rows | From sheet |\n|---|---|---|\n' + ''.join(f"| `{m['file']}` | {fmt(m['rows'])} | {m['sheet']} |\n" for m in M)
+s = re.sub(r'\| File \| Rows \| From sheet \|\n\|---\|---\|---\|\n(?:\|[^\n]*\n)+', lambda _: tab, s, 1)
+s = s.replace("(DE-, DA-, NO-, SV-, FI-, CS-", "(DE-, DA-, NO-, SV-, FI-, CS-")
+s = s.replace("FI- (Finnish), CS- (Czech", "FI- (Finnish), IS- (Icelandic), FO- (Faroese), LT- (Lithuanian), KL- (Greenlandic), CS- (Czech")
+s = s.replace("IS- (Icelandic), FO- (Faroese), CS- (Czech", "IS- (Icelandic), FO- (Faroese), LT- (Lithuanian), KL- (Greenlandic), CS- (Czech")
+s = s.replace("LT- (Lithuanian), KL- (Greenlandic), LT- (Lithuanian), KL- (Greenlandic), ", "LT- (Lithuanian), KL- (Greenlandic), ")
+open(f, 'w', encoding='utf-8').write(s)
+print('README top rewritten')

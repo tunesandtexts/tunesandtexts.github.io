@@ -91,7 +91,7 @@
 
   function load() {
     var names = ['texts.json', 'tunes.json', 'links.json', 'evidence.json', 'appear.json', 'hymnals.json',
-      'people.json', 'tunenames.json', 'meta.json', 'tunelinks.json', 'cpdl.json'];
+      'people.json', 'tunenames.json', 'meta.json', 'tunelinks.json', 'cpdl.json', 'nordic.json'];
     var done = 0;
     return Promise.all(names.map(function (n) {
       return getJSON(n).then(function (d) {
@@ -103,6 +103,10 @@
     })).then(function (r) {
       var texts = r[0], tunes = r[1], links = r[2];
       S.ev = r[3]; S.appear = r[4]; S.hymnals = r[5]; S.people = r[6]; S.tunenames = r[7]; S.meta = r[8]; S.tunelinks = r[9] || {}; S.cpdl = r[10] || {};
+      var nd = r[11] || { t: [], z: {} };
+      S.nordic = { t: {}, list: nd.t, z: nd.z || {}, byText: {} };
+      nd.t.forEach(function (n) { S.nordic.t[n[0]] = n; n.n = norm(n[1]); n[10].forEach(function (x) { (S.nordic.byText[x[0]] = S.nordic.byText[x[0]] || []).push([n[0], x[1]]); }); });
+      S.nordic.list.sort(function (a, b) { return a.n.localeCompare(b.n); });
       texts.forEach(function (t) {
         S.texts[t[0]] = t;
         t.n = norm(t[2]);
@@ -112,6 +116,7 @@
       texts.forEach(function (t) {
         if (t[5]) (S.kids[t[5]] = S.kids[t[5]] || []).push(t[0]);
       });
+      tunes = tunes.filter(function (u) { return !u[17]; });   // 2026-12-16: leave out the 79 master rows marked as duplicates of another row
       tunes.forEach(function (u) { S.tunes[u[0]] = u; u.n = norm(u[5]); });
       S.tlistTunes = tunes;
       S.links = links;
@@ -274,8 +279,8 @@
   // ------------------------------------------------------------------ views
   var FILTER_LANGS = [['de', 'German'], ['en', 'English'], ['da', 'Danish'], ['no', 'Norwegian'], ['nn', 'Nynorsk'], ['sv', 'Swedish'], ['fi', 'Finnish'], ['is', 'Icelandic'], ['fo', 'Faroese'], ['cs', 'Czech'], ['sk', 'Slovak'], ['pl', 'Polish'], ['lt', 'Lithuanian'], ['kl', 'Greenlandic'], ['es', 'Spanish']];
   var PDLABEL = { pd: 'Public domain', pd70: 'Likely public domain (life + 70)', cr: 'Probably in copyright', '': 'Copyright not known' };
-  function blankFilters() { return { langs: [], origin: '', hymnal: '', hymnalNot: false, author: '', authorNot: false, trBy: '', trMode: 'has', start: '', notes: '', meter: '', tune: '', link: '', from: '', to: '', pd: '', tfrom: '', tto: '', fam: '' }; }
-  function filtersOn(f) { return f.langs.length || f.origin || f.hymnal || f.author || f.trBy || f.start || f.notes || f.meter || f.tune || f.link || f.from || f.to || f.pd || f.tfrom || f.tto || f.fam; }
+  function blankFilters() { return { fit: '', langs: [], origin: '', hymnal: '', hymnalNot: false, author: '', authorNot: false, trBy: '', trMode: 'has', start: '', notes: '', meter: '', tune: '', link: '', from: '', to: '', pd: '', tfrom: '', tto: '', fam: '' }; }
+  function filtersOn(f) { return f.fit || f.langs.length || f.origin || f.hymnal || f.author || f.trBy || f.start || f.notes || f.meter || f.tune || f.link || f.from || f.to || f.pd || f.tfrom || f.tto || f.fam; }
   var PAIR = 'display:flex;flex-direction:column;gap:6px';
   var EXCL = 'display:flex;flex-direction:row;align-items:center;gap:6px;font-weight:400;font-size:var(--t-sm)';
   var START_NOTES = [['', 'Any'], ['0', 'C'], ['1', 'C♯ / D♭'], ['2', 'D'], ['3', 'E♭ / D♯'], ['4', 'E'], ['5', 'F'], ['6', 'F♯ / G♭'], ['7', 'G'], ['8', 'A♭ / G♯'], ['9', 'A'], ['10', 'B♭ / A♯'], ['11', 'B']];
@@ -312,6 +317,7 @@
       '<label for="f-notes">Tune\'s first notes (Zahn)<input type="text" id="f-notes" value="' + esc(f.notes) + '" placeholder="e.g. B A G or Bb A G" spellcheck="false"></label>' +
       '<label for="f-fam">Place in the family tree<select id="f-fam">' + [['', 'Any'], ['orig', 'Originals only (top of the tree)'], ['origk', 'Originals that have translations'], ['tr', 'Translations only']].map(function (o) {
         return '<option value="' + o[0] + '"' + (f.fam === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+      '<label for="f-fit">Meter against the original<select id="f-fit">' + [['', 'Any'], ['yes', 'Same meter: fits the original\'s tunes'], ['no', 'Different meter']].map(function (o) { return '<option value="' + o[0] + '"' + (f.fit === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       '<label for="f-link">Link to the original<select id="f-link">' + [['', 'Any'], ['sure', 'From the source (no label)'], ['p', 'Probable'], ['c', 'Check'], ['none', 'No original linked']].map(function (o) {
         return '<option value="' + o[0] + '"' + (f.link === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       '<label for="f-pd">Copyright status<select id="f-pd">' + [['', 'Any (show everything)'], ['pd', 'Public domain'], ['pd+', 'Public domain or likely (life + 70)'], ['cr', 'Probably in copyright'], ['unk', 'Not known']].map(function (o) {
@@ -324,12 +330,12 @@
       '<span class="muted" style="font-size:var(--t-sm)">Filters work with or without words in the search box, and all filters must match (AND). “Language of the original” follows each text up its family tree to the text that started it, and covers that text as well as its translations; a text with no earlier original identified counts as the original itself. “Unconfirmed” keeps the families whose top text is a non-German text not yet confirmed as an original (an earlier, often German, source may still turn up). Tick “Exclude” to turn the hymnal or author filter round (NOT). “Has no translation by…” keeps texts none of whose translations, at any step down the family tree, credits that name: e.g. German + Originals only + Has no translation by Carver. Starting note and first notes are pitches as Zahn prints the tune, in his key, not as a modern hymnal may set it; type first notes with spaces (B A G, Bb A G, or German fis/es); the octave is ignored. “Own tune” means Zahn prints the tune under the original hymn (it first appeared with it); “only borrowed” means the original had no tune of its own: every melody it was sung to was first printed with another text; “another melody” is a tune the original does not have. Tune years narrow to those tunes. “Originals” are the hymns at the top of a family tree, whatever their tune; a text with no original linked counts as an original. The year is the date the source gives for the text (Zahn\'s earliest tune year for German texts). Copyright status is guidance from print dates and death dates, not legal advice: see <a href="#about">About</a>.</span></div></details>' +
       '<div id="results"></div></div>' +
       '<aside class="browse card"><div><h3>Browse tunes</h3><ul><li><a href="#tunes-az">By first line, A–Z</a></li>' +
-      '<li><a href="#tunes-zahn">By Zahn number</a></li><li><a href="#tunes-meter">By meter</a></li></ul></div>' +
+      '<li><a href="#tunes-zahn">By Zahn number</a></li><li><a href="#tunes-meter">By meter</a></li><li><a href="#tunes-nordic">Nordic tunes</a> (not in Zahn)</li><li><a href="#sources-zahn">Zahn\'s sources</a>: the books the melodies come from</li></ul></div>' +
       '<div><h3>Browse texts</h3><ul><li><a href="#people">Authors and translators</a></li><li><a href="#hymnals">Hymnals</a> (Pontoppidan 1740, Landstad, TLH, ELH …)</li></ul></div>' +
       '<div><h3>Tools</h3><ul><li><a href="#melody">Melody search</a>: play a few notes, find the Zahn tunes that open that way</li>' +
-      '<li><a href="#compare">Compare two hymnals</a>: shared hymns and tunes</li></ul></div>' +
+      '<li><a href="#compare">Compare two hymnals</a>: shared hymns and tunes</li><li><a href="#open">Open questions</a>: links still marked probable or check</li><li><a href="#convert">Tune number converter</a>: a number in one chorale book, found in the others</li><li><a href="#untranslated">Never translated</a>: originals with no translation yet</li></ul></div>' +
       '<div><h3>In the index</h3><div class="stats">' +
-      '<div><b>' + fmt(m.tunes) + '</b>Zahn tunes</div><div><b>' + fmt(L.de || 0) + '</b>German texts</div>' +
+      '<div><b>' + fmt(m.tunes) + '</b>Zahn tunes</div><div><b>' + fmt(S.nordic.list.length) + '</b>Nordic tunes</div><div><b>' + fmt(L.de || 0) + '</b>German texts</div>' +
       '<div><b>' + fmt(L.en || 0) + '</b>English texts</div><div><b>' + fmt((L.da || 0) + (L.no || 0) + (L.nn || 0) + (L.sv || 0)) + '</b>Scandinavian texts</div>' +
       '<div><b>' + fmt((L.fi || 0) + (L.is || 0) + (L.fo || 0) + (L.cs || 0) + (L.sk || 0) + (L.pl || 0) + (L.es || 0)) + '</b>Finnish, Icelandic, Czech …</div><div><b>' + fmt(m.links) + '</b>text–tune links</div>' +
       '</div></div></aside></div>');
@@ -345,7 +351,7 @@
       f.hymnalNot = $('#f-hymnal-not', v).checked; f.authorNot = $('#f-author-not', v).checked;
       f.trMode = $('#f-trmode', v).value; f.trBy = $('#f-trby', v).value.trim();
       f.start = $('#f-start', v).value; f.notes = $('#f-notes', v).value.trim();
-      f.meter = $('#f-meter', v).value.trim(); f.tune = $('#f-tune', v).value; f.link = $('#f-link', v).value; f.fam = $('#f-fam', v).value;
+      f.meter = $('#f-meter', v).value.trim(); f.tune = $('#f-tune', v).value; f.link = $('#f-link', v).value; f.fam = $('#f-fam', v).value; f.fit = $('#f-fit', v).value;
       f.from = $('#f-from', v).value.trim(); f.to = $('#f-to', v).value.trim(); f.pd = $('#f-pd', v).value; f.tfrom = $('#f-tfrom', v).value.trim(); f.tto = $('#f-tto', v).value.trim();
     }
     $('#f-apply', v).addEventListener('click', function () { readFilters(); go(); });
@@ -363,7 +369,7 @@
 
   function textRow(id) {
     var t = T(id);
-    return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(id) + '</span>' + badge(t[6]) +
+    return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(id) + '</span>' + badge(t[6]) + originalChip(t) +
       (flagVal(t, 'dup:') ? ' <span class="badge n">duplicate</span>' : '') + '</div>' +
       '<div class="sub">' + esc(stripDates(t[3])) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(id) + '</span>' +
       (t[5] && T(t[5]) ? ' · from ' + esc(LANGS[T(t[5])[1]] || '') + ' “' + esc(T(t[5])[2]) + '”' : '') + '</div></li>';
@@ -492,6 +498,7 @@
       if (f.tune === 'no') { if (sp.all.length) return false; }
       else if (!pool.some(function (n) { return tuneYearOk(n, f) && tuneNotesOk(n, f); })) return false;
     }
+    if (f.fit && meterFit(t) !== f.fit) return false;
     if (f.fam) {
       if (f.fam === 'tr' && !t[5]) return false;
       if ((f.fam === 'orig' || f.fam === 'origk') && t[5]) return false;
@@ -673,7 +680,7 @@
       }
     }
     var tunesHtml = ls.length ? (via ? '<p class="muted">No tune is recorded for this text itself. These are the tunes of its original, ' + textLink(via) + ' <span class="id">' + esc(via) + '</span>.</p>' : '') + tuneRows(ls)
-      : '<p class="muted">No tune is recorded for this text' + (t[1] !== 'de' && !parent ? ' (its original is not identified)' : '') + '.</p>';
+      : (S.nordic.byText[id] ? '' : '<p class="muted">No tune is recorded for this text' + (t[1] !== 'de' && !parent && originalStatus(t) !== 'yes' ? ' (its original is not identified)' : '') + '.</p>');
 
     var ap = (S.apByText[id] || []).slice().sort(function (a, b) { return natcmp(a[1], b[1]) || natcmp(a[2], b[2]); });
     var apHtml = ap.length ? '<ul class="plain">' + ap.map(function (a) {
@@ -686,15 +693,15 @@
 
     view('<div class="crumbs"><a href="#home">Search</a><span>›</span><span>' + esc(LANGS[t[1]] || t[1]) + ' text</span><span class="id">' + esc(id) + '</span></div>' +
       '<div class="record-head">' + '<div>' + langChip(t[1]) + ' <span class="muted">' + esc(LANGS[t[1]] || '') + '</span></div>' +
-      '<h1>' + esc(t[2]) + '</h1><div class="meta">' + (auth ? '<span><b>' + (t[1] === 'de' || !parent ? 'Author' : 'Translator / credit') + ':</b> ' + auth + '</span>' : '') +
-      (t[4] ? '<span><b>Meter:</b> <a href="#meter-' + t[4].replace(/[^0-9A-Za-z]+/g, '-') + '">' + esc(t[4]) + '</a></span>' : '') +
+      '<h1>' + esc(t[2]) + originalChip(t) + '</h1><div class="meta">' + (auth ? '<span><b>' + (t[1] === 'de' || !parent ? 'Author' : 'Translator / credit') + ':</b> ' + auth + '</span>' : '') +
+      (t[4] ? '<span><b>Meter:</b> <a href="#meter-' + t[4].replace(/[^0-9A-Za-z]+/g, '-') + '">' + esc(t[4]) + '</a> ' + meterFitHtml(t) + '</span>' : '') +
       (t[8] ? '<span><b>Year:</b> ' + esc(t[8]) + '</span>' : '') + '<span class="pd pd-' + (t[10] || 'unk') + '" title="' + esc(t[11] || 'No print date or death date known') + '">' + PDLABEL[t[10] || ''] + '</span>' + '<span class="id">' + esc(id) + '</span></div>' +
       (ext ? '<div class="extlinks">' + ext + '</div>' : '') + notes.join('') + '</div>' +
       '<div class="two"><div class="section"><h2>Family of translations <span class="count">' + treeSize + ' text' + (treeSize === 1 ? '' : 's') + '</span></h2>' +
       (treeSize === 1 ? '<p class="muted">No translation or original of this text is recorded yet.</p>' : '') +
       '<ul class="tree">' + nodeHtml(root, id, 0) + '</ul></div>' +
-      '<div class="section"><h2>Tunes</h2>' + tunesHtml + '<h2>In hymnals</h2>' + apHtml + cpdlTextHtml(id) + '</div></div>' +
-      '<div id="inbooks"></div><div id="journey"></div>' +
+      '<div class="section"><h2>Tunes</h2>' + tunesHtml + nordicForText(id) + '<h2>In hymnals</h2>' + apHtml + cpdlTextHtml(id) + '</div></div>' +
+      familyTunesHtml(id) + '<div id="inbooks"></div><div id="journey"></div>' +
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
     if (window.TTCharts) window.TTCharts.journey(id, $('#journey'));
     if (window.TTCharts) window.TTCharts.hymnalStrip(id, $('#inbooks'));
@@ -773,15 +780,15 @@
     view('<div class="crumbs"><a href="#tunes-zahn">Tunes</a><span>›</span><span>Zahn vol. ' + esc(u[1]) + '</span></div>' +
       '<div class="record-head"><div><span class="lang tune">Zahn</span> <span class="muted">Tune ' + esc(no) + '</span></div>' +
       '<h1>' + esc(u[5] || 'Zahn ' + no) + '</h1><div class="meta"><span><b>Zahn</b> ' + esc(no) + '</span>' +
-      '<span><b>Vol.</b> ' + esc(u[1]) + ', p. ' + esc(u[2]) + '</span>' + (u[4] ? '<span><b>Syllables:</b> ' + esc(u[4]) + '</span>' : '') + '</div>' +
+      '<span><b>Vol.</b> ' + esc(u[1]) + ', p. ' + esc(u[2]) + '</span>' + '<span><a href="#convert-' + esc(no) + '">Numbers in other books</a></span>' + (u[4] ? '<span><b>Syllables:</b> ' + esc(u[4]) + '</span>' : '') + '</div>' +
       '<div class="extlinks">' + (u[16] ? '<a href="' + esc(u[16]) + '" rel="noopener">Scan: Zahn ' + esc(u[1]) + ', p. ' + esc(u[2]) + ' (archive.org)</a>' : '') + '</div></div>' +
       '<div class="two"><div class="section">' +
       (u[12] ? '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening notes as read from Zahn (pitches only' + (u[10] ? ', key signature ' + esc(u[10]) : '') + '). Reading confidence: ' + esc(u[13] || 'not given') + '. Check the scan for the rhythm.</p></div>' : '<p class="muted">No opening notes recorded.</p>') +
       '<div class="card facts">' + fact('Text in Zahn', esc(u[5]) + (de.length ? ' · ' + de.slice(0, 2).map(function (l) { return textLink(l[0]); }).join(', ') : '')) +
-      fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7])) + fact('First source', esc(u[8])) + fact('Year', esc(u[9])) +
+      fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7])) + fact('First source', esc(u[8]) + (u[18] ? ' · ' + sourceLink(u[18]) + badge(BIBL[u[19]]) : '') + (u[20] ? ' · <a href="' + esc(u[20][0]) + '" rel="noopener" title="Scan of the leaf or page Zahn cites, in a digitized copy of the same edition">▶ the page in the source (' + esc(u[20][1]) + ')</a>' + (u[20][2] ? badge('c') : '') : '')) + fact('Year', esc(u[9])) +
       fact('Meter type', esc(u[3])) + fact('Time', esc(u[11])) + fact('Same melody as', same.map(tuneLink).join(', ')) +
       fact('Duplicate of', esc(u[17] ? 'master row ' + u[17] : '')) + '</div>' +
-      '<div id="tune-life"></div>' + settingsHtml(no, u) +
+      '<div id="tune-life"></div>' + settingsHtml(no, u) + nordicNamesForTune(no) +
       '<div class="section"><h2>Listen / scores</h2>' + (listen.length ? '<p class="muted">Settings of this tune or text on hymnary.org. A setting may follow a different variant than Zahn ' + esc(no) + '.</p><ul class="plain">' +
         listen.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p class="muted">No hymnary.org tune is matched to this Zahn number yet. The scan above shows the full melody.</p>') + '</div>' +
       '</div><div class="section"><h2>Texts sung to this tune <span class="count">' + ls.length + ' links</span></h2>' + (textsHtml || '<p class="muted">No text is linked to this tune.</p>') + '</div></div>' +
@@ -850,7 +857,7 @@
     return h + '</div>';
   }
   function tunesTabs(on) {
-    return '<div class="tabs">' + [['tunes-az', 'First line A–Z'], ['tunes-zahn', 'Zahn number'], ['tunes-meter', 'Meter']].map(function (x) {
+    return '<div class="tabs">' + [['tunes-az', 'First line A–Z'], ['tunes-zahn', 'Zahn number'], ['tunes-meter', 'Meter'], ['tunes-nordic', 'Nordic tunes'], ['sources-zahn', 'Zahn\'s sources']].map(function (x) {
       return '<a href="#' + x[0] + '"' + (x[0] === on ? ' class="on"' : '') + '>' + x[1] + '</a>';
     }).join('') + '</div>';
   }
@@ -1137,6 +1144,11 @@
       '<li><b>' + fmt(L.en || 0) + ' English texts</b>, most linked to the German (or Latin) text they translate.</li>' +
       '<li><b>' + fmt((L.da || 0) + (L.no || 0) + (L.nn || 0) + (L.sv || 0)) + ' Danish, Norwegian and Swedish texts</b>, including the whole of Pontoppidan\'s <i>Den nye Psalme-Bog</i> (1740) checked against Breitendich\'s melody book (1764).</li>' +
       '<li><b>' + fmt((L.fi || 0) + (L.is || 0) + (L.fo || 0) + (L.cs || 0) + (L.sk || 0) + (L.pl || 0) + (L.lt || 0) + (L.kl || 0) + (L.es || 0)) + ' Finnish, Icelandic, Faroese, Czech, Slovak, Polish, Lithuanian, Greenlandic and Spanish texts.</b></li></ul>' +
+      '<h2>Scope</h2><p>Release 1.0 aims to cover <b>Lutheran hymns written up to 1900</b>, with the same cut-off for every language: the German hymns with Zahn\'s melodies, their translations, and the hymns first written in Danish, Norwegian, Swedish, Finnish, Icelandic and the other languages of the Lutheran north and east. A few later texts stay where a hymnal of the period prints them or they carry an older tune. Folk melodies come in only with a trustworthy source. Beside Zahn\'s ' + fmt(m.tunes) + ' melodies stands a <a href="#tunes-nordic">Nordic tune index</a> of ' + fmt(S.nordic.list.length) + ' melodies of the Nordic traditions that are not in Zahn.</p>' +
+      (function () { var oc = originalsCount(), ks = LORDER.filter(function (l) { return oc.yes[l] || oc.unsure[l] || oc.tr[l]; });
+        return '<p><b>Originals</b> are the texts at the top of a family: not translations of anything earlier in the index. Counted from the current data:</p><div class="tablewrap"><table><thead><tr><th>Language</th><th class="num">Originals</th><th class="num">Original or translation? (not confirmed)</th><th class="num">Translations, original not identified</th></tr></thead><tbody>' +
+          ks.map(function (l) { return '<tr><td>' + esc(LANGS[l] || l) + '</td><td class="num">' + fmt(oc.yes[l] || 0) + '</td><td class="num">' + fmt(oc.unsure[l] || 0) + '</td><td class="num">' + fmt(oc.tr[l] || 0) + '</td></tr>'; }).join('') +
+          '</tbody></table></div><p class="muted">“Not confirmed”: no earlier original has been found, but no source says the text is an original either, or says so only as probable; an earlier (often German) source may still turn up. The search filter <i>Place in the family tree: Originals only</i> lists every text at the top of a family, in all three columns; on a text\'s page a confirmed original is marked <span class="badge o">original</span>. Links still in doubt are gathered on the <a href="#open">Open questions</a> page.</p>'; })() +
       '<p><b>No hymn texts are included</b>: only first lines, authors and translators, and sources, as in Julian\'s <i>Dictionary of Hymnology</i> and on hymnary.org.</p>' +
       '<h2>How sure is each link?</h2><ul><li><b>No label</b>: taken from the source itself (Zahn\'s register, the printed hymnal, the translator\'s own note), or checked against it.</li>' +
       '<li><span class="badge p">probable</span> one source, or a reading that is very likely but not certain. Shown on purpose, with its evidence.</li>' +
@@ -1165,6 +1177,7 @@
       $('#dl', v).innerHTML = '<h1>Download the data</h1><p>All files are UTF-8 CSV, CC0 for the project\'s own work (see <a href="#sources">Sources</a> for the terms of the values drawn from sources). Columns are explained in <a href="DATA_DICTIONARY.md">DATA_DICTIONARY.md</a>.</p>' +
         (/github\.io$|localhost|127\.0\.0\.1/.test(location.hostname) ? '' : '<p class="notice amber">This is the private preview: the files below download from the GitHub site once it is live, not from here.</p>') +
         '<p><a class="btn primary" href="downloads/Tunes_and_Texts_0.9_provisional.xlsx">Excel workbook, all tables (.xlsx)</a></p>' +
+        '<h2>Data feed</h2><p>Every text, tune, Nordic tune and Zahn source is also a small JSON file of its own, with links to the records it points to: <span class="mono">api/text/DE-03931.json</span>, <span class="mono">api/tune/5142.json</span>, <span class="mono">api/nordic/DK-T0004.json</span>, <span class="mono">api/source/21.json</span>. <a href="api/index.json">api/index.json</a> lists what is there.</p>' +
         Object.keys(groups).sort().map(function (g) {
           return '<h2 class="mono" style="font-size:1rem">' + esc(g) + '</h2><div class="tablewrap"><table><thead><tr><th>File</th><th class="num">Rows</th><th class="num">Size</th></tr></thead><tbody>' +
             groups[g].map(function (f) { return '<tr><td><a href="' + esc(f.path) + '">' + esc(f.path.split('/').pop()) + '</a></td><td class="num">' + (f.rows != null ? fmt(f.rows) : '') + '</td><td class="num">' + Math.max(1, Math.round(f.bytes / 1024)) + ' KB</td></tr>'; }).join('') +
@@ -1205,6 +1218,363 @@
     $('#dlg-close').focus();
   }
 
+  // ------------------------------------------------------------------ release 1.0 (2026-12-16): Nordic tunes, Zahn's sources, open questions, originals
+  function NT(id) { return S.nordic.t[id]; }
+  function nordicLink(id) { var n = NT(id); return n ? '<a href="#ntune-' + esc(id) + '">' + esc(n[1]) + '</a>' : '<span class="id">' + esc(id) + '</span>'; }
+  var TRAD = { Danish: 'dk', Norwegian: 'no', Swedish: 'sv', Finnish: 'fi', Faroese: 'fo' };
+  function tradChip(tr) { return '<span class="lang tune" title="' + esc(tr) + ' melody">' + esc((TRAD[tr] || tr || '').toUpperCase()) + '</span>'; }
+  function nordicRow(id) {
+    var n = NT(id);
+    return '<li>' + tradChip(n[3]) + '<div class="main"><a href="#ntune-' + esc(id) + '"><span class="first">' + esc(n[1]) + '</span></a></div>' +
+      '<div class="sub">' + esc([n[6], n[4]].filter(Boolean).join(' · ')) + ' · <span class="id">' + esc(id) + '</span>' +
+      (n[10].length ? ' · ' + n[10].length + ' text' + (n[10].length === 1 ? '' : 's') : '') + '</div></li>';
+  }
+  // A text with no original linked is the top of its family. It is shown as an original only when that is not in doubt.
+  // 'yes' an original; 'tr' a translation whose original is not identified; 'unsure' neither settled
+  function originalStatus(t) {
+    if (!t || t[5] || flagVal(t, 'dup:') || hasFlag(t, 'nd') || hasFlag(t, 'title')) return '';
+    if (!originUnsure(t)) return 'yes';
+    return /^\s*(translation|revision|nynorsk version)/i.test(String(t[9] || '')) || t[1] === 'en' ? 'tr' : 'unsure';
+  }
+  function originalChip(t) {
+    var o = originalStatus(t);
+    return o === 'yes' ? ' <span class="badge o" title="Not a translation: the text at the top of its family">original</span>' :
+      o === 'unsure' ? ' <span class="badge c scholar-only" title="No earlier original found; not confirmed as an original">original?</span>' : '';
+  }
+  function viewTunesNordic(letter) {
+    setTitle('Nordic tunes');
+    letter = (letter || '').toLowerCase();
+    var all = S.nordic.list, list = letter ? all.filter(function (n) { return (n.n[0] || '#') === letter; }) : all;
+    var trad = {}; all.forEach(function (n) { trad[n[3]] = (trad[n[3]] || 0) + 1; });
+    view('<h1>Tunes</h1>' + tunesTabs('tunes-nordic') +
+      '<p class="lede">The Nordic tune index: ' + fmt(all.length) + ' melodies of the Danish, Norwegian, Swedish, Finnish and Faroese traditions that are not in Zahn (' +
+      Object.keys(trad).sort(function (a, b) { return trad[b] - trad[a]; }).map(function (k) { return fmt(trad[k]) + ' ' + esc(k); }).join(', ') +
+      '), each with a permanent ID (DK-T, NO-T, SV-T, FI-T). A melody gets an ID only from a tune book that prints its notes or from a hymnal\'s composer credit; a Nordic melody that is really a German one is listed under its Zahn number instead.</p>' +
+      '<p class="muted">Most of these melodies have not yet been compared note by note with Zahn\'s: some will turn out to be German melodies under a Nordic name. Names are as the earliest source prints them.</p>' +
+      '<div class="letters"><a href="#tunes-nordic"' + (!letter ? ' class="on"' : '') + '>All</a>' + 'abcdefghijklmnopqrstuvwxyz'.split('').map(function (l) {
+        return '<a href="#tunes-nordic-' + l + '"' + (l === letter ? ' class="on"' : '') + '>' + l.toUpperCase() + '</a>'; }).join('') + '</div>' +
+      '<div class="section"><h2>' + (letter ? letter.toUpperCase() : 'All') + ' <span class="count">' + fmt(list.length) + ' tunes</span></h2>' +
+      '<ul class="rows">' + list.map(function (n) { return nordicRow(n[0]); }).join('') + '</ul></div>');
+  }
+  function viewNordicTune(id) {
+    var n = NT(id);
+    if (!n) return viewMissing('No Nordic tune with the ID ' + id + '.');
+    setTitle(n[1]);
+    S.current = { kind: 'tune', id: id, label: n[1] };
+    var fact = function (k, v) { return v ? '<div><span class="k">' + k + '</span><span>' + v + '</span></div>' : ''; };
+    var poss = String(n[8] || '').replace(/\b(\d{1,4}[a-z]?)\b/g, function (m) { return S.tunes[m] ? tuneLink(m) : m; });
+    var notes = /:\s*((?:[A-G][#b]?\d\s*){4,})/.exec(n[9] || '');
+    var texts = n[10].slice().sort(function (a, b) { var A = T(a[0]), B = T(b[0]); return A && B ? (LORDER.indexOf(A[1]) - LORDER.indexOf(B[1])) || natcmp(A[2], B[2]) : 0; });
+    view('<div class="crumbs"><a href="#tunes-nordic">Nordic tunes</a><span>›</span><span>' + esc(n[3]) + '</span></div>' +
+      '<div class="record-head"><div>' + tradChip(n[3]) + ' <span class="muted">' + esc(n[3]) + ' melody</span></div><h1>' + esc(n[1]) + '</h1>' +
+      '<div class="meta"><span class="id">' + esc(id) + '</span></div></div>' +
+      '<div class="two"><div class="section">' +
+      (notes ? '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening notes as read from ' + esc((n[9] || '').split(':')[0]) + ' (pitches only).</p></div>' : '') +
+      '<div class="card facts">' + fact('Earliest source', esc(n[4])) + fact('All sources', esc(n[5])) + fact('Origin / composer', esc(n[6])) +
+      fact('Other names', n[2].map(esc).join('; ')) + fact('Compared with Zahn', esc(n[7])) + fact('Possible Zahn tune', poss + (poss ? ' <span class="badge c">unconfirmed</span>' : '')) + '</div>' +
+      (/^not compared/.test(n[7] || '') ? '<p class="muted">“Not compared with Zahn” means only that nobody has compared the notes yet: the melody may still turn out to be a German one.</p>' : '') + '</div>' +
+      '<div class="section"><h2>Texts sung to this tune <span class="count">' + texts.length + '</span></h2>' +
+      (texts.length ? '<ul class="rows">' + texts.map(function (x) {
+        var t = T(x[0]); if (!t) return '';
+        return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(x[0]) + '</span></div><div class="sub">' + esc(stripDates(t[3])) + (t[3] ? ' · ' : '') +
+          '<span class="id">' + esc(x[0]) + '</span> · ' + esc(x[1]) + '</div></li>'; }).join('') + '</ul>' : '<p class="muted">No text in the index is linked to this melody yet.</p>') + '</div></div>');
+    if (notes) drawIncipit($('#inc'), notes[1].trim(), '');
+  }
+  function nordicForText(id) {
+    var ids = S.nordic.byText[id] || [];
+    if (!ids.length) return '';
+    return '<h3>Nordic melodies <span class="count">' + ids.length + '</span></h3><ul class="rows">' + ids.map(function (x) {
+      var n = NT(x[0]);
+      return '<li>' + tradChip(n[3]) + '<div class="main">' + nordicLink(x[0]) + '</div><div class="sub">' + esc(n[6] || n[4]) + ' · <span class="id">' + esc(x[0]) + '</span> · ' + esc(x[1]) + '</div></li>';
+    }).join('') + '</ul>';
+  }
+  function nordicNamesForTune(no) {
+    var z = S.nordic.z[no] || [];
+    if (!z.length) return '';
+    return '<div class="section"><h2>Nordic names <span class="count">' + z.length + '</span></h2><p class="muted">How Danish, Norwegian, Swedish and Finnish tune books and hymnals name this melody.</p><ul class="plain">' +
+      z.map(function (x) { return '<li><b>' + esc(x[0]) + '</b> <span class="muted">' + esc(x[1]) + '</span>' + (/^probable/.test(x[2]) ? ' <span class="badge p">probable</span>' : /^check/.test(x[2]) ? ' <span class="badge c">check</span>' : '') + '</li>'; }).join('') + '</ul></div>';
+  }
+
+  // Zahn's list of sources (vol. 6, 1893), loaded on first use
+  var ZS = null;
+  function zsources() {
+    if (ZS) return Promise.resolve(ZS);
+    return getJSON('zsources.json').then(function (d) {
+      ZS = { list: d, by: {}, tunes: {} };
+      d.forEach(function (s) { ZS.by[s[0]] = s; });
+      S.tlistTunes.forEach(function (u) { if (u[18]) { var a = (ZS.tunes[u[18]] = ZS.tunes[u[18]] || []); if (a.indexOf(u[0]) < 0) a.push(u[0]); } });  // tunes.json repeats 79 ids (2026-12-16)
+      return ZS;
+    });
+  }
+  var BIBL = { auto: 'p', likely: 'p', unclear: 'c' };
+  function sourceLink(no) { return '<a href="#source-' + esc(no) + '">Zahn\'s source no. ' + esc(no) + '</a>'; }
+  function viewSourcesZahn(page) {
+    setTitle('Zahn\'s sources');
+    var v = view('<h1>Tunes</h1>' + tunesTabs('sources-zahn') + '<div id="zs"><p class="muted">Loading…</p></div>');
+    zsources().then(function (z) {
+      var f = S.state.zsf = S.state.zsf || { q: '', type: '' };
+      var types = {}; z.list.forEach(function (s) { types[s[8]] = 1; });
+      $('#zs', v).innerHTML = '<p class="lede">The ' + fmt(z.list.length) + ' printed and manuscript sources Zahn lists in vol. 6 (1893), in his order (by date). Each page gives the title, place and printer, where Zahn saw the copy, his remarks in brief, the melodies he first found there, a link to the page of vol. 6, and a digitized copy of the book where one has been found.</p>' +
+        '<div class="adv-grid" style="margin-bottom:1rem"><label for="zs-q">Title, place, compiler or year<input type="search" id="zs-q" value="' + esc(f.q) + '" placeholder="e.g. Crüger, Nürnberg, 1609"></label>' +
+        '<label for="zs-type">Kind<select id="zs-type"><option value="">Any</option><option value="*scan"' + (f.type === '*scan' ? ' selected' : '') + '>With a digitized copy</option>' + Object.keys(types).sort().map(function (t) { return '<option' + (f.type === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label></div><div id="zs-list"></div>';
+      function draw() {
+        var q = norm(f.q), list = z.list.filter(function (s) {
+          return (!f.type || s[8] === f.type || (f.type === '*scan' && (s[14] || []).length)) && (!q || norm([s[0], s[1], s[2], s[3], s[4], s[5], s[6]].join(' ')).indexOf(q) >= 0); });
+        var size = 200, p = Math.min(page || 0, Math.max(0, Math.ceil(list.length / size) - 1));
+        $('#zs-list', v).innerHTML = '<div class="section"><h2>' + (f.q || f.type ? 'Found' : 'All sources') + ' <span class="count">' + fmt(list.length) + '</span></h2>' +
+          '<div class="tablewrap"><table><thead><tr><th>No.</th><th>Year</th><th>Source</th><th>Place</th><th>Kind</th><th class="num">Melodies</th><th>Scan</th></tr></thead><tbody>' +
+          list.slice(p * size, p * size + size).map(function (s) {
+            return '<tr><td><a href="#source-' + esc(s[0]) + '">' + esc(s[0]) + '</a></td><td>' + esc(s[1]) + '</td><td><a href="#source-' + esc(s[0]) + '">' + esc(s[2]) + '</a></td><td>' + esc(s[5]) + '</td><td>' + esc(s[8]) + '</td><td class="num">' + ((z.tunes[s[0]] || []).length || '') + '</td><td>' + ((s[14] || []).length ? '<a href="#source-' + esc(s[0]) + '" title="Digitized copy linked">●</a>' : '') + '</td></tr>'; }).join('') +
+          '</tbody></table></div>' + pager(list.length, p, size, 'sources-zahn') + '</div>';
+      }
+      var timer;
+      $('#zs-q', v).addEventListener('input', function () { f.q = this.value; page = 0; clearTimeout(timer); timer = setTimeout(draw, 150); });
+      $('#zs-type', v).addEventListener('change', function () { f.type = this.value; page = 0; draw(); });
+      draw();
+    }).catch(function (e) { $('#zs', v).innerHTML = '<p>Zahn\'s source list could not be loaded. <span class="muted">' + esc(e.message) + '</span></p>'; });
+  }
+  function viewSource(no) {
+    var v = view('<p class="muted">Loading…</p>');
+    zsources().then(function (z) {
+      var s = z.by[no];
+      if (!s) return viewMissing('No source numbered ' + no + ' in Zahn\'s list.');
+      setTitle(s[2] || 'Zahn source ' + no);
+      S.current = { kind: 'source', id: 'Zahn source ' + no, label: s[2] };
+      var fact = function (k, x) { return x ? '<div><span class="k">' + k + '</span><span>' + esc(x) + '</span></div>' : ''; };
+      var tl = (z.tunes[no] || []).slice().sort(natcmp);
+      var i = z.list.indexOf(s), prev = z.list[i - 1], next = z.list[i + 1];
+      v.innerHTML = '<div class="crumbs"><a href="#sources-zahn">Zahn\'s sources</a><span>›</span><span>No. ' + esc(no) + '</span></div>' +
+        '<div class="record-head"><div><span class="lang tune">Zahn VI</span> <span class="muted">Source no. ' + esc(no) + '</span></div><h1>' + esc(s[2]) + '</h1>' +
+        '<div class="meta">' + (s[1] ? '<span><b>Year:</b> ' + esc(s[1]) + '</span>' : '') + (s[8] ? '<span><b>Kind:</b> ' + esc(s[8]) + '</span>' : '') +
+        (s[12] && s[12] !== 'high' ? '<span><b>Reading:</b> ' + esc(s[12]) + ' confidence</span>' : '') + '</div>' +
+        '<div class="extlinks">' + (s[13] ? '<a href="' + esc(s[13]) + '" rel="noopener">Scan: Zahn VI, p. ' + esc(s[11]) + ' (archive.org)</a>' : '') + '</div></div>' +
+        '<div class="two"><div class="section"><div class="card facts">' + fact('Title (as Zahn prints it)', s[3]) + fact('Compiler / editor', s[4]) + fact('Place', s[5]) +
+        fact('Printer / publisher', s[6]) + fact('Edition / part', s[7]) + fact('Copy Zahn saw', s[9]) + fact('Zahn\'s remarks, in brief', s[10]) + '</div>' +
+        '<p class="muted">From Zahn, vol. 6 (1893), p. ' + esc(s[11]) + '. The short title is in Zahn\'s manner, made for this list.</p>' +
+        '<h2>Digitized copy of the book <span class="count">' + (s[14] || []).length + '</span></h2>' +
+        ((s[14] || []).length ? '<ul class="rows">' + s[14].map(function (c) {
+            var mb = /^same edition/.test(c[2]) ? '' : (c[2] === 'another edition' ? ' <span class="badge">another edition</span>' : badge(c[2] === 'probable' ? 'p' : 'c'));
+            return '<li><div class="main"><a href="' + esc(c[0]) + '" rel="noopener">' + esc(c[1]) + '</a>' + mb + '</div><div class="sub">' + esc(c[3]) + (/^same edition \(/.test(c[2]) ? ' · ' + esc(c[2]) : '') + '</div></li>'; }).join('') + '</ul>' +
+            '<p class="muted">Links found online in December 2026. <i>Another edition</i> means a different year or edition of the same book, so the melody may differ from what Zahn printed.</p>'
+          : '<p class="muted">No digitized copy linked yet. If you know of one, use “Suggest a correction”.</p>') +
+        '<p>' + (prev ? '<a href="#source-' + esc(prev[0]) + '">‹ No. ' + esc(prev[0]) + '</a> ' : '') + (next ? ' <a href="#source-' + esc(next[0]) + '">No. ' + esc(next[0]) + ' ›</a>' : '') + '</p></div>' +
+        '<div class="section"><h2>Melodies Zahn first found here <span class="count">' + tl.length + '</span></h2>' +
+        (tl.length ? '<p class="muted">Tunes whose first source in Zahn is this book. The tie from Zahn\'s citation to this list was made by machine for most tunes and checked for some; <span class="badge p">probable</span> marks the unchecked ones.</p><ul class="rows">' +
+          tl.map(function (n) { var u = S.tunes[n]; return '<li><span class="lang tune">Vol. ' + esc(u[1]) + '</span><div class="main">' + tuneLink(n) + ' <span class="first">' + esc(u[5]) + '</span>' + badge(BIBL[u[19]]) + '</div><div class="sub">' + esc([u[7], u[9]].filter(Boolean).join(' · ')) + '</div></li>'; }).join('') + '</ul>'
+          : '<p class="muted">No Zahn melody gives this as its first source.</p>') + '</div></div>';
+      correctionBar();
+    }).catch(function (e) { v.innerHTML = '<p>Zahn\'s source list could not be loaded. <span class="muted">' + esc(e.message) + '</span></p>'; });
+  }
+
+  // Open questions: every link marked probable or check, by topic, with a way to answer
+  function viewOpen(sec) {
+    setTitle('Open questions');
+    var groups = {}, add = function (g, title, row) { (groups[g] = groups[g] || { title: title, rows: [] }).rows.push(row); };
+    S.tlist.forEach(function (t) {
+      if (flagVal(t, 'dup:') || hasFlag(t, 'nd')) return;
+      if (t[5] && (t[6] === 'p' || t[6] === 'c') && T(t[5])) {
+        var p = T(t[5]);
+        add('orig-' + t[1] + '-' + p[1], (LANGS[t[1]] || t[1]) + ' texts: which ' + (LANGS[p[1]] || p[1]) + ' text they translate', [t[0], t[6], 'Original: ' + p[2] + ' (' + p[0] + ')']);
+      }
+      var os = originalStatus(t);
+      if (os === 'tr') add('unsure-tr-' + t[1], (LANGS[t[1]] || t[1]) + ' translations whose original is not identified', [t[0], '', 'Marked as a translation; the original is not found in the index yet']);
+      if (os === 'unsure') add('unsure-u-' + t[1], (LANGS[t[1]] || t[1]) + ' texts: original or translation?', [t[0], '', 'No earlier original found, and the original status is not confirmed (or only probable)']);
+    });
+    S.links.forEach(function (l) {
+      if (l[3] !== 'p' && l[3] !== 'c') return;
+      var t = T(l[0]); if (!t || flagVal(t, 'dup:')) return;
+      add('tune-' + t[1], (LANGS[t[1]] || t[1]) + ' texts: which tune', [l[0], l[3], 'Zahn ' + l[1] + ' · ' + (REL[l[2]] || '')]);
+    });
+    var keys = Object.keys(groups).sort(function (a, b) {
+      var o = function (k) { return k.indexOf('orig-') === 0 ? 0 : k.indexOf('unsure-') === 0 ? 1 : 2; };
+      return o(a) - o(b) || groups[b].rows.length - groups[a].rows.length; });
+    var isU = function (k) { return k.indexOf('unsure-') === 0; };
+    var total = keys.reduce(function (s, k) { return s + (isU(k) ? 0 : groups[k].rows.length); }, 0);
+    var totalU = keys.reduce(function (s, k) { return s + (isU(k) ? groups[k].rows.length : 0); }, 0);
+    var cur = sec && groups[sec] ? sec : '';
+    var lim = 400;
+    var body = cur ? (function () {
+      var g = groups[cur], rows = g.rows.slice().sort(function (a, b) { return (a[1] === 'c' ? 0 : 1) - (b[1] === 'c' ? 0 : 1) || natcmp(T(a[0])[2], T(b[0])[2]); });
+      return '<div class="section"><h2>' + esc(g.title) + ' <span class="count">' + fmt(rows.length) + '</span></h2>' +
+        '<ul class="rows">' + rows.slice(0, S.state.openLim || lim).map(function (r) {
+          var t = T(r[0]);
+          return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(r[0]) + '</span>' + badge(r[1]) + '</div><div class="sub">' + esc(r[2]) + ' · <span class="id">' + esc(r[0]) + '</span> ' +
+            '<button type="button" class="btn small" data-ask="' + esc(r[0]) + '">Know the answer?</button></div></li>'; }).join('') + '</ul>' +
+        (rows.length > (S.state.openLim || lim) ? '<p><button type="button" class="btn" id="open-more">Show all ' + fmt(rows.length) + '</button></p>' : '') + '</div>';
+    })() : '';
+    var v = view('<div class="crumbs"><a href="#about">About</a><span>›</span><span>Open questions</span></div><h1>Open questions</h1>' +
+      '<p class="lede">' + fmt(total) + ' links in the index are marked <span class="badge p">probable</span> or <span class="badge c">check</span>: the evidence points one way, but no source settles it. If you know the answer for any of them, from a hymnal, a handbook or your own work, please say so.</p>' +
+      '<p class="muted">“Check” rows come first within each list. The button opens a correction form for that text: name the source if you can.</p>' +
+      '<div class="tablewrap"><table><thead><tr><th>Question</th><th class="num">Check</th><th class="num">Probable</th><th class="num">All</th></tr></thead><tbody>' +
+      keys.filter(function (k) { return !isU(k); }).map(function (k) { var g = groups[k], c = g.rows.filter(function (r) { return r[1] === 'c'; }).length;
+        return '<tr' + (k === cur ? ' class="on"' : '') + '><td><a href="#open-' + esc(k) + '">' + esc(g.title) + '</a></td><td class="num">' + fmt(c) + '</td><td class="num">' + fmt(g.rows.length - c) + '</td><td class="num">' + fmt(g.rows.length) + '</td></tr>'; }).join('') +
+      '</tbody></table></div>' +
+      '<h2>Texts with no original linked</h2><p class="muted">' + fmt(totalU) + ' texts other than German have no earlier original in the index: translations whose original is not identified yet, and texts that may be originals but are not confirmed as such (or only as probable).</p>' +
+      '<div class="tablewrap"><table><thead><tr><th>Question</th><th class="num">Texts</th></tr></thead><tbody>' +
+      keys.filter(isU).map(function (k) { var g = groups[k];
+        return '<tr' + (k === cur ? ' class="on"' : '') + '><td><a href="#open-' + esc(k) + '">' + esc(g.title) + '</a></td><td class="num">' + fmt(g.rows.length) + '</td></tr>'; }).join('') +
+      '</tbody></table></div>' + body);
+    v.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ask]');
+      if (b) { var id = b.getAttribute('data-ask'); S.current = { kind: 'text', id: id, label: (T(id) || [])[2] }; openCorrection(); return; }
+      if (e.target.id === 'open-more') { S.state.openLim = 1e9; viewOpen(cur); }
+    });
+    S.current = null;
+  }
+  function originalsCount() {
+    var c = {}, u = {}, r = {};
+    S.tlist.forEach(function (t) { var o = originalStatus(t), d = o === 'yes' ? c : o === 'unsure' ? u : o === 'tr' ? r : null; if (d) d[t[1]] = (d[t[1]] || 0) + 1; });
+    return { yes: c, unsure: u, tr: r };
+  }
+
+  // ------------------------------------------------------------------ tools (2026-12-16): converter, never translated, meter fit, tunes across a family
+  function famIds(root) {
+    var out = [], walk = function (id, d) { if (d > 8 || !T(id)) return; out.push(id); (S.kids[id] || []).forEach(function (k) { walk(k, d + 1); }); };
+    walk(root, 0); return out;
+  }
+  function mkey(m) { return String(m || '').replace(/\(.*?\)/g, '').replace(/[^0-9]+/g, '.').replace(/^\.+|\.+$/g, ''); }
+  // Same meter as the original (so it can be sung to the original's tunes)? 'yes' / 'no' / '' (not known)
+  function meterFit(t) {
+    var p = t && t[5] && T(rootOf(t[0]));
+    if (!p || p === t) return '';
+    var a = mkey(t[4]), b = mkey(p[4]);
+    return a && b ? (a === b ? 'yes' : 'no') : '';
+  }
+  function meterFitHtml(t) {
+    var f = meterFit(t), p = T(rootOf(t[0]));
+    if (f === 'yes') return '<span class="badge o" title="Same syllable count per line as the original (' + esc(p[4]) + '): it fits the original\'s tunes">fits the original\'s tunes</span>';
+    if (f === 'no') return '<span class="badge p" title="The original has ' + esc(p[4]) + '">meter differs from the original (' + esc(p[4]) + ')</span>';
+    return '';
+  }
+  // Where the pairings split: which tunes each language's texts in the family are linked to
+  function familyTunesHtml(id) {
+    var root = rootOf(id), ids = famIds(root);
+    if (ids.length < 2) return '';
+    var rootTunes = {};
+    (S.byText[root] || []).forEach(function (l) { if (l[3] !== 'x') rootTunes[l[1]] = 1; });
+    var by = {};
+    ids.forEach(function (x) {
+      var t = T(x); if (!t || flagVal(t, 'dup:')) return;
+      var g = by[t[1]] = by[t[1]] || { z: {}, n: {}, texts: 0 };
+      g.texts++;
+      (S.byText[x] || []).forEach(function (l) { if (l[3] !== 'x' && (x === root || (l[2] !== 'struct' && l[2] !== 'structalso'))) g.z[l[1]] = (g.z[l[1]] || 0) + 1; });
+      (S.nordic.byText[x] || []).forEach(function (n) { g.n[n[0]] = (g.n[n[0]] || 0) + 1; });
+    });
+    var langs = LORDER.filter(function (l) { return by[l] && (Object.keys(by[l].z).length || Object.keys(by[l].n).length); });
+    if (langs.length < 2) return '';
+    var split = false;
+    var rows = langs.map(function (l) {
+      var g = by[l];
+      var z = Object.keys(g.z).sort(function (a, b) { return g.z[b] - g.z[a] || natcmp(a, b); });
+      var n = Object.keys(g.n);
+      var cells = z.slice(0, 8).map(function (no) {
+        var other = Object.keys(rootTunes).length && !rootTunes[no];
+        if (other) split = true;
+        return '<a href="#tune-' + esc(no) + '"' + (other ? ' class="other" title="Not among the original\'s tunes"' : '') + '>Zahn ' + esc(no) + '</a>';
+      }).concat(n.map(function (x) { split = true; return nordicLink(x) + ' <span class="id">' + esc(x) + '</span>'; }));
+      return '<tr><td>' + langChip(l) + ' ' + esc(LANGS[l]) + ' <span class="muted">(' + g.texts + ')</span></td><td>' + cells.join(', ') + (z.length > 8 ? ' …' : '') + '</td></tr>';
+    });
+    return '<div class="section"><h2>Tunes across the family</h2><p class="muted">Which tunes the texts of this family are sung to, language by language, as the hymnals and tune books indexed here give them (a translation that only inherits its original\'s tunes is not counted)' +
+      (split ? '; <span class="other-key">underlined dotted</span>: a tune the original is not linked to, or a Nordic melody — where the traditions part ways' : '') + '.</p>' +
+      '<div class="tablewrap"><table><thead><tr><th>Language (texts)</th><th>Tunes</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div></div>';
+  }
+
+  // Never translated: originals with no translation into a language
+  function viewUntranslated() {
+    setTitle('Never translated');
+    var f = S.state.ut = S.state.ut || { from: 'de', into: 'en', tune: 'own', author: '', to: '', sort: 'hym' };
+    var opts = function (list, cur) { return list.map(function (o) { return '<option value="' + o[0] + '"' + (cur === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join(''); };
+    var L = LORDER.filter(function (l) { return l !== 'nn'; }).map(function (l) { return [l, LANGS[l]]; });
+    var v = view('<h1>Never translated</h1><p class="lede">Originals that have no translation yet into a language, as far as this index knows. Useful for finding hymns worth translating, or to check whether a translation exists after all.</p>' +
+      '<div class="adv-grid" style="margin-bottom:1rem">' +
+      '<label for="ut-from">Originals in<select id="ut-from">' + opts(L, f.from) + '</select></label>' +
+      '<label for="ut-into">Not translated into<select id="ut-into">' + opts([['any', 'any language (no translation at all)']].concat(L), f.into) + '</select></label>' +
+      '<label for="ut-tune">Tune<select id="ut-tune">' + opts([['', 'Any'], ['own', 'Has a Zahn tune of its own'], ['any', 'Has a Zahn or Nordic tune']], f.tune) + '</select></label>' +
+      '<label for="ut-author">Author<input type="text" id="ut-author" value="' + esc(f.author) + '" placeholder="e.g. Gerhardt"></label>' +
+      '<label for="ut-to">Written up to (year)<input type="text" id="ut-to" inputmode="numeric" value="' + esc(f.to) + '" placeholder="e.g. 1900"></label>' +
+      '<label for="ut-sort">Order<select id="ut-sort">' + opts([['hym', 'Most hymnals first'], ['tr', 'Most translations into other languages first'], ['az', 'First line A–Z']], f.sort) + '</select></label>' +
+      '</div><div id="ut-out"></div>');
+    function draw() {
+      var na = norm(f.author), out = [];
+      S.tlist.forEach(function (t) {
+        if (t[1] !== f.from || originalStatus(t) !== 'yes') return;
+        if (na && !byName(t[0], na)) return;
+        if (f.to) { var y = parseInt(t[8], 10); if (!y || y > +f.to) return; }
+        if (f.tune === 'own' && !tuneSplit(t[0]).own.length) return;
+        if (f.tune === 'any' && !(S.byText[t[0]] || []).length && !S.nordic.byText[t[0]]) return;
+        var fam = famIds(t[0]), langs = {};
+        fam.forEach(function (x) { if (x !== t[0] && T(x)) langs[T(x)[1]] = 1; });
+        if (f.into === 'any' ? fam.length > 1 : langs[f.into] || (f.into === 'no' && langs.nn)) return;
+        out.push([t[0], (S.apByText[t[0]] || []).length, Object.keys(langs)]);
+      });
+      out.sort(f.sort === 'az' ? function (a, b) { return T(a[0]).n.localeCompare(T(b[0]).n); } :
+        f.sort === 'tr' ? function (a, b) { return b[2].length - a[2].length || b[1] - a[1]; } : function (a, b) { return b[1] - a[1] || b[2].length - a[2].length; });
+      var lim = 500;
+      $('#ut-out', v).innerHTML = '<div class="section"><h2>Found <span class="count">' + fmt(out.length) + '</span></h2>' +
+        (out.length > lim ? '<p class="muted">The first ' + lim + ' are shown.</p>' : '') + '<ul class="rows">' + out.slice(0, lim).map(function (r) {
+          var t = T(r[0]);
+          return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(r[0]) + '</span></div><div class="sub">' + esc(stripDates(t[3])) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(r[0]) + '</span>' +
+            (t[8] ? ' · ' + esc(t[8]) : '') + ' · in ' + r[1] + ' hymnal' + (r[1] === 1 ? '' : 's') + ' here' + (r[2].length ? ' · translated into ' + r[2].map(function (l) { return esc(LANGS[l] || l); }).join(', ') : '') + '</div></li>';
+        }).join('') + '</ul><p class="muted">“In N hymnals” counts the hymnals indexed here that print this text itself. A translation may exist that this index does not hold.</p></div>';
+    }
+    var read = function () { f.from = $('#ut-from', v).value; f.into = $('#ut-into', v).value; f.tune = $('#ut-tune', v).value; f.author = $('#ut-author', v).value.trim(); f.to = $('#ut-to', v).value.trim(); f.sort = $('#ut-sort', v).value; draw(); };
+    v.querySelectorAll('select').forEach(function (e) { e.addEventListener('change', read); });
+    v.querySelectorAll('input').forEach(function (e) { e.addEventListener('change', read); });
+    draw();
+  }
+
+  // Tune number converter
+  var CV = null;
+  function convertData() {
+    if (CV) return Promise.resolve(CV);
+    return getJSON('convert.json').then(function (d) {
+      CV = { sys: d.systems, rows: d.rows, byT: {} };
+      d.rows.forEach(function (r) { (CV.byT[r[2] + ':' + r[3]] = CV.byT[r[2] + ':' + r[3]] || []).push(r); });
+      return CV;
+    });
+  }
+  function viewConvert(pre) {
+    setTitle('Tune number converter');
+    var v = view('<h1>Tune number converter</h1><p class="lede">Type a melody number from a chorale book or hymnal, a BWV number, a Zahn number, a Nordic tune ID (DK-T0004) or a hymnary.org tune name, and see the tune it stands for and its number in every other book indexed here.</p><div id="cv"><p class="muted">Loading…</p></div>');
+    convertData().then(function (c) {
+      var st = S.state.cv = S.state.cv || { sys: 'zahn', q: pre || '' };
+      if (pre) { st.q = pre; st.sys = /^[A-Z]{2}-T\d+$/i.test(pre) ? 'nordic' : 'zahn'; }
+      var SYS = [['zahn', 'Zahn number'], ['nordic', 'Nordic tune ID'], ['hymnary', 'hymnary.org tune name']].concat(c.sys);
+      var name = {}; SYS.forEach(function (s) { name[s[0]] = s[1]; });
+      $('#cv', v).innerHTML = '<div class="adv-grid" style="margin-bottom:1rem"><label for="cv-sys">Number from<select id="cv-sys">' + SYS.map(function (s) { return '<option value="' + s[0] + '"' + (st.sys === s[0] ? ' selected' : '') + '>' + esc(s[1]) + '</option>'; }).join('') + '</select></label>' +
+        '<label for="cv-q">Number or name<input type="search" id="cv-q" value="' + esc(st.q) + '" placeholder="e.g. 115" spellcheck="false"></label></div><div id="cv-out"></div>' +
+        '<p class="muted">Numbers come from the melody indexes and tune-book readings of this project: page numbers for Breitendich, Guldberg and the Kingo books, melody or hymn numbers for the others. A tie marked <span class="badge p">probable</span> rests on a name, not on notes compared.</p>';
+      function targets() {
+        var q = st.q.trim(); if (!q) return [];
+        if (st.sys === 'zahn') return S.tunes[q] ? [['Z', q, '', '']] : [];
+        if (st.sys === 'nordic') return NT(q.toUpperCase()) ? [['N', q.toUpperCase(), '', '']] : [];
+        if (st.sys === 'hymnary') { var nq = norm(q), out = [];
+          Object.keys(S.tunenames).forEach(function (no) { (S.tunenames[no] || []).forEach(function (n) { if (norm(n[0]).indexOf(nq) === 0 && S.tunes[no]) out.push(['Z', no, n[0], n[1] ? 'c' : '']); }); });
+          return out; }
+        var qq = q.toLowerCase().replace(/^(p\.|no\.|nr\.|bwv)\s*/, ''); if (st.sys === 'bwv') qq = qq.replace(/\s*\/\s*/, '.');
+        return c.rows.filter(function (r) { return r[0] === st.sys && r[1].toLowerCase() === qq; }).map(function (r) { return [r[2], r[3], r[4], r[5]]; });
+      }
+      function draw() {
+        var ts = targets(), seen = {};
+        ts = ts.filter(function (x) { var k = x[0] + x[1]; if (seen[k]) return false; seen[k] = 1; return true; });
+        $('#cv-out', v).innerHTML = !st.q.trim() ? '' : !ts.length ? '<p class="muted">No tune found for ' + esc(name[st.sys]) + ' “' + esc(st.q) + '”.</p>' : ts.map(function (x) {
+          var head = x[0] === 'Z' ? tuneLink(x[1]) + ' <span class="first">' + esc(tuneLabel(x[1])) + '</span>' : nordicLink(x[1]) + ' <span class="id">' + esc(x[1]) + '</span>';
+          var rows = (c.byT[x[0] + ':' + x[1]] || []).slice().sort(function (a, b) { return natcmp(name[a[0]], name[b[0]]) || natcmp(a[1], b[1]); });
+          var zn = x[0] === 'Z' ? (S.nordic.z[x[1]] || []) : [];
+          return '<div class="card" style="margin-bottom:1rem;padding:1rem"><h3 style="margin-top:0">' + head + badge(x[3]) + (x[2] ? ' <span class="muted">as “' + esc(x[2]) + '”</span>' : '') + '</h3>' +
+            (rows.length ? '<div class="tablewrap"><table><thead><tr><th>Book</th><th>Number</th><th>Name there</th></tr></thead><tbody>' + rows.map(function (r) {
+              return '<tr><td>' + esc(name[r[0]] || r[0]) + '</td><td class="mono">' + esc(r[0] === 'bwv' ? bwvLabel(r[1]).replace(/^BWV /, '') : r[1]) + '</td><td>' + esc(r[4]) + badge(r[5]) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+              : '<p class="muted">No other book number recorded for this tune.</p>') +
+            (x[0] === 'Z' && (S.tunenames[x[1]] || []).length ? '<p><b>hymnary.org tune names:</b> ' + S.tunenames[x[1]].map(function (n) { return esc(n[0]); }).join('; ') + '</p>' : '') + '</div>';
+        }).join('');
+      }
+      var timer;
+      $('#cv-q', v).addEventListener('input', function () { st.q = this.value; clearTimeout(timer); timer = setTimeout(draw, 150); });
+      $('#cv-sys', v).addEventListener('change', function () { st.sys = this.value; draw(); });
+      draw();
+    }).catch(function (e) { $('#cv', v).innerHTML = '<p>The converter data could not be loaded. <span class="muted">' + esc(e.message) + '</span></p>'; });
+  }
+
   // ------------------------------------------------------------------ router
   function route() {
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
@@ -1216,6 +1586,13 @@
     else if ((m = /^tunes-az(?:-([a-z]))?(?:-p(\d+))?$/.exec(h))) { viewTunesAZ(m[1], m[2] ? m[2] - 1 : 0); nav = 'tunes'; }
     else if ((m = /^tunes-zahn(?:-p(\d+))?$/.exec(h))) { viewTunesZahn(m[1] ? m[1] - 1 : 0); nav = 'tunes'; }
     else if (h === 'tunes-meter') { viewTunesMeter(); nav = 'tunes'; }
+    else if ((m = /^tunes-nordic(?:-([a-z]))?$/.exec(h))) { viewTunesNordic(m[1]); nav = 'tunes'; }
+    else if ((m = /^ntune-(.+)$/.exec(h))) { viewNordicTune(m[1]); nav = 'tunes'; }
+    else if ((m = /^sources-zahn(?:-p(\d+))?$/.exec(h))) { viewSourcesZahn(m[1] ? m[1] - 1 : 0); nav = 'tunes'; }
+    else if ((m = /^source-(.+)$/.exec(h))) { viewSource(m[1]); nav = 'tunes'; }
+    else if ((m = /^open(?:-(.+))?$/.exec(h))) { viewOpen(m[1]); nav = 'about'; }
+    else if (h === 'untranslated') { viewUntranslated(); nav = 'home'; }
+    else if ((m = /^convert(?:-(.+))?$/.exec(h))) { viewConvert(m[1]); nav = 'tunes'; }
     else if ((m = /^meter-(.+)$/.exec(h))) { viewTunesMeter(m[1]); nav = 'tunes'; }
     else if ((m = /^people(?:-([a-z]))?$/.exec(h))) { viewPeople(m[1]); nav = 'people'; }
     else if ((m = /^person-(.+)$/.exec(h))) { viewPerson(m[1]); nav = 'people'; }

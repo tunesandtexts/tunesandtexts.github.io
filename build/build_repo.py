@@ -55,7 +55,7 @@ To try it locally: `python3 -m http.server` in this folder, then open http://loc
 readme = readme.replace('## Folders\n', site + '## Folders\n', 1)
 readme = readme.replace("- `data/core/` — the database proper.",
                         "- `data/core/` — the database proper.\n- `downloads/` — every table in one Excel workbook.\n"
-                        "- `index.html`, `assets/`, `site-data/` — the website; `build/` — the scripts that build it.")
+                        "- `index.html`, `assets/`, `site-data/` — the website; `api/` — the data feed, one JSON file per text, tune, Nordic tune and Zahn source (`api/index.json`); `build/` — the scripts that build it.")
 readme = readme.replace('open an issue on the repository.',
                         'use **Suggest a correction** on any page of the site, open an issue on this repository, or write to jhutchns@gmail.com.')
 open(os.path.join(REPO, 'README.md'), 'w', encoding='utf-8').write(readme)
@@ -80,7 +80,8 @@ order = {'core': 0, 'sources': 1, 'work': 2}
 csvs.sort(key=lambda p: (order.get(os.path.basename(os.path.dirname(p)), 9), os.path.basename(p)))
 readme_ws = wb.create_sheet('README')
 readme_ws.append(['Tunes and Texts: Lutheran Hymns in German, Scandinavian and English — release 0.9, provisional, under review'])
-readme_ws.append(['Built from DATA v195, Zahn master v17, Zahn texts and links v18 (release 0.9, 2026-12-14). One sheet per CSV file in data/; columns are explained in DATA_DICTIONARY.md.'])
+_b = re.search(r'built (\d{4}-\d\d-\d\d) from the working database (DATA v\d+), (Zahn master v\d+) and (Zahn texts and links v\d+)', readme)   # 2026-12-22: version line taken from the README
+readme_ws.append([f'Built from {_b.group(2)}, {_b.group(3)}, {_b.group(4)} (release 0.9, {_b.group(1)}). One sheet per CSV file in data/; columns are explained in DATA_DICTIONARY.md.'])
 readme_ws.append(['CC0 1.0 for the project\'s own contributions; values drawn from sources remain subject to their terms (SOURCES.md).'])
 readme_ws.append([])
 readme_ws.append(['Sheet', 'File', 'Rows', 'Columns'])

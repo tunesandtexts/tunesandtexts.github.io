@@ -12,6 +12,7 @@ Reads only data/core/*.csv. Writes:
   hymnals.json   hymnal list
   tunenames.json Zahn no -> hymnary tune names (for 'listen / scores' links)
   cpdl.json      text ID -> [CPDL text page, [[work, composer, catalogue no.]]] (outlinks.py, 2026-12-01)
+  nordic.json    Nordic tune index + Nordic names of Zahn tunes; zsources.json Zahn's source list (nordic_site.py, 2026-12-16)
   tunelinks.json Zahn no -> {bwv: [[BWV, heading]], x: [[label, url]], pg: [[label, url, note]]} (outlinks.py, 2026-12-01; pg = settings_pages.py, 2026-12-14)
   people.json    author / translator / composer index
   details/<bucket>.json   every non-empty column of each row, for the scholar view
@@ -261,6 +262,10 @@ ARCH = {'1': '1508283124bsb11304498', '2': '1508284209bsb11304500', '3': '150828
 ROMAN = {'1': 'I', '2': 'II', '3': 'III', '4': 'IV', '5': 'V'}
 tunes = []
 tune_ids = set()
+TSP = {}   # 2026-12-17: Zahn no. -> [scan link of the cited page, leaf/page, check?]
+if os.path.exists(os.path.join(CORE, 'zahn_tune_source_pages.csv')):
+    for q in rd('zahn_tune_source_pages.csv'):
+        TSP[q['Zahn no.']] = [q['Scan of the page (link)'], q['Leaf / page'], q['How the page was found'].endswith(': check')]
 for r in rd('zahn_tunes.csv'):
     no = clean(r['Zahn no.'])
     page = clean(r['Zahn page'])
@@ -277,7 +282,7 @@ for r in rd('zahn_tunes.csv'):
                   clean(r['Text incipit']), author, comp, src, yr, clean(r['Key signature']),
                   clean(r['Time signature']), clean(r['Melodic incipit']), clean(r['Confidence']),
                   clean(r['Intervals (semitones)']), clean(r['Same melody as (Zahn)']), scan,
-                  clean(r['Duplicate of row'])])
+                  clean(r['Duplicate of row']), clean(r['Bibl. no.']), clean(r['Bibl. link']), TSP.get(r['Zahn no.'], '')])   # 20: scan of the cited page (2026-12-17)   # 18, 19: Zahn vol. 6 source no. and how it was tied (2026-12-16)
     tune_ids.add(no)
     add_detail(no, 'Zahn tune (zahn_tunes.csv)', row_fields(r))
 
@@ -566,6 +571,16 @@ cp = outlinks.cpdl()
 print('texts with CPDL settings or text page:', len(cp))
 sizes['cpdl.json'] = dump('cpdl.json', cp)
 sizes['people.json'] = dump('people.json', plist, True)
+import nordic_site   # 2026-12-16 (release 1.0): Nordic tune index and Zahn's source list
+if os.path.exists(os.path.join(CORE, 'nordic_tunes.csv')):
+    nd = nordic_site.nordic(CORE); sizes['nordic.json'] = dump('nordic.json', nd)
+    print('nordic tunes', len(nd['t']), 'with texts', sum(1 for x in nd['t'] if x[10]), '| Zahn tunes with Nordic names', len(nd['z']))
+if os.path.exists(os.path.join(CORE, 'zahn_sources.csv')):
+    zs = nordic_site.sources(CORE); sizes['zsources.json'] = dump('zsources.json', zs, True)
+if os.path.exists(os.path.join(CORE, 'nordic_tunes.csv')):
+    cv = nordic_site.convert(CORE, tunelinks, {tu[0] for tu in tunes}); sizes['convert.json'] = dump('convert.json', cv)
+    print('converter rows', len(cv['rows']), collections.Counter(r[0] for r in cv['rows']).most_common())
+    print('zahn sources', len(zs), '| tunes with a source no.', sum(1 for tu in tunes if tu[18]))
 dsz = 0
 for b, d in details.items():
     dsz += dump(f'details/{b}.json', d)
@@ -573,7 +588,7 @@ langs = collections.Counter(t[1] for t in texts.values())
 meta = {'built': datetime.date.today().isoformat(), 'release': '0.9 provisional',
         'base': (lambda m: f'DATA v{m.group(1)}, Zahn master v{m.group(2)}, Zahn texts and links v{m.group(3)}' if m else '')(
             re.search(r'DATA v(\d+), Zahn master v(\d+) and Zahn texts and links v(\d+)', open(os.path.join(REL, 'README.md'), encoding='utf-8').read())),
-        'texts': len(texts), 'langs': langs, 'tunes': len(tunes), 'links': len(links),
+        'texts': len(texts), 'langs': langs, 'tunes': sum(1 for tu in tunes if not tu[17]), 'links': len(links),
         'appearances': len(appear), 'hymnals': len(hymnals), 'people': len(plist)}
 dump('meta.json', meta)
 print(json.dumps(meta, ensure_ascii=False))

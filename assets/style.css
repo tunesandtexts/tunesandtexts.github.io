@@ -346,3 +346,8 @@ ol.printed { margin: 0; padding-left: 2.2em; display: grid; gap: var(--s3); }
 ol.printed li { font-size: var(--t-sm); }
 ol.printed .pr-head { margin-bottom: 3px; }
 ol.printed svg.strip { display: block; max-width: 100%; height: auto; }
+
+/* 2026-12-16: original marker */
+.badge.o { color: var(--ok); background: var(--ok-soft); }
+/* 2026-12-16: tunes across the family */
+td a.other, .other-key { text-decoration-style: dotted; text-decoration-thickness: 2px; text-underline-offset: 3px; }

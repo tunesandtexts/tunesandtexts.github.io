@@ -1,0 +1,45 @@
+"""v3 (2026-12-22): + the four chorale books at the Bavarian State Library linked in DATA v219–v221.
+v2 (2026-12-14): + the archive.org scans linked melody by melody in DATA v195.
+2026-12-14: SOURCES.md and SOURCE_AUDIT.csv — the scans linked page by page in DATA v194 and the book list
+data/sources/songbook_links.csv. Idempotent. Usage: python3 rel_sources_v1.py <release dir>"""
+import csv, sys
+R = sys.argv[1]
+ADD = [
+ ('Scans linked page by page (DATA v194)', 'archive.org (uploads of public-domain scans from the Royal Danish Library (kb.dk), HathiTrust, GUPEA and IMSLP), nb.no (Belsheim 1876), Google Books (Breitendich 1764)',
+  'sources/pontoppidan_1740_check, breitendich_1764_melodies, guldberg_1779_melody_lines, belsheim_1876, foltmar_1785_melodies, kingo_hymnal_melody_lines (column Scan page); tune pages',
+  'page links only (no images)', 'public domain (books printed 1740–1876)', 'publication date', 'none', 'link to the page; no images copied',
+  'Page scans: Royal Danish Library, National Library of Norway, Google Books, via archive.org where re-hosted'),
+ ('Songbook list (songbook_links.csv)', 'compiled by this project from the hymnals and chorale books our tables cite',
+  'sources/songbook_links', 'title, year, public-domain status, scan host and ID, page-link rule', "project's own work", 'n/a', 'none',
+  'keep; books in copyright (published 1931 or later) are linked only as hymnal appearances, never as a source of settings', 'Tunes and Texts (this project)'),
+ ('Den Danske Salmebog (1953)', "owner's scan (OCR by Claude)", 'core/scandinavian_texts (column Den Danske Salmebog 1953)',
+  'hymn numbers, credit lines, melody headings', 'in copyright', 'publication date', 'low', 'numbers and credits cited; no texts', 'Den Danske Salmebog (1953)'),
+ ('Chorale books linked melody by melody (DATA v195)', "archive.org (owner's uploads: Berggreen 1853 and Bielefeldt 1900 from the Royal Danish Library, Haeffner 1820 from IMSLP, Kingo's Gradual 1699 from Early European Books / Royal Danish Library)",
+  'sources/berggreen_origins (Scan page), bielefeldt_1900_melodies, haeffner_1820_melodies, kingo_graduale_1699_melodies; tune pages',
+  'page links, melody numbers and headings (no images)', 'public domain (books printed 1699–1900)', 'publication date', 'none', 'link to the page; no images copied',
+  'Page scans: Royal Danish Library, IMSLP, Early European Books (ProQuest), via archive.org'),
+ ('Chorale books linked melody by melody (DATA v219–v221)', "Bavarian State Library, Munich (MDZ, digitale-sammlungen.de): Tucher 1848, Layriz 1849–55, the Eisenach melody book 1854, Lindeman 1875",
+  'sources/tucher_1848_melodies, layriz_1849_55_melodies, eisenach_1854_melodies, lindeman_1875_melodies; tune pages',
+  'page links, melody numbers, headings and source notes (no images)', 'public domain (books printed 1848–1875)', 'publication date', 'none', 'link to the page; no images copied',
+  'Page scans: Bayerische Staatsbibliothek (MDZ)'),
+]
+with open(f'{R}/SOURCE_AUDIT.csv', encoding='utf-8') as f: rows = list(csv.reader(f))
+have = {r[0] for r in rows}
+with open(f'{R}/SOURCE_AUDIT.csv', 'w', newline='', encoding='utf-8') as f:
+    w = csv.writer(f); w.writerows(rows + [list(a) for a in ADD if a[0] not in have])
+s = open(f'{R}/SOURCES.md', encoding='utf-8').read()
+if '**Chorale books linked melody by melody (DATA v195)**' not in s and '**Scans linked page by page (DATA v194)**' in s:
+    a = next(x for x in ADD if x[0].endswith('(DATA v195)'))
+    s = s.replace('- **Scans linked page by page (DATA v194)**', f'- **{a[0]}** ({a[1]}). Took: {a[3]}. Terms: {a[4]}. Credit: {a[8]}.\n- **Scans linked page by page (DATA v194)**', 1)
+    open(f'{R}/SOURCES.md', 'w', encoding='utf-8').write(s)
+if '**Scans linked page by page (DATA v194)**' not in s:
+    lines = ''.join(f'- **{a[0]}** ({a[1]}). Took: {a[3]}. Terms: {a[4]}. Credit: {a[8]}.\n' for a in ADD)
+    lines += '- Hymnals and chorale books cited since DATA v99 are listed with title, year and public-domain status in `data/sources/songbook_links.csv`; the reference works (Fischer, Fischer–Tümpel, Wackernagel, Koch, König, Malling, Skaar, Högmarck, Beckman, Hallio) are named in the column headings and in DATA_DICTIONARY.md. Only numbers, first lines, credits and short notes are taken from them.\n'
+    s = s.replace('\n## Required notices', '\n' + lines + '\n## Required notices', 1)
+    open(f'{R}/SOURCES.md', 'w', encoding='utf-8').write(s)
+s = open(f'{R}/SOURCES.md', encoding='utf-8').read()
+if '**Chorale books linked melody by melody (DATA v219–v221)**' not in s:
+    a = ADD[-1]; k = '- **Chorale books linked melody by melody (DATA v195)**'; assert k in s
+    s = s.replace(k, f'- **{a[0]}** ({a[1]}). Took: {a[3]}. Terms: {a[4]}. Credit: {a[8]}.\n' + k, 1)
+    open(f'{R}/SOURCES.md', 'w', encoding='utf-8').write(s)
+print('sources ok')

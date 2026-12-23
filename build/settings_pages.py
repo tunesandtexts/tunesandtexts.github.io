@@ -1,4 +1,5 @@
-"""v7 (2026-12-22, DATA v224): + König 1738 (melody and figured bass; koenig_1738_melodies.csv).
+"""v8 (2026-12-23, DATA v230): + Landstad 1893 (three voices, Cappelen and Paulus; landstad_1893_melodies.csv).
+v7 (2026-12-22, DATA v224): + König 1738 (melody and figured bass; koenig_1738_melodies.csv).
 v6 (2026-12-22, DATA v221): + Eisenach melody book 1854 and Tucher 1848 (four voices; eisenach_1854_melodies.csv, tucher_1848_melodies.csv).
 v5 (2026-12-21, DATA v220): + Layriz, Kern des deutschen Kirchengesangs, vols I-III (four voices; layriz_1849_55_melodies.csv); ties marked (check: ...) are skipped in every book.
 v4 (2026-12-21, DATA v219): + Lindeman 1875 (Melodier til Landstads Salmebog, Hefte 1-2, four voices; lindeman_1875_melodies.csv).
@@ -90,4 +91,8 @@ def pages(rel, tune_ids):
         for r in _rd(rel, 'koenig_1738_melodies.csv'):
             for no, note in _ties(r.get('Zahn tune for the settings link (2026-12-22)')):
                 add(no, f"König, Harmonischer Lieder-Schatz (1738), p. {r['Printed page']} — melody and figured bass", r['Scan page (link, 2026-12-22) URL'], note)
+    if 'Landstad 1893' in ok:
+        for r in _rd(rel, 'landstad_1893_melodies.csv'):
+            for no, note in _ties(r.get('Zahn tune for the settings link (2026-12-23)')):
+                add(no, f"Landstad, Kirkesalmebog, with settings by Cappelen and Paulus (1893), no. {r['Melody no.']}: {r['First line']} — three voices", r['Scan page (link, 2026-12-23) URL'], note)
     return out

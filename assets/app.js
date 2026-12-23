@@ -363,7 +363,7 @@
       '<div id="results"></div></div>' +
       '<aside class="browse card"><div><h3>Browse tunes</h3><ul><li><a href="#tunes-az">By first line, A–Z</a></li>' +
       '<li><a href="#tunes-zahn">By Zahn number</a></li><li><a href="#tunes-meter">By meter</a></li><li><a href="#tunes-nordic">Nordic tunes</a> (not in Zahn)</li><li><a href="#sources-zahn">Zahn\'s sources</a>: the books the melodies come from</li></ul></div>' +
-      '<div><h3>Browse texts</h3><ul><li><a href="#people">Authors and translators</a></li><li><a href="#hymnals">Hymnals</a> (Pontoppidan 1740, Landstad, TLH, ELH …)</li></ul></div>' +
+      '<div><h3>Browse texts</h3><ul><li><a href="#people">Authors and translators</a></li><li><a href="#hymnals">Hymnals</a> (Thomissøn 1569, Kingo 1699, Pontoppidan 1740, Guldberg 1778, Landstad 1869, TLH, ELH …)</li></ul></div>' +
       '<div><h3>Tools</h3><ul><li><a href="#melody">Melody search</a>: play a few notes, find the Zahn tunes that open that way</li>' +
       '<li><a href="#compare">Compare two hymnals</a>: shared hymns and tunes</li><li><a href="#open">Open questions</a>: links still marked probable or check</li><li><a href="#convert">Tune number converter</a>: a number in one chorale book, found in the others</li><li><a href="#untranslated">Never translated</a>: originals with no translation yet</li></ul></div>' +
       '<div><h3>In the index</h3><div class="stats">' +

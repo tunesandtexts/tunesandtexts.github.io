@@ -739,9 +739,10 @@
       (t[9] ? ' Basis: ' + esc(t[9]) : '') + '</div>');
     if (t[6] && parent) notes.push('<div class="notice amber">The link to the original is <b>' + BADGE[t[6]] + '</b>.' +
       (t[9] ? ' <span class="scholar-only">Basis: ' + esc(t[9]) + '</span>' : ' Turn on scholar view to see the evidence.') + '</div>');
+    var wr = flagVal(t, 'wr:');
     var people = S.pByText[id] || [];
     var auth = people.length ? people.map(function (p) { return '<a href="#person-' + p.slug + '">' + esc(p.name) + '</a>'; }).join('; ') +
-      (t[3] ? ' <span class="scholar-only">(as printed: ' + esc(t[3]) + ')</span>' : '')
+      (t[3] && !wr ? ' <span class="scholar-only">(as printed: ' + esc(t[3]) + ')</span>' : '')
       : esc(stripDates(t[3]));
     var ext = extLinks(t).map(function (l) { return '<a href="' + esc(l[1]) + '" rel="noopener">' + esc(l[0]) + '</a>'; }).join('');
 
@@ -768,7 +769,7 @@
 
     view('<div class="crumbs"><a href="#home">Search</a><span>›</span><span>' + esc(LANGS[t[1]] || t[1]) + ' text</span><span class="id">' + esc(id) + '</span></div>' +
       '<div class="record-head">' + '<div>' + langChip(t[1]) + ' <span class="muted">' + esc(LANGS[t[1]] || '') + '</span></div>' +
-      '<h1>' + esc(t[2]) + originalChip(t) + '</h1><div class="meta">' + (auth ? '<span><b>' + (t[1] === 'de' || !parent ? 'Author' : 'Translator / credit') + ':</b> ' + auth + '</span>' : '') +
+      '<h1>' + esc(t[2]) + originalChip(t) + '</h1><div class="meta">' + (auth ? '<span><b>' + (wr === 'o' ? 'Author of the older text' : wr === 'p' ? '<span title="The sources are not certain">Author (probable)</span>' : t[1] === 'de' || (!parent && !/^translation of /i.test(t[9] || '')) ? 'Author' : 'Translator / credit') + ':</b> ' + auth + '</span>' : '') +
       (t[4] ? '<span><b>Meter:</b> <a href="#meter-' + t[4].replace(/[^0-9A-Za-z]+/g, '-') + '">' + esc(t[4]) + '</a> ' + meterFitHtml(t) + '</span>' : '') +
       (t[8] ? '<span' + (hasFlag(t, 'yb') ? ' title="The latest it can be: for example a book that prints it, or the writer\'s death"><b>Year:</b> by ' : '><b>Year:</b> ') + esc(t[8]) + '</span>' : '') + '<span class="pd pd-' + (t[10] || 'unk') + '" title="' + esc(t[11] || 'No print date or death date known') + '">' + PDLABEL[t[10] || ''] + '</span>' + '<span class="id">' + esc(id) + '</span></div>' +
       (ext ? '<div class="extlinks">' + ext + '</div>' : '') + notes.join('') + '</div>' +

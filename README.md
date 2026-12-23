@@ -1,10 +1,20 @@
 # Tunes and Texts: Lutheran Hymns in German, Scandinavian and English
 
-Release 0.9, provisional and under review: built 2026-12-23 from the working database DATA v230, Zahn master v19 and Zahn texts and links v21. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
+Release 0.9, provisional and under review: built 2026-12-23 from the working database DATA v240, Zahn master v19 and Zahn texts and links v21. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
 
 Compiled by John Hutchins.
 
 ## Recent changes
+- **2026-12-23 (DATA v240):** Danish hymns whose origin was in doubt were looked up through the register of Skaar's *Norsk Salmehistorie*. Three are Arrebo's or Hellevad's; «Ære, lof, priis og herlighed» is tied to «Sei Lob, Ehr, Preis und Herrlichkeit» and «I alskens fare» to Nathan Chytraeus; thirteen other Danish translations now name their translator (K. A. Erikssøn, B. C. Ægidius, Hans Ravn).
+- **2026-12-23 (DATA v239):** The last hymns of Guldberg's hymnal (1778) without a writer or origin are settled: two are older hymns with a new first line (by Brorson and Birgitte Kaas), one is a stanza by Brorson, one is by Johan Vibe, one by B. G. Sporon, one a reworking by Birgitte Boye, and one goes back to Balthasar Münter's «Zitternd, doch voll sanfter Freuden». Three more hymns there, not looked into before, also have their origin now.
+- **2026-12-23 (DATA v238):** Skaar's *Norsk Salmehistorie* names the writers of 118 hymns new in Guldberg's hymnal (1778) that had none: 111 by Birgitte Boye, five by Jakob Johan Lund, one by Kingo, and one translated by Boye from Balthasar Münter. The remaining hymns of Landstad's hymnal (1869) were read up there too. On the site, hymns translated from Latin and other languages now show the translator as translator, not as author.
+- **2026-12-23 (DATA v237):** Thirty more hymns of Landstad's hymnal (1869) were read up in Skaar's *Norsk Salmehistorie*. Six of them now have their German original, among them «Vor Jesus kan ei noget Herberg finde» («Das Jesulein kann keine Herberg finden») and «Jeg gaar til fjerne Lande» («In allen meinen Taten»); «Gjør Døren høi» is Landstad's own translation; Niels Pedersen is named as the writer of «Naar jeg betænker den tiid og stund». For 33 others Skaar names the same writer and source as this site.
+- **2026-12-23 (DATA v236):** Twenty-three Norwegian hymns whose origin was open were read up in Skaar's *Norsk Salmehistorie* (1879–80). Eight are confirmed as Landstad's own; eleven rework older texts, now with the writer where he is known (Bybjerg, Frantzen, Anna Borrebye, Samuel Bruun); «Saa sandt jeg lever, siger Gud» is now tied to Heermann's «So wahr ich lebe, spricht dein Gott», and «Send mig Vinger, vær nu snar» to «Flügel her, nur Flügel her» by Ämilie Juliane.
+- **2026-12-23 (DATA v235):** Thirteen Danish hymns of Pontoppidan's hymnal (1740) whose origin was open were looked up again. Two turned out to be translations: «O! trofaste hierte» (from «O gläubig Herz, gebenedei») and «Opløs du dog, min Gud! de baand» (from «Entbinde mich, mein Gott»); «Nu er født os Jesus Christ» comes from the Latin; «O! JEsu, Frelser kiere» is by Jens Pedersøn. Seven are still open.
+- **2026-12-23 (DATA v234):** The pages of Danish, Norwegian and Swedish originals now show who wrote the hymn, and these writers have pages in the author index. The new hymns of Guldberg's hymnal (1778) still without an original were compared with the German hymnal of St. Petri church, Copenhagen (1760): no new originals were found; 25 of them retell a Bible passage, which is now noted.
+- **2026-12-23 (DATA v233):** The six hymns of Landstad's hymnal (1869) whose originals were open now have them, from J. N. Skaar, *Norsk Salmehistorie* (1879–80): three go back to German texts (nos. 46, 74, 364), one to Grundtvig's version of Stockmann's *Jesu Leiden, Pein und Tod* (341), and two are reworkings of older Danish hymns (491 by Jens Pedersøn, 1676; 495 by B. K. Ægidius, 1717). Guldberg no. 151 also has its German original now.
+- **2026-12-23 (DATA v232):** The German originals of 19 hymns in Guldberg's hymnal of 1778 were found by reading the stanzas side by side: 11 after Gellert, 6 after Balthasar Münter and 2 after Paul Gerhardt (all *probable*); most are translations by Birgitte Boye. Four German texts are new. For the rest of the hymns new in 1778 no German original was found; many may be Danish hymns by Birgitte Boye.
+- **2026-12-23 (DATA v231):** The melodies in Hans Thomissøn's hymnal of 1569 are now a settings source: 121 openings were read on the scan and 94 of them agree with a Zahn tune (*probable*), so those tune pages link to the page of 1569 (`data/sources/thomisson_1569_hymns.csv`). Some stand there years before the first source Zahn names, such as the tunes of *Wenn wir in höchsten Nöten sein* and *Hilf Gott, daß mirs gelinge*.
 - **2026-12-23 (DATA v230):** The Norwegian hymnal with music of 1893 (*M. B. Landstads Kirkesalmebog*, three-part settings by Chr. Cappelen and Olaf Paulus) is a new settings source: 190 melodies with the source each is credited to and its page, 90 of them tied to a Zahn tune (*probable*), so those tune pages now link to it (`data/sources/landstad_1893_melodies.csv`).
 - **2026-12-22 (DATA v229):** Hans Thomissøn's *Den danske Psalmebog* of 1569, the first official hymnal of Denmark and Norway, is listed in full: 268 pieces, 258 of them tied to a text here, each linked to its page in the scan of the original at the National Library of Norway (`data/sources/thomisson_1569_hymns.csv`). Pairs of hymns that begin with the same words were told apart on the scan.
 - **2026-12-22 (DATA v228):** M. B. Landstad's *Kirkesalmebog* of 1869, the hymnal of the Church of Norway, is listed in full: 634 numbers, each with its first line, writers, melody heading, tune and a link to its page in the edition with music of 1893, which keeps the numbers (`data/sources/landstad_1869_hymns.csv`). 620 of the hymns were already here; 13 are new to this collection, and the Litany is no hymn text. Three hymns tied to the wrong text by a short first line were put right.
@@ -50,12 +60,12 @@ Originals first written in a Nordic or other non-German language (rows whose rel
 
 | Language of the original | Up to 1900 | After 1900 | No date |
 |---|---|---|---|
-| Danish | 871 | 8 | 0 |
+| Danish | 982 | 8 | 0 |
 | Swedish | 577 | 11 | 0 |
 | Icelandic | 473 | 0 | 0 |
 | Finnish | 208 | 0 | 0 |
-| Norwegian | 84 | 56 | 0 |
-| Latin | 2 | 0 | 0 |
+| Norwegian | 82 | 56 | 0 |
+| Latin | 1 | 0 | 0 |
 | Faroese | 1 | 0 | 0 |
 
 German originals are Zahn's register and the German texts added by this project. On the website, texts at the top of their family are marked *original*; the open links are gathered on its Open questions page.
@@ -63,7 +73,7 @@ German originals are Zahn's register and the German texts added by this project.
 ## What this is
 A linked index of Lutheran hymn **tunes** and **texts**:
 - **9,459 tunes** — every melody in Johannes Zahn, *Die Melodien der deutschen evangelischen Kirchenlieder* (6 vols., 1889–1893), with its Zahn number, source, meter and opening notes, and a link to the scan of the tune. (9,538 rows in `zahn_tunes.csv`: 79 are marked as duplicate extractions of another row, in the column *Duplicate of row*.)
-- **German texts** — 5,897 from Zahn's text register (DE-00001…DE-05897) and 2,099 added by this project (DE-05898…DE-08015; 34 of them are marked DUPLICATE of a Zahn text and kept only for the record), each with the tunes it is sung to (11,789 text–tune links from Zahn).
+- **German texts** — 5,897 from Zahn's text register (DE-00001…DE-05897) and 2,108 added by this project (DE-05898…DE-08024; 34 of them are marked DUPLICATE of a Zahn text and kept only for the record), each with the tunes it is sung to (11,789 text–tune links from Zahn).
 - **7,388 English texts** (first lines), 6,229 linked to the German (or Latin) text they translate, and to Zahn tunes (3,980 English–tune links).
 - **3,025 Danish, Norwegian and Swedish texts** (Danish 1,565, Swedish 1,062, Norwegian 398), linked to their German originals and to Zahn tunes (1,003 links; more tunes in the column 'Nordic tune(s)'), including the whole of Pontoppidan's *Den nye Psalme-Bog* (1740) checked against Breitendich's melody book (1764).
 - **1,783 Finnish, Icelandic, Czech, Slovak and other texts**: Finnish (FI-, 1,200: the hymnals of 1701, 1886 and 1986), Icelandic (IS-, 276), biblical-Czech translations of the Tranoscius tradition from the Cithara Sanctorum (CS-, 236) and their modern Slovak forms from the Evanjelický spevník (SK-, 58), and a few Polish (PL-, 10), Spanish (ES-, 2) and Faroese (FO-, 1) texts.
@@ -104,10 +114,10 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 |---|---|---|
 | `data/core/en_texts.csv` | 7,388 | EN Texts |
 | `data/core/en_tune_links.csv` | 3,980 | EN-Tune links |
-| `data/core/scandinavian_texts.csv` | 3,203 | Scandinavian texts |
-| `data/core/scandinavian_tune_links.csv` | 1,392 | Scandinavian–Tune links |
+| `data/core/scandinavian_texts.csv` | 3,205 | Scandinavian texts |
+| `data/core/scandinavian_tune_links.csv` | 1,412 | Scandinavian–Tune links |
 | `data/core/scandinavian_english_links.csv` | 277 | Scandinavian–English links |
-| `data/core/de_texts_added.csv` | 2,099 | New DE texts |
+| `data/core/de_texts_added.csv` | 2,108 | New DE texts |
 | `data/core/becker_psalter_schuetz.csv` | 159 | Becker Psalter (Schütz) |
 | `data/core/translators.csv` | 29 | Translators |
 | `data/core/hymnal_appearances.csv` | 7,906 | Hymnal appearances |
@@ -191,7 +201,7 @@ Evidence tags for links taken from Julian: **PR** printed page (certain), **SC/J
 - **QC #2** (2026-11-14 to 11-19): seeded random samples in 16 batches, one per way the data were made. A batch passed at no more than 1 serious error in 60 or more rows; every error found was fixed and looked for wherever else it could occur.
 - **QC #3** (2026-11-20): an automated check of every row, a full read of the latest changes, and a 500-row random sample with 1 serious error, so the serious-error rate is at most about 1 % at 95 % confidence. That error and 25 mislabelled rows found by the sweep were fixed.
 - **Last additions** (DATA v89): Finnish melodies re-read from the hymnal's printed music and Czech links checked against the Evangelický zpěvník 2021; 2 serious errors found and fixed in DATA v90.
-- **Since 2026-12-08** (DATA v99–v230): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
+- **Since 2026-12-08** (DATA v99–v240): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
 
 ## Method
 Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed the open questions and decided them (columns "Owner's decision" / "Owner's review …"). Scans are linked, not copied.

@@ -220,6 +220,8 @@ for r in rd('en_texts.csv'):
     add_detail(tid, 'English text (en_texts.csv)', row_fields(r))
 
 # Danish / Norwegian / Swedish
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import writers
 for r in rd('scandinavian_texts.csv'):
     tid = r['Text ID']
     lang = LANG.get((clean(r['Language']).split() or ['?'])[0], 'xx')
@@ -242,7 +244,10 @@ for r in rd('scandinavian_texts.csv'):
     vs = [v for v in dict.fromkeys(vs) if len(v) > 5 and v != clean(r['First line'])]
     if vs:
         flags.append('var:' + ' | '.join(vs))
-    put(tid, lang, r['First line'], r['Translator(s)'], r['Meter (normalized)'], parent, pb if parent else '', flags,
+    wname, wkind = writers.writer(r)   # 2026-12-23: the writer of an original, or of the older text behind a reworking
+    if wname:
+        flags.append('wr:' + wkind)
+    put(tid, lang, r['First line'], wname or r['Translator(s)'], r['Meter (normalized)'], parent, pb if parent else '', flags,
         '', ' | '.join(x for x in [clean(r['Relation']), clean(r['Link status']), clean(r['Source'])] if x))
     add_detail(tid, 'Scandinavian text (scandinavian_texts.csv)', row_fields(r))
 
@@ -458,7 +463,7 @@ for r in rd('tune_names_to_zahn.csv'):
 # ---------------------------------------------------------------- people (cleaned and merged: people_clean.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import people_clean
-entries = [(t[3], 't', t[0]) for t in texts.values() if t[1] not in ('fi', 'cs', 'sk', 'pl', 'es', 'is', 'fo', 'lt', 'kl') and 'nd' not in t[7] and t[3]]
+entries = [(t[3], 't', t[0]) for t in texts.values() if t[1] not in ('fi', 'cs', 'sk', 'pl', 'es', 'is', 'fo', 'lt', 'kl') and 'nd' not in t[7] and t[3] and t[3] not in writers.APART]
 entries += [(tu[7], 'm', tu[0]) for tu in tunes if tu[7]]
 plist, rejected_credits, _ = people_clean.build(entries)
 import authority
@@ -466,6 +471,10 @@ _n_before = len(plist)
 plist, _auth_used, _auth_missing = authority.apply(plist)
 print(f'people: {_n_before} entries -> {len(plist)} after authority list ({len(_auth_used)} authority persons)')
 if _auth_missing: print('authority forms not found in index:', _auth_missing)
+for _n, _s in writers.APART.items():
+    _t = sorted(t[0] for t in texts.values() if t[3] == _n)
+    if _t:
+        plist.append({'name': _n, 'sort': _s, 'letter': _s[0].lower(), 't': _t, 'm': [], 'variants': []})
 import outlinks
 print('people with Wikidata links:', outlinks.people(plist))
 cnt = collections.Counter()

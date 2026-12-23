@@ -1,4 +1,5 @@
-"""v8 (2026-12-23, DATA v230): + Landstad 1893 (three voices, Cappelen and Paulus; landstad_1893_melodies.csv).
+"""v9 (2026-12-23, DATA v231): + Thomissøn 1569 (one-voice melodies; thomisson_1569_hymns.csv).
+v8 (2026-12-23, DATA v230): + Landstad 1893 (three voices, Cappelen and Paulus; landstad_1893_melodies.csv).
 v7 (2026-12-22, DATA v224): + König 1738 (melody and figured bass; koenig_1738_melodies.csv).
 v6 (2026-12-22, DATA v221): + Eisenach melody book 1854 and Tucher 1848 (four voices; eisenach_1854_melodies.csv, tucher_1848_melodies.csv).
 v5 (2026-12-21, DATA v220): + Layriz, Kern des deutschen Kirchengesangs, vols I-III (four voices; layriz_1849_55_melodies.csv); ties marked (check: ...) are skipped in every book.
@@ -37,6 +38,10 @@ def pages(rel, tune_ids):
         if no in tune_ids and url:
             L = out.setdefault(no, [])
             if not any(x[1] == url for x in L): L.append([lab, url, note])
+    if 'Thomissøn 1569' in ok:
+        for r in _rd(rel, 'thomisson_1569_hymns.csv'):
+            for no, note in _ties(r.get('Zahn tune for the settings link (2026-12-23)')):
+                add(no, f"Thomissøn, Den danske Psalmebog (1569), leaf {r['Leaf']}: {r['First line (as printed 1569)']} — melody", r['Scan page of the melody (link, 2026-12-23) URL'], note)
     if 'Breitendich 1764' in ok:
         for r in _rd(rel, 'breitendich_1764_melodies.csv'):
             st = r['Status']

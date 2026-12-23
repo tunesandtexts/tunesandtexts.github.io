@@ -37,6 +37,7 @@ LOWER_PREFIX = re.compile(r'^(?:a\.|b\.|ad\.)\s+')
 
 
 def ascii_fold(s):
+    s = re.sub(r'\bÄmilie\b', 'Aemilie', s)   # 2026-12-23: Aemilie / Ämilie Juliane of Schwarzburg-Rudolstadt is one person
     s = s.replace('ß', 'ss').replace('Æ', 'Ae').replace('æ', 'ae').replace('ø', 'o').replace('Ø', 'O')
     return ''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))
 

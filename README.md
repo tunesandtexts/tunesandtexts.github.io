@@ -1,14 +1,19 @@
 # Tunes and Texts: Lutheran Hymns in German, Scandinavian and English
 
-Release 0.9, provisional and under review: built 2026-12-22 from the working database DATA v223, Zahn master v19 and Zahn texts and links v20. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
+Release 0.9, provisional and under review: built 2026-12-22 from the working database DATA v225, Zahn master v19 and Zahn texts and links v21. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
 
 Compiled by John Hutchins.
 
 ## Recent changes
+- **2026-12-22, Zahn's source books:** 271 more of the hymnals Zahn worked from are linked to scans at the Bavarian State Library (`data/core/zahn_source_scans.csv`), 364 in all, which are the first source of 5,507 of his tunes. For 2,122 more tunes the link goes to the page itself (`data/core/zahn_tune_source_pages.csv`): 526 by the page Zahn gives, 1,596 by hymn number, found by searching the scan's text and marked probable (39 of 40 looked at were right).
+- **2026-12-22, finding untranslated hymns:** Advanced search can now list originals with no English translation, or with none at all, and the Never translated page starts with every original, not only those with a Zahn tune of their own.
+- **2026-12-22, search:** the search box now also finds other spellings (Hertz and Herz, giebt and gibt, Hvad and Vad, rike and rige), words written together or apart, and first lines as other hymnals print them. These come in a group of their own below the ordinary matches.
+- **2026-12-22 (DATA v225):** The 54 lines of Schrader's register (1731) that were left open have been read on their pages: 41 are tied to a German text, 12 are hymns not in this collection, 1 is still open. One of them is the original of John Wesley's *O Thou, to whose all-searching sight*: Zinzendorf's *Seelenbräutigam, o du Gottes Lamm* (added), which had been mixed up with Drese's *Seelenbräutigam, Jesu, Gottes Lamm*.
+- **2026-12-22 (DATA v224):** J. B. König's *Harmonischer Lieder-Schatz* (Frankfurt 1738, melody and figured bass) is linked tune by tune on the Bavarian State Library's scan (`data/sources/koenig_1738_melodies.csv`): 361 tunes by the page Zahn gives, and 317 more, marked *probable*, found by a program that compared König's headings and printed notes with Zahn's first lines and openings. German texts added by this project now show their year; "by 1738" means it is from that year at the latest. The site has a light/dark switch and a new text typeface (Carlito).
 - **2026-12-22 (DATA v223, Zahn master v19, Zahn texts v20):** The owner has played 100 Zahn openings from the scans: 5 were right, 31 were completed and 64 corrected; the tune pages and the melody search use the checked notes. The first-line register of Schrader's Tondern hymnal of 1731 (1,158 lines) is indexed (`data/sources/schrader_1731_register.csv`): 797 lines are tied to a German text here by their first words, with a link to the page. That gave 18 Danish and Norwegian hymns, most of them Brorson's, the German original they lacked, nine of them new to this collection.
 - **2026-12-22 (DATA v222):** Johann Hermann Schrader's *Vollständiges Gesang-Buch* (Tondern 1731), the German hymnal Brorson worked from, is on archive.org; 12 of its hymns link to their page from the German text and from the Danish and Norwegian translations. The original of Brorson's *Jesus han er syndres ven* is now Schrader's no. 286, *Jesus nimmt die Sünder an, ach! ein Wort voll Kraft und Leben* (added), not the later hymn with the same opening.
 - **2026-12-22 (DATA v219–v221):** many more tune pages now link to a four-voice setting in a public-domain chorale book: Tucher's *Schatz des evangelischen Kirchengesangs* (1848), Layriz's *Kern des deutschen Kirchengesangs* (2nd ed., 1849–55, vols. I–III), the *Eisenach* melody book of 1854 (edited by Tucher, Faißt and Zahn himself) and Lindeman's *Melodier til Landstads Salmebog* (1875), all scanned by the Bavarian State Library. Each book has its own table in `data/sources/` with every melody, its page and the source the book names. A melody is tied to a Zahn tune by first line and named source, with the opening notes read where there was doubt; every tie is marked *probable*. Two Danish hymns linked to their German original.
-- **2026-12-16, towards release 1.0:** the Nordic tune index (623 melodies of the Nordic traditions not in Zahn, `data/core/nordic_tunes.csv`, with the Nordic names of Zahn melodies in `nordic_names_for_zahn_tunes.csv`) and Zahn's list of sources (vol. 6, 1,585 books and manuscripts, `zahn_sources.csv`) are now in the data and on the site, each with its own pages, with links to digitized copies of 93 of the most-cited source books (`zahn_source_scans.csv`) and, where Zahn's leaf or page can be found in a copy, to the very page of each tune (`zahn_tune_source_pages.csv`); texts that are originals are marked as such; an Open questions page gathers every link still marked *probable* or *check*. New tools on the site: a tune number converter (a melody's number in each chorale book and hymnal indexed here, BWV and Zahn), a never-translated finder, a meter-fit mark (translations in the original's meter), a table of the tunes each language sings a hymn to, and a data feed with one JSON file per record (`api/` on the website). See *Scope* below.
+- **2026-12-16, towards release 1.0:** the Nordic tune index (623 melodies of the Nordic traditions not in Zahn, `data/core/nordic_tunes.csv`, with the Nordic names of Zahn melodies in `nordic_names_for_zahn_tunes.csv`) and Zahn's list of sources (vol. 6, 1,585 books and manuscripts, `zahn_sources.csv`) are now in the data and on the site, each with its own pages, with links to digitized copies of 364 of the most-cited source books (`zahn_source_scans.csv`) and, where Zahn's leaf or page can be found in a copy, to the very page of each tune (`zahn_tune_source_pages.csv`); texts that are originals are marked as such; an Open questions page gathers every link still marked *probable* or *check*. New tools on the site: a tune number converter (a melody's number in each chorale book and hymnal indexed here, BWV and Zahn), a never-translated finder, a meter-fit mark (translations in the original's meter), a table of the tunes each language sings a hymn to, and a data feed with one JSON file per record (`api/` on the website). See *Scope* below.
 - **2026-12-16 (DATA v214–v215):** the 1697 *Koralpsalmboken* (melody printed with each hymn) is now a source of settings links: 29 Zahn tunes link to the page where it prints them (probable, tied through the German original of the Swedish hymn). The Landstad–Blix hymnal [1893] turned out to print words only, so it is not one. Two more Swedish hymns linked to their German original (one German text added from Fischer).
 - **2026-12-16 (DATA v212–v213):** 51 more Polish hymns of Heczko's *Kancjonał* linked to their German original (6 marked *check*); four German originals added from Fischer's *Kirchenlieder-Lexicon* (Sturm, Zesen, Münter, Diterich).
 - **2026-12-16 (DATA v210–v211):** 25 more Greenlandic hymns (*Tuksiautit*); 383 hymns of the Swedish hymnal of 1695 link to their page, with melody, in the 1697 *Koralpsalmboken* (archive.org), found through its register.
@@ -53,7 +58,7 @@ German originals are Zahn's register and the German texts added by this project.
 ## What this is
 A linked index of Lutheran hymn **tunes** and **texts**:
 - **9,459 tunes** — every melody in Johannes Zahn, *Die Melodien der deutschen evangelischen Kirchenlieder* (6 vols., 1889–1893), with its Zahn number, source, meter and opening notes, and a link to the scan of the tune. (9,538 rows in `zahn_tunes.csv`: 79 are marked as duplicate extractions of another row, in the column *Duplicate of row*.)
-- **German texts** — 5,897 from Zahn's text register (DE-00001…DE-05897) and 2,098 added by this project (DE-05898…DE-08014; 33 of them are marked DUPLICATE of a Zahn text and kept only for the record), each with the tunes it is sung to (11,789 text–tune links from Zahn).
+- **German texts** — 5,897 from Zahn's text register (DE-00001…DE-05897) and 2,099 added by this project (DE-05898…DE-08015; 34 of them are marked DUPLICATE of a Zahn text and kept only for the record), each with the tunes it is sung to (11,789 text–tune links from Zahn).
 - **7,388 English texts** (first lines), 6,229 linked to the German (or Latin) text they translate, and to Zahn tunes (3,980 English–tune links).
 - **3,025 Danish, Norwegian and Swedish texts** (Danish 1,565, Swedish 1,062, Norwegian 398), linked to their German originals and to Zahn tunes (1,003 links; more tunes in the column 'Nordic tune(s)'), including the whole of Pontoppidan's *Den nye Psalme-Bog* (1740) checked against Breitendich's melody book (1764).
 - **1,783 Finnish, Icelandic, Czech, Slovak and other texts**: Finnish (FI-, 1,200: the hymnals of 1701, 1886 and 1986), Icelandic (IS-, 276), biblical-Czech translations of the Tranoscius tradition from the Cithara Sanctorum (CS-, 236) and their modern Slovak forms from the Evanjelický spevník (SK-, 58), and a few Polish (PL-, 10), Spanish (ES-, 2) and Faroese (FO-, 1) texts.
@@ -97,7 +102,7 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/core/scandinavian_texts.csv` | 3,025 | Scandinavian texts |
 | `data/core/scandinavian_tune_links.csv` | 1,003 | Scandinavian–Tune links |
 | `data/core/scandinavian_english_links.csv` | 277 | Scandinavian–English links |
-| `data/core/de_texts_added.csv` | 2,098 | New DE texts |
+| `data/core/de_texts_added.csv` | 2,099 | New DE texts |
 | `data/core/becker_psalter_schuetz.csv` | 159 | Becker Psalter (Schütz) |
 | `data/core/translators.csv` | 29 | Translators |
 | `data/core/hymnal_appearances.csv` | 7,906 | Hymnal appearances |
@@ -141,6 +146,7 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/sources/eisenach_1854_melodies.csv` | 98 | Eisenach 1854 melodies |
 | `data/sources/tucher_1848_melodies.csv` | 471 | Tucher 1848 melodies |
 | `data/sources/schrader_1731_register.csv` | 1,158 | Schrader 1731 register |
+| `data/sources/koenig_1738_melodies.csv` | 723 | König 1738 melodies |
 | `data/work/julian_ocr_check_2026_11_11.csv` | 1,688 | Julian OCR check 2026-11-11 |
 | `data/work/meter_check_2026_11_12.csv` | 332 | Meter check 2026-11-12 |
 | `data/work/data_issues.csv` | 17 | Data issues |
@@ -153,8 +159,8 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/core/nordic_tunes.csv` | 623 | Tunes |
 | `data/core/nordic_names_for_zahn_tunes.csv` | 398 | Nordic names for Zahn tunes |
 | `data/core/zahn_sources.csv` | 1,585 | (CSV) |
-| `data/core/zahn_source_scans.csv` | 117 | (CSV) |
-| `data/core/zahn_tune_source_pages.csv` | 1,302 | (CSV) |
+| `data/core/zahn_source_scans.csv` | 405 | (CSV) |
+| `data/core/zahn_tune_source_pages.csv` | 3,424 | (CSV) |
 
 ## IDs
 - **Tunes:** Zahn number, with Zahn's variant letter (e.g. 4429a).
@@ -175,7 +181,7 @@ Evidence tags for links taken from Julian: **PR** printed page (certain), **SC/J
 - **QC #2** (2026-11-14 to 11-19): seeded random samples in 16 batches, one per way the data were made. A batch passed at no more than 1 serious error in 60 or more rows; every error found was fixed and looked for wherever else it could occur.
 - **QC #3** (2026-11-20): an automated check of every row, a full read of the latest changes, and a 500-row random sample with 1 serious error, so the serious-error rate is at most about 1 % at 95 % confidence. That error and 25 mislabelled rows found by the sweep were fixed.
 - **Last additions** (DATA v89): Finnish melodies re-read from the hymnal's printed music and Czech links checked against the Evangelický zpěvník 2021; 2 serious errors found and fixed in DATA v90.
-- **Since 2026-12-08** (DATA v99–v223): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
+- **Since 2026-12-08** (DATA v99–v225): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
 
 ## Method
 Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed the open questions and decided them (columns "Owner's decision" / "Owner's review …"). Scans are linked, not copied.

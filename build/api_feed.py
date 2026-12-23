@@ -37,7 +37,7 @@ for n in nordic['t']:
 for t in texts:
     tid = t[0]
     rec = {'id': tid, 'url': f'{SITE}#text-{tid}', 'language': t[1], 'first_line': t[2], 'author_credit': t[3] or None, 'meter': t[4] or None,
-           'year': t[8] or None, 'copyright_guidance': PD.get(t[10] if len(t) > 10 else '', 'not known'),
+           'year': t[8] or None, 'year_is_latest_possible': 'yb' in (t[7] or []), 'copyright_guidance': PD.get(t[10] if len(t) > 10 else '', 'not known'),
            'original': ({'id': t[5], 'first_line': T[t[5]][2] if t[5] in T else None, 'link': BADGE.get(t[6], t[6]), 'basis': t[9] or None,
                          'url': f'{SITE}api/text/{safe(t[5])}.json'} if t[5] else None),
            'translations': [{'id': k, 'language': T[k][1], 'first_line': T[k][2], 'url': f'{SITE}api/text/{safe(k)}.json'} for k in sorted(kids.get(tid, []))],

@@ -45,6 +45,38 @@
     s = s.replace(/th/g, 't').replace(/y/g, 'i').replace(/([a-z])\1+/g, '$1');
     return s;
   }
+  // Old and variant spellings (2026-12-22): a looser key than norm(), by language. Used only after the ordinary match fails.
+  // It is applied to both sides, so it only has to be consistent, not correct spelling.
+  var NORDIC = { da: 1, no: 1, nn: 1, sv: 1, fo: 1 };
+  function foldSp(s, lang) {
+    s = String(s || '').toLowerCase().replace(/ſ/g, 's');
+    if (lang === 'de') {
+      s = s.replace(/äu/g, 'eu').replace(/ä|æ/g, 'e').replace(/ß/g, 'ss');
+      s = s.replace(/['’`´]/g, '');
+      s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      s = s.replace(/ae/g, 'e').replace(/oe/g, 'o').replace(/([^aeq])ue/g, '$1u');
+      s = s.replace(/\bv(?=[^aeiou])/g, 'u').replace(/\bi?[iey]*(?:e?tz|t?z)t(?=und|$|\b| )/g, 'izt');
+      s = s.replace(/ph/g, 'f').replace(/th/g, 't').replace(/dt/g, 't').replace(/y/g, 'i').replace(/j/g, 'i').replace(/[ae]i/g, 'ei');
+      s = s.replace(/chs/g, 'x').replace(/ck/g, 'k').replace(/c(?=[ei])/g, 'z').replace(/c(?!h)/g, 'k').replace(/tz/g, 'z').replace(/v/g, 'f');
+      s = s.replace(/mb\b/g, 'm').replace(/([aeiou])h(?=[^aeiou]|$)/g, '$1');
+      s = s.replace(/ie/g, 'i').replace(/([a-z])\1+/g, '$1');
+      s = s.replace(/\bisu[sm]?\b/g, 'isu').replace(/\b(kh?rist)(us|um|i|o|e)\b/g, '$1').replace(/frid(?:ens|en|e) ?furst/g, 'fridfurst').replace(/eren\b/g, 'ern').replace(/erer/g, 'rer').replace(/eres\b/g, 'ers').replace(/([bcdfghklmnprstz])ere\b/g, '$1re');
+      return s;
+    }
+    if (NORDIC[lang]) {
+      s = s.replace(/aa|å/g, 'å').replace(/æ|ä|ae/g, 'e').replace(/ø|ö|oe/g, 'o').replace(/['’`´]/g, '');
+      s = s.replace(/å/g, 'a').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ð/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+      s = s.replace(/ph/g, 'f').replace(/th/g, 't').replace(/dt/g, 't').replace(/ch/g, 'k').replace(/ck/g, 'k').replace(/c(?=[ei])/g, 's').replace(/c/g, 'k').replace(/qu|qv/g, 'kv').replace(/x/g, 'ks').replace(/z/g, 's');
+      s = s.replace(/hv/g, 'v').replace(/fv/g, 'v').replace(/w/g, 'v').replace(/y/g, 'i').replace(/j/g, 'i').replace(/([kg])i(?=[eo])/g, '$1');
+      s = s.replace(/([a-z])\1+/g, '$1').replace(/([ln])d(?=[aeiou]|\b|s\b)/g, '$1');
+      s = s.replace(/f\b/g, 'v').replace(/([aeiou])g(?=[aeiou]|\b)/g, '$1k').replace(/([aeiou])d(?=[aeiou]|\b)/g, '$1t').replace(/([aeiou])b(?=[aeiou]|\b)/g, '$1p');
+      s = s.replace(/\b(m|d|s)ei?k\b/g, '$1ik').replace(/([a-z])\1+/g, '$1');
+      s = s.replace(/\biesu[sm]?\b/g, 'iesu').replace(/\bkrist(us|um|i|o|e)\b/g, 'krist').replace(/\blos\b/g, 'lus');
+      return s;
+    }
+    if (lang === 'fi') return norm(s.replace(/w/g, 'v').replace(/x/g, 'ks').replace(/z/g, 'ts').replace(/c/g, 'k').replace(/å/g, 'o'));
+    return norm(s);
+  }
   function natcmp(a, b) { return String(a).localeCompare(String(b), 'en', { numeric: true, sensitivity: 'base' }); }
   function slugify(s) {
     return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
@@ -296,7 +328,7 @@
       '<p class="lede">Search a first line in German, Danish, Norwegian, Swedish, English, Finnish, Icelandic, Czech or Slovak, an author or translator, a Zahn number or a text ID (EN-05224, de 295).</p>' +
       '<form class="searchbox" role="search" id="sform"><label for="q" class="skip">Search</label>' +
       '<input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="e.g. Nun danket alle Gott, Winkworth, 5142, Af Dybsens Nød"></form>' +
-      '<p class="search-hint">Old spellings match modern ones (Thür and Tür, seyn and sein). Diacritics are ignored.</p>' +
+      '<p class="search-hint">Old spellings find modern ones, and the other way round: Hertz and Herz, giebt and gibt, Hvad and Vad. Accents are ignored.</p>' +
       '<details class="adv" id="adv"' + (filtersOn(f) ? ' open' : '') + '><summary>Advanced search</summary><div class="adv-grid">' +
       '<div><span style="font-size:var(--t-sm);font-weight:500">Language of the text</span><div class="langs">' + FILTER_LANGS.map(function (l) {
         return '<label><input type="checkbox" name="fl" value="' + l[0] + '"' + (f.langs.indexOf(l[0]) >= 0 ? ' checked' : '') + '> ' + l[1] + '</label>'; }).join('') + '</div></div>' +
@@ -315,7 +347,7 @@
       '<label for="f-start">Tune\'s starting note (Zahn)<select id="f-start">' + START_NOTES.map(function (o) {
         return '<option value="' + o[0] + '"' + (f.start === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       '<label for="f-notes">Tune\'s first notes (Zahn)<input type="text" id="f-notes" value="' + esc(f.notes) + '" placeholder="e.g. B A G or Bb A G" spellcheck="false"></label>' +
-      '<label for="f-fam">Place in the family tree<select id="f-fam">' + [['', 'Any'], ['orig', 'Originals only (top of the tree)'], ['origk', 'Originals that have translations'], ['tr', 'Translations only']].map(function (o) {
+      '<label for="f-fam">Place in the family tree<select id="f-fam">' + [['', 'Any'], ['orig', 'Originals only (top of the tree)'], ['origk', 'Originals that have translations'], ['orignone', 'Originals with no translation at all'], ['origen', 'Originals with no English translation'], ['tr', 'Translations only']].map(function (o) {
         return '<option value="' + o[0] + '"' + (f.fam === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       '<label for="f-fit">Meter against the original<select id="f-fit">' + [['', 'Any'], ['yes', 'Same meter: fits the original\'s tunes'], ['no', 'Different meter']].map(function (o) { return '<option value="' + o[0] + '"' + (f.fit === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       '<label for="f-link">Link to the original<select id="f-link">' + [['', 'Any'], ['sure', 'From the source (no label)'], ['p', 'Probable'], ['c', 'Check'], ['none', 'No original linked']].map(function (o) {
@@ -367,12 +399,12 @@
     $('#results').innerHTML = '<div class="section"><h3>Try one</h3><ul class="rows">' + ex.map(textRow).join('') + '</ul></div>';
   }
 
-  function textRow(id) {
+  function textRow(id, via) {
     var t = T(id);
     return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(id) + '</span>' + badge(t[6]) + originalChip(t) +
       (flagVal(t, 'dup:') ? ' <span class="badge n">duplicate</span>' : '') + '</div>' +
       '<div class="sub">' + esc(stripDates(t[3])) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(id) + '</span>' +
-      (t[5] && T(t[5]) ? ' · from ' + esc(LANGS[T(t[5])[1]] || '') + ' “' + esc(T(t[5])[2]) + '”' : '') + '</div></li>';
+      (t[5] && T(t[5]) ? ' · from ' + esc(LANGS[T(t[5])[1]] || '') + ' “' + esc(T(t[5])[2]) + '”' : '') + (typeof via === 'string' && via ? ' · also printed “' + esc(via) + '”' : '') + '</div></li>';
   }
   function tuneRow(no) {
     var u = S.tunes[no];
@@ -503,6 +535,8 @@
       if (f.fam === 'tr' && !t[5]) return false;
       if ((f.fam === 'orig' || f.fam === 'origk') && t[5]) return false;
       if (f.fam === 'origk' && !(S.kids[t[0]] || []).length) return false;
+      if (f.fam === 'orignone' && (originalStatus(t) !== 'yes' || famIds(t[0]).length > 1)) return false;
+      if (f.fam === 'origen' && (originalStatus(t) !== 'yes' || t[1] === 'en' || famIds(t[0]).some(function (x) { return T(x) && T(x)[1] === 'en'; }))) return false;
     }
     if (f.link) {
       if (f.link === 'none') { if (t[5]) return false; }
@@ -525,9 +559,42 @@
     return true;
   }
 
+  // the looser keys of a text: its first line, the project's spelling variants, and the line as other hymnals print it
+  function spellKeys(t) {
+    if (t.fk) return t.fk;
+    var seen = {}, out = [];
+    var add = function (v, own) { var k = foldSp(v, t[1]); if (k && !seen[k]) { seen[k] = 1; out.push([k, own ? '' : v]); } };
+    add(t[2], true);
+    flagVal(t, 'var:').split(' | ').forEach(function (v) { if (v) add(v); });
+    (S.apByText[t[0]] || []).forEach(function (a) { if (a[3] && a[1] !== 'Julian') add(a[3]); });
+    return (t.fk = out);
+  }
+  // words written together or apart: sq (no spaces) must begin where a word of n begins
+  function joined(n, sq) {
+    for (var i = 0; i >= 0; i = n.indexOf(' ', i + 1)) if (n.slice(i).replace(/ /g, '').indexOf(sq) === 0) return true;
+    return false;
+  }
+  function looseMatcher(q) {
+    var by = {};
+    return function (t) {
+      var l = t[1], k = by[l];
+      if (!k) { var fq = foldSp(q, l); k = by[l] = { q: fq, sq: fq.replace(/ /g, ''), toks: fq.split(' ') }; }
+      if (k.sq.length < 3) return null;
+      var keys = spellKeys(t);
+      for (var i = 0; i < keys.length; i++) {
+        var n = keys[i][0], w = ' ' + n + ' ';
+        var hit = n === k.q ? 1 : k.q.length >= 4 && n.indexOf(k.q) === 0 ? 2 : k.sq.length >= 8 && joined(n, k.sq) ? 2 :
+          k.toks.every(function (x) { return w.indexOf(' ' + x + (x.length >= 4 ? '' : ' ')) >= 0; }) ? 3 : 0;
+        if (hit) return [hit, keys[i][1]];
+      }
+      return null;
+    };
+  }
+
   function search(q, f) {
     var nq = norm(q), raw = q.trim();
-    var out = { texts: [], tunes: [], people: [] };
+    var out = { texts: [], tunes: [], people: [], via: {}, exact: 0 };
+    var loose = nq.length >= 3 && !/^\d+[a-z]?$/.test(raw) ? looseMatcher(raw) : null;
     var fon = f && filtersOn(f);
     if (!nq && !fon) return out;
     var idq = idFromQuery(raw);
@@ -552,7 +619,8 @@
       if (fon && !matchFilters(t, f)) return;
       var s = score(t.n);
       if (s < 0) { s = score(t.na); if (s >= 0) s += 4; }
-      if (s >= 0) out.texts.push([s + (flagVal(t, 'dup:') ? 0.5 : 0), t[0]]);
+      if (s < 0 && loose) { var z = loose(t); if (z) { s = 20 + z[0]; out.via[t[0]] = z[1]; } }
+      if (s >= 0) { out.texts.push([s + (flagVal(t, 'dup:') ? 0.5 : 0), t[0]]); }
     });
     if (nq && !fon && !/^\d+$/.test(raw) && !idq) S.tlistTunes.forEach(function (u) { var s = score(u.n); if (s >= 0 && s < 4) out.tunes.push([s + 1, u[0]]); });
     if (nq && !fon && !/^\d+$/.test(raw) && !idq) Object.keys(S.tunenames).forEach(function (no) {
@@ -561,7 +629,8 @@
       S.tunenames[no].forEach(function (nm) { var s = score(norm(nm[0])); if (s >= 0 && s < 4 && (best < 0 || s < best)) best = s; });
       if (best >= 0 && !out.tunes.some(function (x) { return x[1] === no; })) out.tunes.push([best + 1, no]);
     });
-    if (nq && !fon && !idq) S.people.forEach(function (p) { var s = score(p.n); if (s >= 0) out.people.push([s, p.slug, p.t.length + p.m.length]); });
+    if (nq && !fon && !idq) S.people.forEach(function (p) { var s = score(p.n); if (s < 0 && loose && nq.length >= 5 && foldSp(p.name, 'de').split(' ').indexOf(foldSp(raw, 'de')) >= 0) s = 6; if (s >= 0) out.people.push([s, p.slug, p.t.length + p.m.length]); });
+    out.exact = out.texts.filter(function (x) { return x[0] < 20; }).length;
     out.texts.sort(function (a, b) { return a[0] - b[0] || T(a[1])[2].length - T(b[1])[2].length || natcmp(a[1], b[1]); });
     out.tunes.sort(function (a, b) { return a[0] - b[0] || natcmp(a[1], b[1]); });
     out.people.sort(function (a, b) { return a[0] - b[0] || b[2] - a[2]; });
@@ -582,7 +651,13 @@
         r.people.slice(0, 12).map(function (p) { var P = S.pBySlug[p[1]]; return '<a href="#person-' + P.slug + '">' + esc(P.name) + '</a> <span class="muted">(' + p[2] + ')</span>'; }).join(' · ') + '</p></div>';
     }
     h += '<div class="section"><h3>Texts <span class="count">' + fmt(r.texts.length) + (filtersOn(f) ? ' (filtered)' : '') + '</span></h3>';
-    if (r.texts.length) h += '<ul class="rows">' + r.texts.slice(0, lim).map(function (x) { return textRow(x[1]); }).join('') + '</ul>';
+    if (r.texts.length) {
+      var shown = r.texts.slice(0, lim), near = r.texts.length - r.exact;
+      var ex = shown.filter(function (x) { return x[0] < 20; }), lo = shown.filter(function (x) { return x[0] >= 20; });
+      if (ex.length) h += '<ul class="rows">' + ex.map(function (x) { return textRow(x[1]); }).join('') + '</ul>';
+      if (lo.length) h += '<h4 class="near">' + (r.exact ? 'Also found' : 'Found') + ' with another spelling or wording <span class="count">' + fmt(near) + '</span></h4><ul class="rows">' +
+        lo.map(function (x) { return textRow(x[1], r.via[x[1]]); }).join('') + '</ul>';
+    }
     else h += '<p class="muted">No text matches' + (q.trim() ? ' “' + esc(q) + '”' : '') + (filtersOn(f) ? ' with these filters' : '') + '. Try fewer words or fewer filters.</p>';
     h += '<div class="result-tools">' + (r.texts.length > lim ? '<button class="btn" id="more">Show ' + Math.min(200, r.texts.length - lim) + ' more</button>' : '') +
       (r.texts.length ? '<button class="btn" id="xlsx">Export ' + fmt(r.texts.length) + ' texts to Excel</button>' : '') +
@@ -606,7 +681,7 @@
       return {
         'ID': id, 'Language': LANGS[t[1]] || t[1], 'First line': t[2],
         'Author / translator': (S.pByText[id] || []).map(function (p) { return p.name; }).join('; ') || stripDates(t[3]),
-        'Credit as printed': t[3], 'Meter': t[4], 'Year': t[8], 'Copyright status (guidance)': PDLABEL[t[10] || ''], 'Copyright basis': t[11] || '',
+        'Credit as printed': t[3], 'Meter': t[4], 'Year': (t[8] && hasFlag(t, 'yb') ? 'by ' : '') + t[8], 'Copyright status (guidance)': PDLABEL[t[10] || ''], 'Copyright basis': t[11] || '',
         'Translated from (ID)': t[5] || '', 'Translated from (first line)': par ? par[2] : '',
         'Link to original': t[5] ? (BADGE[t[6]] || 'from the source') : '',
         'Original (root) ID': o ? o[0] : '', 'Original (root) first line': o ? o[2] : '', 'Original language': o ? (LANGS[o[1]] || o[1]) : '',
@@ -695,7 +770,7 @@
       '<div class="record-head">' + '<div>' + langChip(t[1]) + ' <span class="muted">' + esc(LANGS[t[1]] || '') + '</span></div>' +
       '<h1>' + esc(t[2]) + originalChip(t) + '</h1><div class="meta">' + (auth ? '<span><b>' + (t[1] === 'de' || !parent ? 'Author' : 'Translator / credit') + ':</b> ' + auth + '</span>' : '') +
       (t[4] ? '<span><b>Meter:</b> <a href="#meter-' + t[4].replace(/[^0-9A-Za-z]+/g, '-') + '">' + esc(t[4]) + '</a> ' + meterFitHtml(t) + '</span>' : '') +
-      (t[8] ? '<span><b>Year:</b> ' + esc(t[8]) + '</span>' : '') + '<span class="pd pd-' + (t[10] || 'unk') + '" title="' + esc(t[11] || 'No print date or death date known') + '">' + PDLABEL[t[10] || ''] + '</span>' + '<span class="id">' + esc(id) + '</span></div>' +
+      (t[8] ? '<span' + (hasFlag(t, 'yb') ? ' title="The latest it can be: for example a book that prints it, or the writer\'s death"><b>Year:</b> by ' : '><b>Year:</b> ') + esc(t[8]) + '</span>' : '') + '<span class="pd pd-' + (t[10] || 'unk') + '" title="' + esc(t[11] || 'No print date or death date known') + '">' + PDLABEL[t[10] || ''] + '</span>' + '<span class="id">' + esc(id) + '</span></div>' +
       (ext ? '<div class="extlinks">' + ext + '</div>' : '') + notes.join('') + '</div>' +
       '<div class="two"><div class="section"><h2>Family of translations <span class="count">' + treeSize + ' text' + (treeSize === 1 ? '' : 's') + '</span></h2>' +
       (treeSize === 1 ? '<p class="muted">No translation or original of this text is recorded yet.</p>' : '') +
@@ -785,7 +860,7 @@
       '<div class="two"><div class="section">' +
       (u[12] ? '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening notes as read from Zahn (pitches only' + (u[10] ? ', key signature ' + esc(u[10]) : '') + '). Reading confidence: ' + esc(u[13] || 'not given') + '. Check the scan for the rhythm.</p></div>' : '<p class="muted">No opening notes recorded.</p>') +
       '<div class="card facts">' + fact('Text in Zahn', esc(u[5]) + (de.length ? ' · ' + de.slice(0, 2).map(function (l) { return textLink(l[0]); }).join(', ') : '')) +
-      fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7])) + fact('First source', esc(u[8]) + (u[18] ? ' · ' + sourceLink(u[18]) + badge(BIBL[u[19]]) : '') + (u[20] ? ' · <a href="' + esc(u[20][0]) + '" rel="noopener" title="Scan of the leaf or page Zahn cites, in a digitized copy of the same edition">▶ the page in the source (' + esc(u[20][1]) + ')</a>' + (u[20][2] ? badge('c') : '') : '')) + fact('Year', esc(u[9])) +
+      fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7])) + fact('First source', esc(u[8]) + (u[18] ? ' · ' + sourceLink(u[18]) + badge(BIBL[u[19]]) : '') + (u[20] ? ' · <a href="' + esc(u[20][0]) + '" rel="noopener" title="Scan of the leaf or page Zahn cites, in a digitized copy of the same edition">▶ the page in the source (' + esc(u[20][1]) + ')</a>' + (u[20][2] ? badge(u[20][2] === 2 ? 'p' : 'c') : '') : '')) + fact('Year', esc(u[9])) +
       fact('Meter type', esc(u[3])) + fact('Time', esc(u[11])) + fact('Same melody as', same.map(tuneLink).join(', ')) +
       fact('Duplicate of', esc(u[17] ? 'master row ' + u[17] : '')) + '</div>' +
       '<div id="tune-life"></div>' + settingsHtml(no, u) + nordicNamesForTune(no) +
@@ -1482,7 +1557,7 @@
   // Never translated: originals with no translation into a language
   function viewUntranslated() {
     setTitle('Never translated');
-    var f = S.state.ut = S.state.ut || { from: 'de', into: 'en', tune: 'own', author: '', to: '', sort: 'hym' };
+    var f = S.state.ut = S.state.ut || { from: 'de', into: 'en', tune: '', author: '', to: '', sort: 'hym' };
     var opts = function (list, cur) { return list.map(function (o) { return '<option value="' + o[0] + '"' + (cur === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join(''); };
     var L = LORDER.filter(function (l) { return l !== 'nn'; }).map(function (l) { return [l, LANGS[l]]; });
     var v = view('<h1>Never translated</h1><p class="lede">Originals that have no translation yet into a language, as far as this index knows. Useful for finding hymns worth translating, or to check whether a translation exists after all.</p>' +
@@ -1514,7 +1589,7 @@
         (out.length > lim ? '<p class="muted">The first ' + lim + ' are shown.</p>' : '') + '<ul class="rows">' + out.slice(0, lim).map(function (r) {
           var t = T(r[0]);
           return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(r[0]) + '</span></div><div class="sub">' + esc(stripDates(t[3])) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(r[0]) + '</span>' +
-            (t[8] ? ' · ' + esc(t[8]) : '') + ' · in ' + r[1] + ' hymnal' + (r[1] === 1 ? '' : 's') + ' here' + (r[2].length ? ' · translated into ' + r[2].map(function (l) { return esc(LANGS[l] || l); }).join(', ') : '') + '</div></li>';
+            (t[8] ? ' · ' + (hasFlag(t, 'yb') ? 'by ' : '') + esc(t[8]) : '') + ' · in ' + r[1] + ' hymnal' + (r[1] === 1 ? '' : 's') + ' here' + (r[2].length ? ' · translated into ' + r[2].map(function (l) { return esc(LANGS[l] || l); }).join(', ') : '') + '</div></li>';
         }).join('') + '</ul><p class="muted">“In N hymnals” counts the hymnals indexed here that print this text itself. A translation may exist that this index does not hold.</p></div>';
     }
     var read = function () { f.from = $('#ut-from', v).value; f.into = $('#ut-into', v).value; f.tune = $('#ut-tune', v).value; f.author = $('#ut-author', v).value.trim(); f.to = $('#ut-to', v).value.trim(); f.sort = $('#ut-sort', v).value; draw(); };
@@ -1611,6 +1686,19 @@
   }
 
   function initScholar() {
+    // light/dark: follows the device until the reader presses the button, then remembers the choice
+    var themeBtn = $('#theme'), root = document.documentElement;
+    var sysDark = window.matchMedia('(prefers-color-scheme: dark)');
+    var isDark = function () { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : sysDark.matches; };
+    var themeLabel = function () { themeBtn.textContent = isDark() ? 'Light theme' : 'Dark theme'; };
+    themeLabel();
+    if (sysDark.addEventListener) sysDark.addEventListener('change', themeLabel);
+    themeBtn.addEventListener('click', function () {
+      var t = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('tt-theme', t); } catch (e) { /* storage unavailable */ }
+      themeLabel();
+    });
     var box = $('#scholar');
     try { S.scholar = localStorage.getItem('tt-scholar') === '1'; } catch (e) { S.scholar = false; }
     box.checked = S.scholar;

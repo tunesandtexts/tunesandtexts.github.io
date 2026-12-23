@@ -542,7 +542,10 @@
   // ------------------------------------------------------------------ text page: a hymn's journey
   function yearOf(t) {
     var TT = window.TT, S = TT.S, m, c = [];
-    if ((m = /\b(1[2-9]\d\d|20[0-2]\d)\b/.exec(t[8] || ''))) return [+m[1], 'year given'];
+    if ((m = /\b(1[2-9]\d\d|20[0-2]\d)\b/.exec(t[8] || ''))) {
+      if ((t[7] || []).indexOf('yb') < 0) return [+m[1], 'year given'];
+      c.push([+m[1], 'at the latest']);
+    }
     (S.apByText[t[0]] || []).forEach(function (a) { var h = S.hymByCode[a[1]], y = h && +h.year; if (y) c.push([y, 'earliest indexed hymnal']); });
     if ((m = /printed in [^(;]*\((1[4-9]\d\d)\)/.exec(t[11] || ''))) c.push([+m[1], 'printed by']);
     if (t[1] === 'de') (S.byText[t[0]] || []).forEach(function (l) { if (l[2] !== 'own') return; var u = S.tunes[l[1]], v = u && +u[9]; if (v) c.push([v, 'printed by (Zahn\'s first source)']); });

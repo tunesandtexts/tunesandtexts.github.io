@@ -49,3 +49,9 @@ koraali.fi labels ↔ /NNN.html). `build_site_data.py`: an appearance row's 'Sca
 2026-12-16 (tools): `nordic_site.convert` → site-data/convert.json (tune number converter); after `build/viz/viz_data.py` run `python3 build/api_feed.py .` (in repo) → api/ (one JSON per text, tune, Nordic tune, Zahn source; ~33,000 files). Site: #convert, #untranslated, meter-fit badge and search filter, 'Tunes across the family' on text pages, Data page › Data feed.
 2026-12-22 (DATA v221): `rel_export_v12` (+ sheets Lindeman 1875, Layriz 1849-55, Eisenach 1854, Tucher 1848), `settings_pages.py` v6 (the four books; ties marked *check* are skipped), `rel_checks_v9` (MDZ labels ↔ ?page= with each book's page offset), `rel_dictionary_v17`, `rel_readme_v20`, `rel_sources_v3`, `rel_settings_pages_v2`; `build_repo.py` takes the version line of the workbook from the README. The run is `2026-12-22_rebuild_r.sh`.
 2026-12-22 (DATA v222): `rel_dictionary_v18` (Schrader 1731 columns), `rel_readme_v21`; run `2026-12-22_rebuild_s.sh`; `2026-12-22_rebuild_t.sh` = the same with Zahn texts v19.
+
+2026-12-22 (DATA v224): `rel_export_v14` (+ sheet König 1738 melodies), `settings_pages.py` v7, `rel_checks_v10`, `rel_dictionary_v20`, `rel_sources_v4`, `rel_settings_pages_v3`, `rel_readme_v23`; `build_site_data.py` also reads 'Year (2026-12-09)' for added German texts (flag `yb` = "by" year). The run is `2026-12-22_rebuild_v.sh`.
+
+2026-12-22 (DATA v225, Zahn texts v21): `rel_readme_v24`; otherwise as v224. The run is `2026-12-22_rebuild_w.sh`.
+
+2026-12-22 (site g): spelling search in `assets/app.js` (foldSp, spellKeys, looseMatcher); `build_site_data.py` puts 'Spelling variants' into the flag `var:`; `rel_readme_v25`. The run is `2026-12-22_rebuild_x.sh`.

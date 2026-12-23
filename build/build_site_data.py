@@ -154,7 +154,13 @@ for r in rd('de_texts_added.csv'):
     first = clean(r.get('First line, fuller form (Carver post, QC2 r5)')) or r['First line (KGB 1862 spelling)']
     author = (clean(r.get('Author (Carver post, QC2 r5)')) or clean(r.get('Author (hymnary German page, QC2 r4)'))
               or clean(r.get('Author (hymnary, 2026-11-14)')))
-    put(tid, 'de', first, author, r['Meter (normalized)'], '', '', flags, year_of(r.get('Date (first known)')))
+    # 2026-12-22: the year of the 2026-12-09 dating pass too; 'yb' = the text is at latest from that year (shown as "by 1738")
+    ys = [(year_of(r.get('Date (first known)')), clean(r.get('Date (first known)')).lower().startswith('by')),
+          (year_of(r.get('Year (2026-12-09)')), ' by' in ' ' + clean(r.get('Year kind (2026-12-09)')).lower() or clean(r.get('Year kind (2026-12-09)')).lower().startswith('mentioned'))]
+    ys = sorted(y for y in ys if y[0])
+    if ys and ys[0][1]:
+        flags.append('yb')
+    put(tid, 'de', first, author, r['Meter (normalized)'], '', '', flags, ys[0][0] if ys else '')
     add_detail(tid, 'German text added by the project (de_texts_added.csv)', row_fields(r))
 
 def julian_url(page):
@@ -231,6 +237,11 @@ for r in rd('scandinavian_texts.csv'):
     same = first_id(r['Same text as (QC 2026-11-13)'])
     if same:
         flags.append('same:' + same)
+    # 2026-12-22: spelling variants, for the search only
+    vs = [re.sub(r'\([^)]*\)|\[[^\]]*\]', '', v).strip() for v in re.split(r'\s*[|;]\s*', clean(r.get('Spelling variants')))] + [clean(r.get('Danish first line (GGG, modern spelling)'))]
+    vs = [v for v in dict.fromkeys(vs) if len(v) > 5 and v != clean(r['First line'])]
+    if vs:
+        flags.append('var:' + ' | '.join(vs))
     put(tid, lang, r['First line'], r['Translator(s)'], r['Meter (normalized)'], parent, pb if parent else '', flags,
         '', ' | '.join(x for x in [clean(r['Relation']), clean(r['Link status']), clean(r['Source'])] if x))
     add_detail(tid, 'Scandinavian text (scandinavian_texts.csv)', row_fields(r))
@@ -265,7 +276,7 @@ tune_ids = set()
 TSP = {}   # 2026-12-17: Zahn no. -> [scan link of the cited page, leaf/page, check?]
 if os.path.exists(os.path.join(CORE, 'zahn_tune_source_pages.csv')):
     for q in rd('zahn_tune_source_pages.csv'):
-        TSP[q['Zahn no.']] = [q['Scan of the page (link)'], q['Leaf / page'], q['How the page was found'].endswith(': check')]
+        TSP[q['Zahn no.']] = [q['Scan of the page (link)'], q['Leaf / page'], 1 if q['How the page was found'].endswith(': check') else 2 if q['How the page was found'].endswith(': probable') else 0]
 for r in rd('zahn_tunes.csv'):
     no = clean(r['Zahn no.'])
     page = clean(r['Zahn page'])

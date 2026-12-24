@@ -777,7 +777,7 @@
       }
     }
     var tunesHtml = ls.length ? (via ? '<p class="muted">No tune is recorded for this text itself. These are the tunes of its original, ' + textLink(via) + ' <span class="id">' + esc(via) + '</span>.</p>' : '') + tuneRows(ls)
-      : (S.nordic.byText[id] ? '' : '<p class="muted">No tune is recorded for this text' + (t[1] !== 'de' && !parent && originalStatus(t) !== 'yes' ? ' (its original is not identified)' : '') + '.</p>');
+      : (S.nordic.byText[id] ? '' : '<p class="muted">No tune is recorded for this text' + (t[1] !== 'de' && !parent && !flagVal(t, 'orig:') && originalStatus(t) !== 'yes' ? ' (its original is not identified)' : '') + '.</p>');
 
     var ap = (S.apByText[id] || []).slice().sort(function (a, b) { return natcmp(a[1], b[1]) || natcmp(a[2], b[2]); });
     var apHtml = ap.length ? '<ul class="plain">' + ap.map(function (a) {
@@ -795,7 +795,7 @@
       (t[8] ? '<span' + (hasFlag(t, 'yb') ? ' title="The latest it can be: for example a book that prints it, or the writer\'s death"><b>Year:</b> by ' : '><b>Year:</b> ') + esc(t[8]) + '</span>' : '') + '<span class="pd pd-' + (t[10] || 'unk') + '" title="' + esc(t[11] || 'No print date or death date known') + '">' + PDLABEL[t[10] || ''] + '</span>' + '<span class="id">' + esc(id) + '</span></div>' +
       (ext ? '<div class="extlinks">' + ext + '</div>' : '') + notes.join('') + '</div>' +
       '<div class="two"><div class="section"><h2>Family of translations <span class="count">' + treeSize + ' text' + (treeSize === 1 ? '' : 's') + '</span></h2>' +
-      (treeSize === 1 ? '<p class="muted">No translation or original of this text is recorded yet.</p>' : '') +
+      (flagVal(t, 'orig:') ? '<p class="muted">Original, not in these lists (' + esc(flagVal(t, 'orig:').split('|')[0]) + '): <i>' + esc(flagVal(t, 'orig:').split('|').slice(1).join('|')) + '</i>.</p>' : treeSize === 1 ? '<p class="muted">No translation or original of this text is recorded yet.</p>' : '') +
       '<ul class="tree">' + nodeHtml(root, id, 0) + '</ul></div>' +
       '<div class="section"><h2>Tunes</h2>' + tunesHtml + nordicForText(id) + '<h2>In hymnals</h2>' + apHtml + cpdlTextHtml(id) + '</div></div>' +
       familyTunesHtml(id) + '<div id="inbooks"></div><div id="journey"></div>' +
@@ -882,7 +882,7 @@
       '<div class="two"><div class="section">' +
       (u[12] ? '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening notes as read from Zahn (pitches only' + (u[10] ? ', key signature ' + esc(u[10]) : '') + '). Reading confidence: ' + esc(u[13] || 'not given') + '. Check the scan for the rhythm.</p></div>' : '<p class="muted">No opening notes recorded.</p>') +
       '<div class="card facts">' + fact('Text in Zahn', esc(u[5]) + (de.length ? ' · ' + de.slice(0, 2).map(function (l) { return textLink(l[0]); }).join(', ') : '')) +
-      fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7])) + fact('First source', esc(u[8]) + (u[18] ? ' · ' + sourceLink(u[18]) + badge(BIBL[u[19]]) : '') + (u[20] ? ' · <a href="' + esc(u[20][0]) + '" rel="noopener" title="Scan of the leaf or page Zahn cites, in a digitized copy of the same edition">▶ the page in the source (' + esc(u[20][1]) + ')</a>' + (u[20][2] ? badge(u[20][2] === 2 ? 'p' : 'c') : '') : '')) + fact('Year', esc(u[9])) +
+      fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7])) + fact('First source', esc(u[8]) + (u[18] ? ' · ' + sourceLink(u[18]) + badge(BIBL[u[19]]) : '') + (u[20] ? ' · <a href="' + esc(u[20][0]) + '" rel="noopener" title="' + (/^later edition/.test(u[20][1]) ? 'No scan of the book Zahn cites is known; this is a later edition of the same piece' : 'Scan of the leaf or page Zahn cites, in a digitized copy') + '">▶ ' + (/^later edition/.test(u[20][1]) ? 'the tune in a ' : 'the page in the source (') + esc(u[20][1]) + (/^later edition/.test(u[20][1]) ? '' : ')') + '</a>' + (u[20][2] ? badge(u[20][2] === 2 ? 'p' : 'c') : '') : '')) + fact('Year', esc(u[9])) +
       fact('Meter type', esc(u[3])) + fact('Time', esc(u[11])) + fact('Same melody as', same.map(tuneLink).join(', ')) +
       fact('Duplicate of', esc(u[17] ? 'master row ' + u[17] : '')) + '</div>' +
       '<div id="tune-life"></div>' + settingsHtml(no, u) + nordicNamesForTune(no) +

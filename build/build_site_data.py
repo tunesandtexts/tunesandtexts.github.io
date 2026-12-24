@@ -261,7 +261,10 @@ for r in rd('other_language_texts.csv'):
     if st.lower().startswith('confirmed'):
         pb = ''
     credit = clean(r['Author / translator credit (as in the source)'])
-    put(tid, lang, r['First line'], credit, '', parent, pb if parent else '', [], clean(r['Into the hymnal (year)']),
+    # 2026-12-24: an original outside the lists (English, Latin, French ...) is named on the page
+    ot = clean(r['Original title (as named in the source)']); om = re.match(r'translation of (\w+)', clean(r['Relation']))
+    oflag = ['orig:' + om.group(1) + '|' + ot] if ot and om and not parent and not st.startswith('check') else []
+    put(tid, lang, r['First line'], credit, '', parent, pb if parent else '', oflag, clean(r['Into the hymnal (year)']),
         ' | '.join(x for x in [clean(r['Relation']), st, clean(r['Basis'])] if x))
     add_detail(tid, 'Other-language text (other_language_texts.csv)', row_fields(r))
 
@@ -369,6 +372,21 @@ for name, idc, stc, label in [('en_tune_links.csv', 'EN ID', 'Source', 'Englishâ
         for no in vf:
             link(r[idc], no, 'variant', b, 'variant family chosen by incipit | ' + e)
         add_detail(r[idc], label, row_fields(r))
+
+# 2026-12-24: tune names and melody credits in the Nordic hymnals that lead to one Zahn tune ('Tune resolved'); always shown as probable, and only
+# where the text has no link to that tune (or a variant letter of it) from better evidence
+_have = collections.defaultdict(set)
+for l in links:
+    if l[3] != 'x': _have[l[0]].add(re.sub(r'[a-z]+$', '', l[1]))
+_nadd = 0
+for r in rd('scandinavian_appearances.csv'):
+    for no, how in re.findall(r'Zahn (\d+[a-z]*) \(([^)]*)', clean(r['Tune resolved (index v2 / Zahn, 2026-12-09)'])):
+        for tid in re.findall(r'[A-Z]{2}-\d{4,5}', clean(r['Text ID(s)'])):
+            if no in tune_ids and re.sub(r'[a-z]+$', '', no) not in _have[tid]:
+                n0 = len(links)
+                link(tid, no, 'sung', 'p', 'tune named in ' + clean(r['Hymnal']) + ' no. ' + clean(r['Number']) + ': ' + clean(r['Tune name'])[:80] + ' | ' + how[:120])
+                _nadd += len(links) - n0
+print('links from tune names in Nordic hymnals', _nadd)
 
 # ---------------------------------------------------------------- appearances + hymnals
 HYMNALS = {

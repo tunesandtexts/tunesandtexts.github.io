@@ -244,7 +244,7 @@ DA-0006,da,"De Ord, som du mig lader hore",translation,DE-08008,,,,public domain
 DA-0007,da,Den Idræt Gud er tækkelig,translation,DE-02144,,,7377a 7377d,public domain,printed in Kingo 1699 (1699)
 DA-0008,da,"Den Vei, du gik i Kors og Trang",translation,DE-07218,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0009,da,Det koster ei for megen Strid,translation,DE-01530,,,,public domain,printed in Landstad 1869 (1869)
-DA-0010,da,Det lakker nu ad Aften brat,translation,DE-00015,,,340c,public domain,printed in Landstad 1869 (1869)
+DA-0010,da,Det lakker nu ad Aften brat,translation,DE-00015,,,340c 624,public domain,printed in Landstad 1869 (1869)
 DA-0011,da,"Dit Navn, o Jesu, lokker mig",translation,DE-04869,,,394,public domain,printed in Landstad 1869 (1869)
 DA-0012,da,"Dit Ord, o Gud, som Duggen kvæger",translation,DE-00845,,,,public domain,printed in SLKA1919 (1919)
 DA-0013,da,Drag ind ad dine Porte,translation,DE-05831,5294 5295a 5295b 5296,,5264a,public domain,printed in Pontoppidan 1740 (1740)
@@ -267,7 +267,7 @@ DA-0029,da,Guds Godhed vil vi prise,translation,DE-02139,5267 5268,5264a,,public
 DA-0030,da,Guds Søn er kommen til os ned,translation,DE-01506,4430,,,not known,
 DA-0031,da,"Hellig' Jesus, Renheds Kilde",translation,DE-02135,8408 8409a 8409b 8410,,,public domain,printed in SLKA1919 (1919)
 DA-0032,da,"Helligaand, du største Gave",translation,DE-04100,,,6551a,public domain,printed in Landstad 1869 (1869)
-DA-0033,da,Her ser jeg da et Lam at gaa,translation,DE-01340,7681 7682 7683 7685 7686 7687 7688,7684,7870,public domain,printed in Pontoppidan 1740 (1740)
+DA-0033,da,Her ser jeg da et Lam at gaa,translation,DE-01340,7681 7682 7683 7685 7686 7687 7688,7684,7663 7870,public domain,printed in Pontoppidan 1740 (1740)
 DA-0034,da,"Herre, jeg har handlet ilde!",translation,DE-02282,3696 3697 3698 3699,3695,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0035,da,"Herre Jesus Krist, sand Gud og Mand",translation,DE-02309,,,340c,public domain,printed in Landstad 1869 (1869)
 DA-0036,da,"Hjerte, lad dig ei indbilde",translation,DE-05355,,,6543,public domain,printed in Pontoppidan 1740 (1740)
@@ -278,10 +278,10 @@ DA-0040,da,Hvo ene lader Herren raade,translation,DE-05491,2778 2779 2780 2781 2
 DA-0041,da,"Hvor Gud mig fører, gaar jeg glad",translation,DE-07166,,,,public domain,printed in Landstad 1869 (1869)
 DA-0042,da,Hvor lystelig og yndig,translation,DE-07993,,,,public domain,printed in Landstad 1869 (1869)
 DA-0043,da,Hvorhen skal jeg dog fly,translation,DE-05745,2177 8701,,2164,public domain,printed in Pontoppidan 1740 (1740)
-DA-0044,da,Hvorledes skal jeg møde,translation,DE-05624,,,5385a,public domain,printed in Pontoppidan 1740 (1740)
+DA-0044,da,Hvorledes skal jeg møde,translation,DE-05624,,,5385a 5404a,public domain,printed in Pontoppidan 1740 (1740)
 DA-0045,da,I alle mine Sager,translation,DE-02893,2274 2275 2276 2277 2278 2279 2280 2281 2282 2283 2284 2285 2286 8706,,,public domain,printed in PSNE1890 (1890)
 DA-0046,da,I arme Synd're kommer hid,translation,DE-07206,,,,public domain,printed in Pontoppidan 1740 (1740)
-DA-0047,da,I Døden Jesus blunded,translation,DE-01020,,,5264a,public domain,printed in Kingo 1699 (1699)
+DA-0047,da,I Døden Jesus blunded,translation,DE-01020,,,5264a 5269f,public domain,printed in Kingo 1699 (1699)
 DA-0048,da,"I Herrens Udvalgte, som Hellighed øve",translation,DE-02859,4927,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0049,da,"I Jomfruer, I kloge",translation,DE-01455,5521 5522,,,public domain,printed in PSNE1890 (1890)
 DA-0050,da,"I Kristne, som bekjende",translation,DE-01641,,,5264a,public domain,printed in Kingo 1699 (1699)
@@ -302,9 +302,9 @@ DA-0064,da,"Kommer, hvo vil Visdom lære",translation,DE-07210,,,,public domain,
 DA-0065,da,"Min Hjertens Jesu, søde Lyst",translation,DE-03652,8766,,4457,public domain,printed in Pontoppidan 1740 (1740)
 DA-0066,da,"Min Jesu, Grund til al vor Lyst",translation,DE-08012,,,,public domain,printed in Landstad 1869 (1869)
 DA-0067,da,Min Jesus han er min,original,DA-0067,,,,public domain,all credited persons died by 1764
-DA-0068,da,Min største Hjertens Glæde,translation,DE-02399,5269a 5361a 5361b 5361c 5362 5363 5364 5365 5366 8779,5361d,,not known,
+DA-0068,da,Min største Hjertens Glæde,translation,DE-02399,5269a 5361a 5361b 5361c 5362 5363 5364 5365 5366 8779,5361d,5385a,not known,
 DA-0069,da,Naar mig min Synd vil krænke,translation,DE-05425,,,4330a,public domain,printed in Pontoppidan 1740 (1740)
-DA-0070,da,Naar Tid og Stund den er for Haand,translation,DE-05423,4482a 4482b 4482c 4483 4484 4485 4486 4487 4490 4491 4497b,4488 4489,,public domain,printed in Thomissøn 1569 (1569)
+DA-0070,da,Naar Tid og Stund den er for Haand,translation,DE-05423,4482a 4482b 4482c 4483 4484 4485 4486 4487 4490 4491 4497b,4488 4489,4429b,public domain,printed in Thomissøn 1569 (1569)
 DA-0071,da,"Nu Gud ske Lov, at Stunden",translation,DE-02045,,,2293b,public domain,printed in Landstad 1869 (1869)
 DA-0072,da,"Nu har jeg fundet det, jeg grunder",translation,DE-02674,2863 2864,,2778 2781,public domain,printed in Pontoppidan 1740 (1740)
 DA-0073,da,"Nu Kristi Blod, Retfærdighed",translation,DE-06189,,,,public domain,printed in SLKA1919 (1919)
@@ -327,7 +327,7 @@ DA-0089,da,O vaagner op af Verdens Drømme,translation,DE-07213,,,,public domain
 DA-0090,da,O vi arme Synd're!,translation,DE-04497,,8187a 8187b 8187c 8187d 8187e 8187f 8187g 8187h,,public domain,printed in Thomissøn 1569 (1569)
 DA-0091,da,"Op, I Kristne, ruster eder",translation,DE-00448,4878,,,public domain,printed in SLKA1919 (1919)
 DA-0092,da,"Op, thi Dagen nu frembryder",translation,DE-00415,4918,,,public domain,printed in Landstad 1869 (1869)
-DA-0093,da,Paa denne Dag vi se Guds Søn,translation,DE-00431,5771 5772 5773 5774,,4457,public domain,printed in Landstad 1869 (1869)
+DA-0093,da,Paa denne Dag vi se Guds Søn,translation,DE-00431,5771 5772 5773 5774,,4430 4457,public domain,printed in Landstad 1869 (1869)
 DA-0094,da,"Se, Solens skjønne Lys og Pragt",translation,DE-00974,5658 5659,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0095,da,Skulde jeg min Gud ei prise,translation,DE-04911,7886b 7901a 7901b 7902 7903 7904 7905 7906 7907 7908 7909 7910 7911 7912 7913 7914 7915a 7915c 7916 7917 7918 7920 7921 7922 7923 7924,7886a 7915b 7919,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0096,da,Slaar sammen alle Hænder,translation,DE-01680,,,8244,public domain,printed in Landstad 1869 (1869)
@@ -386,7 +386,7 @@ DA-0149,da,Jesus Christ wor frelsermand / then ther,translation,DE-03148,1976 19
 DA-0150,da,O Christe hwor wor thyn kundskab,translation,DE-08052,,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0151,da,O Herre Gud aff himmerig,translation,DE-00063,4431 4432a,,7246,public domain,printed in Thomissøn 1569 (1569)
 DA-0152,da,O Gud vor Fader du som est i hiemmerig,translation,DE-00201,8484 8485 8486 8487,8488,4434,public domain,printed in Thomissøn 1569 (1569)
-DA-0153,da,En lomfru fødde ith barn i dag,translation,DE-01336,,,,public domain,printed in Thomissøn 1569 (1569)
+DA-0153,da,En lomfru fødde ith barn i dag,translation,DE-01336,,7870,,public domain,printed in Thomissøn 1569 (1569)
 DA-0154,da,Herre Gud Fader staa oss bi,translation,DE-01864,8507,,,not known,
 DA-0155,da,Christ iaa i dedzens wonde /.J han er ../bar,translation,DE-00631,7012a 7012b,,,not known,
 DA-0156,da,O Jesu bold met megit vold,translation,DE-03541,,8552,,public domain,printed in Thomissøn 1569 (1569)
@@ -407,7 +407,7 @@ DA-0170,da,Salig er den mand der Gud frøeter,translation,DE-05761,298 299 300 3
 DA-0171,da,Salige ere alle som i gudz frøet staa,translation,DE-05761,298 299 300 301 302 303,305,,public domain,printed in Thomissøn 1569 (1569)
 DA-0172,da,O Hellige skaber oc Fader kær,translation,DE-01908,,,,not known,
 DA-0173,da,Christe du est dag / Liuss oc salighed,translation,DE-00638,343,,,not known,
-DA-0174,da,Vel er den Mand der vandrer ey,translation,DE-05777,,,,public domain,printed in Thomissøn 1569 (1569)
+DA-0174,da,Vel er den Mand der vandrer ey,translation,DE-05777,,,4436,public domain,printed in Thomissøn 1569 (1569)
 DA-0175,da,O Herre frels mig oc døm min sag,translation,DE-08065,,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0176,da,Verdens veide met sit Belde,original,DA-0176,,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0177,da,Det hende sig Esaie Prophet,translation,DE-03001,8534,,,not known,
@@ -420,9 +420,9 @@ DA-0183,da,O Gud wi tacke och loffue dig,translation,DE-04198,,,4437,public doma
 DA-0184,da,Hielp Gud ath ieg nu kunde,translation,DE-02450,4329a 4329b 4329c 4329d 4329e 4329f 4329g 4330a 4331 4332,4330b,,public domain,printed in Thomissøn 1569 (1569)
 DA-0185,da,Jesus paa Kaarsset stod,translation,DE-00714,,1706,2460a,public domain,printed in Thomissøn 1569 (1569)
 DA-0186,da,Af Adams fald er plat forderffd,translation,DE-01298,7548 7549,7547,,public domain,printed in Thomissøn 1569 (1569)
-DA-0187,da,Gvd Fader vdi hiemmerig / Gud søn,translation,DE-01864,8507,,,public domain,printed in Thomissøn 1569 (1569)
+DA-0187,da,Gvd Fader vdi hiemmerig / Gud søn,translation,DE-01864,8507,,2561,public domain,printed in Thomissøn 1569 (1569)
 DA-0188,da,Ith Barn er fød i Bethlehem /.../ Her ligger,translation,DE-01332,,192a 192b,,public domain,printed in Kingo 1699 (1699)
-DA-0189,da,Fra Hiemmelen kom den Engele skar / Oc,translation,DE-05168,297d 449a,1569b,344a,public domain,printed in Thomissøn 1569 (1569)
+DA-0189,da,Fra Hiemmelen kom den Engele skar / Oc,translation,DE-05168,297d 449a,1569b,344a 346,public domain,printed in Thomissøn 1569 (1569)
 DA-0190,da,Nv lader oss hans Legomme begraffue,translation,DE-03996,340b 340c 351 352,340a,,public domain,printed in Thomissøn 1569 (1569)
 DA-0191,da,Af Engle Chor hid kommer ieg,translation,DE-05167,344a 344b 346,297d 344c 344d,,not known,
 DA-0192,da,leg tacker Herren aff gantske hierte,translation,DE-02595,7560,,,not known,
@@ -458,7 +458,7 @@ DA-0221,da,Mit hierte hui gremmer du dig,translation,DE-05242,1689a 1689c 1690 1
 DA-0222,da,En vise ny ville wi nu quæde,translation,DE-01346,7245,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0223,da,Wi bede dig euige Gud,translation,DE-08053,,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0224,da,MAa ieg wlycken ey kunde modstaa,translation,DE-03529,8113,,,public domain,printed in Thomissøn 1569 (1569)
-DA-0225,da,O Gud forlene mig met din naade,translation,DE-04193,,,,public domain,printed in Thomissøn 1569 (1569)
+DA-0225,da,O Gud forlene mig met din naade,translation,DE-04193,,8113,,public domain,printed in Thomissøn 1569 (1569)
 DA-0226,da,Gud giffue vor Konning oc all Øffrighed,translation,DE-05126,1945a,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0227,da,O Herre Gud betee din mact,translation,DE-00103,4495 4496,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0228,da,O Gud Fader din Soel saa skøn,translation,DE-02005,380 381a,381b 381c,294 350a 351 4440,public domain,printed in Thomissøn 1569 (1569)
@@ -466,20 +466,20 @@ DA-0229,da,Naar wi i største nøden staa,translation,DE-05236,393 395,394,,publ
 DA-0230,da,TIL Gud vil ieg sette all mit haab,translation,DE-08054,,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0231,da,O GVD min Fader kier oc rig,translation,DE-00041,,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0232,da,MIT haab oc trøst oc all tillid,translation,DE-07475,,,,public domain,printed in Thomissøn 1569 (1569)
-DA-0233,da,O Naadige Gud i euighed,translation,DE-04221,4553,,,public domain,printed in Thomissøn 1569 (1569)
+DA-0233,da,O Naadige Gud i euighed,translation,DE-04221,4553,,4427,public domain,printed in Thomissøn 1569 (1569)
 DA-0234,da,Min Siel nu loffue Herren,translation,DE-04004,8244 8245,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0235,da,Vil Gud vor Herre ey met oss staa,translation,DE-05725,4441a 4442 4443,4440 4441b,,public domain,printed in Thomissøn 1569 (1569)
 DA-0236,da,Herre Gud du som randsager mig,translation,DE-02217,7665,,350a 7870,public domain,printed in Thomissøn 1569 (1569)
 DA-0237,da,Det dagis nu i Østen,original,DA-0237,,,,public domain,printed in Thomissøn 1569 (1569)
-DA-0238,da,Den klare Soel nu skinner fri,translation,DE-01094,504 505,,,public domain,printed in Thomissøn 1569 (1569)
+DA-0238,da,Den klare Soel nu skinner fri,translation,DE-01094,504 505,,298,public domain,printed in Thomissøn 1569 (1569)
 DA-0239,da,Christe du est den klare dag,translation,DE-00623,383 384,343,,public domain,printed in Thomissøn 1569 (1569)
 DA-0240,da,O du Trefoldig enighed,translation,DE-00882,335b,335c,394,public domain,printed in Thomissøn 1569 (1569)
-DA-0241,da,Solen er nu nedgangen plat,translation,DE-02483,506,,,public domain,printed in Thomissøn 1569 (1569)
+DA-0241,da,Solen er nu nedgangen plat,translation,DE-02483,506,,298,public domain,printed in Thomissøn 1569 (1569)
 DA-0242,da,Dig Herre mild / ieg tacke vil,translation,DE-02597,8089 8090a 8090b 8090c,,8088,public domain,printed in Thomissøn 1569 (1569)
 DA-0243,da,Allmectige oc gode Gud,translation,DE-00321,362a 362b,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0244,da,Dig bede wi Børnene dine,translation,DE-01050,4302 4303,,4297a,public domain,printed in Thomissøn 1569 (1569)
 DA-0245,da,Tacker Herren / thi hand er saare venlig,translation,DE-00738,13 14,,,public domain,printed in Thomissøn 1569 (1569)
-DA-0246,da,Herre Gud du være nu priset,translation,DE-02254,4300 4301,,,public domain,printed in Thomissøn 1569 (1569)
+DA-0246,da,Herre Gud du være nu priset,translation,DE-02254,4300 4301,,4297a,public domain,printed in Thomissøn 1569 (1569)
 DA-0247,da,Naar min tid oc stund er for haand,original,DA-0247,,,,not known,
 DA-0248,da,Herre Gud hielp mig / ieg raaber til dig,translation,DE-08055,,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0249,da,Huad min Gud vil det skee alle tid,translation,DE-05313,7568 7569 7570,,,public domain,printed in Thomissøn 1569 (1569)
@@ -497,16 +497,16 @@ DA-0260,da,Jesu Christe Liffsens Port,translation,DE-08056,,,,public domain,prin
 DA-0261,da,HERRE Jesu Christ sand Gud oc Mand,translation,DE-02309,2645 2646 422 423 424a 425 426 427 428 429 430a 430b 8711,424b 424c 424d 424e 533b,340c 4429b,not known,
 DA-0262,da,Naar min tid oc stund kommen er,translation,DE-05423,4482a 4482b 4482c 4483 4484 4485 4486 4487 4490 4491 4497b,4488 4489,,not known,
 DA-0263,da,"Lover den Herre, den mægtige konge med ære",translation,DE-03462,1912c,,,public domain,printed in Guldberg 1778 (1778)
-DA-0264,da,"O, havde jeg dog tusind tunger",translation,DE-04093,2859 2860a 2860b 2861a 2861b 2862,,,public domain,all credited persons died by 1764
-DA-0265,da,"Dig være, mildeste Gud Fader",translation,DE-04093,2859 2860a 2860b 2861a 2861b 2862,,,public domain,all credited persons died by 1764
+DA-0264,da,"O, havde jeg dog tusind tunger",translation,DE-04093,2859 2860a 2860b 2861a 2861b 2862,,2806,public domain,all credited persons died by 1764
+DA-0265,da,"Dig være, mildeste Gud Fader",translation,DE-04093,2859 2860a 2860b 2861a 2861b 2862,,2806,public domain,all credited persons died by 1764
 DA-0266,da,Nu takker alle Gud,translation,DE-03931,,5142 5143 5152,5138,public domain,printed in Pontoppidan 1740 (1740)
 DA-0267,da,"O Gud, fornuften fatter ej",translation,DE-07198,,,,not known,
 DA-0268,da,"Op, alle, som på jorden bor",translation,DE-03930,,,,public domain,printed in Pontoppidan 1740 (1740)
-DA-0269,da,Befal du dine veje,translation,DE-00541,5459 5460 5461 5462 5463 5464 5465 5466 5467 5468 5469,5393 5522,,not known,
+DA-0269,da,Befal du dine veje,translation,DE-00541,5459 5460 5461 5462 5463 5464 5465 5466 5467 5468 5469,5393 5522,5385a,not known,
 DA-0270,da,Min Gud befaler jeg min vej,translation,DE-02660,7617 7618 7619,,,not known,
 DA-0271,da,På alle dine veje,translation,DE-00541,5459 5460 5461 5462 5463 5464 5465 5466 5467 5468 5469,5393 5522,,not known,
 DA-0272,da,Synes det i kors og pine,translation,DE-04909,1348 1349 1350 1351 1352 1353 1354 1355 1356 1357a 1357b 1357c 1357d 1358 1359 1360 1361 1362 1363 1364 1365 1366 1367 1368 1369a 1369b 1370 1371 1372 4130,1357e,1979c,public domain,printed in Landstad 1869 (1869)
-DA-0273,da,Hvorfor vil du dog klage,translation,DE-05344,5334a 5334b 5335,,,not known,
+DA-0273,da,Hvorfor vil du dog klage,translation,DE-05344,5334a 5334b 5335,,5264a,not known,
 DA-0274,da,Min Jesus er for mig,translation,DE-07215,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0275,da,"Troens smykke, Jesus sød",translation,DE-03098,6453,,,not known,
 DA-0276,da,Tak og ære være Gud,translation,DE-01983,,1230 1231 1232 1233 1234,,not known,
@@ -531,19 +531,19 @@ DA-0294,da,"Kom, Helligånd, Gud Herre from",translation,DE-03252,7445a 7445b 74
 DA-0295,da,"Helligånd, vor sorg du slukke",translation,DE-04100,6588 6589 6590 6591 6592 6593,,,not known,
 DA-0296,da,Sandheds tolk og taler,translation,DE-07939,,,,public domain,all credited persons died by 1880
 DA-0297,da,"Kom, regn af det høje! lad jorden oplives",translation,DE-03259,6962 6963 6964 6965 6966,,,public domain,printed in Pontoppidan 1740 (1740)
-DA-0298,da,"Kom, store Gud, o Helligånd",translation,DE-02144,7388 7389,,,not known,
+DA-0298,da,"Kom, store Gud, o Helligånd",translation,DE-02144,7388 7389,,7377d,not known,
 DA-0299,da,Vor Gud han er så fast en borg,translation,DE-01327,,,,not known,
-DA-0300,da,Var Gud ej med os denne stund,translation,DE-05241,4434 4435,,,not known,
+DA-0300,da,Var Gud ej med os denne stund,translation,DE-05241,4434 4435,,4430,not known,
 DA-0301,da,"Vel mødt, I kristne fromme",translation,DE-03511,5357,,,not known,
 DA-0302,da,Du Ånd fra kirkens første tider,translation,DE-05198,3088 3089,,,not known,
 DA-0303,da,"Kom, brødre, lad os ile",translation,DE-07884,,,,not known,
-DA-0304,da,"Ak Gud, fra Himlen se herned",translation,DE-00063,4431 4432a,,,not known,
+DA-0304,da,"Ak Gud, fra Himlen se herned",translation,DE-00063,4431 4432a,,4437,not known,
 DA-0305,da,"Herre Jesus, vi er her",translation,DE-03443,3498b 3499 3500 3501 3502,3498a,,not known,
-DA-0306,da,Gud er her til stede,translation,DE-01928,7861 7862 7863 7864,,,not known,
+DA-0306,da,Gud er her til stede,translation,DE-01928,7861 7862 7863 7864,,7854,not known,
 DA-0307,da,Herre Gud Fader i Himlen,translation,DE-03225,8608a 8610 8651,,,not known,
 DA-0308,da,Gladelig vil vi halleluja kvæde,translation,DE-01676,1625a 1626 1627 1628,,,not known,
 DA-0309,da,"Vi tro, vi alle tro på Gud",translation,DE-05682,7971 7972 7973 7974 7975 7976 7977 7978 7979 7980 7981 7982 7983 7984 7985,,,not known,
-DA-0310,da,"Du folk, som kristne kaldes vil",translation,DE-01284,4676 4677,,,public domain,all credited persons died by 1764
+DA-0310,da,"Du folk, som kristne kaldes vil",translation,DE-01284,4676 4677,,4430,public domain,all credited persons died by 1764
 DA-0311,da,"Jesus, din søde forening at smage",translation,DE-03055,,6990 6991,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0312,da,"Jesus, livets sol og glæde",translation,DE-04637,6923 6924 6925,,,not known,
 DA-0313,da,Slip os arme ej,translation,DE-05934,,,,not known,
@@ -560,7 +560,7 @@ DA-0323,da,Når tid og time er for hånd,translation,DE-05423,,,,not known,
 DA-0324,da,Jeg lever - og ved hvor længe fuldtrøst,original,DA-0324,,,,not known,
 DA-0325,da,Min største hjertens glæde,translation,DE-02399,,,,not known,
 DA-0326,da,Vor tro den er et lys,translation,DE-06187,,,,not known,
-DA-0327,da,Herlighedens Gud,translation,DE-05482,3260 3261 3262,,,public domain,all credited persons died by 1764
+DA-0327,da,Herlighedens Gud,translation,DE-05482,3260 3261 3262,,3255a,public domain,all credited persons died by 1764
 DA-0328,da,Den snævre vej er bred nok til Guds rige,translation,DE-00993,1827 1828 1829,,,public domain,all credited persons died by 1764
 DA-0329,da,"Det koster mer, end man fra først betænker",translation,DE-08006,,,,public domain,printed in Landstad 1869 (1869)
 DA-0330,da,Så tag mig da ved hånden,translation,DE-04875,5234 5235,,,not known,
@@ -570,16 +570,16 @@ DA-0333,da,"O Jesus, som er kommet at",translation,DE-07994,,,,public domain,all
 DA-0334,da,"O, kommer hid dog til Guds Søn",translation,DE-03295,2496a 2496b 2496c,,,not known,
 DA-0335,da,Stille er min sjæl til Gud,translation,DE-03753,,,3432b,public domain,printed in Pontoppidan 1740 (1740)
 DA-0336,da,Som lilliens hjerte kan holdes i grøde,translation,DE-01496,6969 6970 6971 6972 6973 6974 6975 6976 6977 6978 6979 6980,,,public domain,all credited persons died by 1764
-DA-0337,da,Gud ene tiden deler,translation,DE-02045,2314 2315,,,public domain,all credited persons died by 1764
+DA-0337,da,Gud ene tiden deler,translation,DE-02045,2314 2315,,2293b,public domain,all credited persons died by 1764
 DA-0338,da,Hvad kan os komme til for nød,translation,DE-05352,,4429a,4429b,public domain,printed in Thomissøn 1569 (1569)
 DA-0339,da,"Den grund, hvorpå jeg bygger",translation,DE-02954,5492 5493,,,not known,
-DA-0340,da,Skulle jeg dog være bange,translation,DE-05250,6455a 6455b 6455c 6455d 6456a 6456b 6456c 6456d 6456e 6456f 6458 6459 6460 6461 6462 6463 6464 6465 6466 6467 6468 6469a 6469b 6470 6471 6472 6473 6474 6475 6476 6477 6478 6479 6480,6456g 6457,,not known,
+DA-0340,da,Skulle jeg dog være bange,translation,DE-05250,6455a 6455b 6455c 6455d 6456a 6456b 6456c 6456d 6456e 6456f 6458 6459 6460 6461 6462 6463 6464 6465 6466 6467 6468 6469a 6469b 6470 6471 6472 6473 6474 6475 6476 6477 6478 6479 6480,6456g 6457,6481,not known,
 DA-0341,da,"Jeg ved, på hvem jeg bygger",translation,DE-07489,,,,not known,
 DA-0342,da,"Jesus, kom dog nær til mig",translation,DE-03064,1187 1188 1189 1190 1191 1192 1193 1194 1195 1196 1197 1198,,,not known,
 DA-0343,da,"Dig vil jeg elske, du min styrke",translation,DE-02799,2763 2764 2765a 2765b 2766 2767 2768 2769 2770 2771 2772 2773 2774,2825 2836,,not known,
 DA-0344,da,Glæderig og underfuld,translation,DE-05165,3371 3372,,,not known,
 DA-0345,da,Jert hus skal I bygge på ordets klippegrund,original,DA-0345,,,,not known,
-DA-0346,da,Forgæves er vor kraft og kunst,translation,DE-05117,7745 7746,,,not known,
+DA-0346,da,Forgæves er vor kraft og kunst,translation,DE-05117,7745 7746,,7550,not known,
 DA-0347,da,"Forlen os freden, Herre, nu",translation,DE-05126,1945a,,,not known,
 DA-0348,da,"Gak ud, min sjæl, betragt med flid",translation,DE-01745,2531 2532 2534 2535 2536 2537,2533,,not known,
 DA-0349,da,Vi pløjed og vi så'de,translation,DE-07110,,,,not known,
@@ -668,11 +668,11 @@ DA-0431,da,Hvad er dog paaske sød og bliid,original,DA-0431,,,,public domain,pr
 DA-0432,da,"Hører, I som græde",original,DA-0432,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0433,da,"I christne, reiser eder snart",translation,DE-07226,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0434,da,Triumph! triumph! vor soel er alt,translation,DE-06666,,,,public domain,printed in Pontoppidan 1740 (1740)
-DA-0435,da,Christ til himmels monne fare,translation,DE-00625,,,8585,public domain,printed in Thomissøn 1569 (1569)
+DA-0435,da,Christ til himmels monne fare,translation,DE-00625,,,8584 8585,public domain,printed in Thomissøn 1569 (1569)
 DA-0436,da,Til himmels foer den Herre sand,translation,DE-01785,189,187a 187b 187c 188a 188b 496,,public domain,printed in Kingo 1699 (1699)
 DA-0437,da,"O! siel, som troer, at Jesus hand opstod",original,DA-0437,,,,public domain,printed in Kingo 1699 (1699)
 DA-0438,da,Min siel og aand opmuntre dig,original,DA-0438,,,,public domain,printed in Kingo 1699 (1699)
-DA-0439,da,"Vi takke dig, Herre Jesu Christ",translation,DE-05670,,,346,public domain,printed in Pontoppidan 1740 (1740)
+DA-0439,da,"Vi takke dig, Herre Jesu Christ",translation,DE-05670,,,1947 346,public domain,printed in Pontoppidan 1740 (1740)
 DA-0440,da,"Drag, Jesu, mig dog ester dig",translation,DE-05835,,,,not known,
 DA-0441,da,"Christ, den Hellig Aand sende",original,DA-0441,,,,public domain,printed in Thomissøn 1569 (1569)
 DA-0442,da,Nu nærmer sig vor Pintse-fest,original,DA-0442,,,,public domain,printed in Kingo 1699 (1699)
@@ -716,7 +716,7 @@ DA-0479,da,"O! kiere siel, luk op din mund",original,DA-0479,,,,public domain,pr
 DA-0480,da,O! viin-gaards-mand,original,DA-0480,,,,public domain,printed in Kingo 1699 (1699)
 DA-0481,da,Saa from og god Min Hyrde Jesus er,original,DA-0481,,,,public domain,printed in Kingo 1699 (1699)
 DA-0482,da,Ach! himmel-søde ord af Jesu læber flyde,original,DA-0482,,,,public domain,all credited persons died by 1764
-DA-0483,da,"Staa, Ephraim, betænk dog dig",translation,DE-04938,,,5658,public domain,printed in Pontoppidan 1740 (1740)
+DA-0483,da,"Staa, Ephraim, betænk dog dig",translation,DE-04938,,,5658 5659,public domain,printed in Pontoppidan 1740 (1740)
 DA-0484,da,"Nu Gud være lovet, som",translation,DE-07199,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0485,da,"Enhver, som troer, og bliver døbt",original,DA-0485,,,,public domain,printed in Kingo 1699 (1699)
 DA-0486,da,"Vor Herre Jesus Christ, Guds Søn",original,DA-0486,,,,public domain,printed in Kingo 1699 (1699)
@@ -731,7 +731,7 @@ DA-0494,da,Gud være lovet altid,translation,DE-01985,8078,,,public domain,print
 DA-0495,da,"O! Jesu, paa din alter-sod",original,DA-0495,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0496,da,"Gud Hellig Aand, jeg flyer til dig",translation,DE-07201,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0497,da,"En fattig giest du seer, o! Gud",translation,DE-02693,,,4429a,public domain,printed in Pontoppidan 1740 (1740)
-DA-0498,da,"O! Jesu, du min Brudgom sød",translation,DE-04130,,,,public domain,printed in Pontoppidan 1740 (1740)
+DA-0498,da,"O! Jesu, du min Brudgom sød",translation,DE-04130,,,340c,public domain,printed in Pontoppidan 1740 (1740)
 DA-0499,da,"Nu skal du, min siel, dig smykke",translation,DE-04637,6923,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0500,da,Hvor vel har du nu qvæget,translation,DE-05640,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0501,da,Min sieles soel og glæde,translation,DE-04338,,,,public domain,printed in Pontoppidan 1740 (1740)
@@ -845,7 +845,7 @@ DA-0608,da,Jesu hvor er livsens kilde,translation,DE-03047,3530,,,public domain,
 DA-0609,da,Hvo vil med til himmerige,original,DA-0609,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0610,da,Min siel hvo vilde være Begierlig,translation,DE-07980,,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0611,da,Hvad gaaer mig verden an,translation,DE-05266,,,5138,public domain,printed in Pontoppidan 1740 (1740)
-DA-0612,da,"Du, o skiønne verdens sæde",translation,DE-01262,,,,public domain,printed in Pontoppidan 1740 (1740)
+DA-0612,da,"Du, o skiønne verdens sæde",translation,DE-01262,,6773,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0613,da,O! den alting kunde dræbe Med sig selv,translation,DE-04095,1290a,,,public domain,printed in Pontoppidan 1740 (1740)
 DA-0614,da,Høyste Præst du som selv dig Gud opofret har for mig,translation,DE-02501,,,1174,public domain,printed in Pontoppidan 1740 (1740)
 DA-0615,da,Forfæng'ligt er alt,original,DA-0615,,,,public domain,printed in Pontoppidan 1740 (1740)
@@ -1598,7 +1598,7 @@ DA-1361,da,De Nioghalvfems saa rolig laa,original,DA-1361,,,,not known,
 DA-1362,da,Frydetonen Gaar mod Thronen,original,DA-1362,,,,not known,
 DA-1363,da,Ingen er saa tryg for Fare,original,DA-1363,,,,not known,
 DA-1364,da,Naglet til et Kors paa Jorden,original,DA-1364,,,,public domain,printed in Guldberg 1778 (1778)
-DA-1365,da,RÆt salig er foruist den mand,translation,DE-05761,298 299 300 301 302 303,305,,public domain,printed in Thomissøn 1569 (1569)
+DA-1365,da,RÆt salig er foruist den mand,translation,DE-05761,298 299 300 301 302 303,305,4474,public domain,printed in Thomissøn 1569 (1569)
 DA-1366,da,"Mildhed, Kærlighed og Glæde",translation,DE-07195,,,,public domain,all credited persons died by 1764
 DA-1367,da,"Min Sjæl, du Herren love",translation,DE-04004,8244 8245,,,not known,
 DA-1368,da,"Min Sjæl, hvi vil du græmme dig",translation,DE-05242,1689a 1689c 1690 1691,1689b 1689d,,not known,
@@ -1656,7 +1656,7 @@ DA-1419,da,Halleluja for Lysets Drot,original,DA-1419,,,,not known,
 DA-1420,da,"Brat, Herre Jesus, blandt dine du stod",original,DA-1420,,,,not known,
 DA-1421,da,"Vaj nu, Korsets Flag, paa Voven",original,DA-1421,,,,not known,
 DA-1422,da,"Du, som gaar ud fra den levende Gud",original,DA-1422,,,,public domain,printed in Landstad 1869 (1869)
-DA-1423,da,Drag ind ad disse Porte,translation,DE-05831,5294 5295a 5295b 5296,,,not known,
+DA-1423,da,Drag ind ad disse Porte,translation,DE-05831,5294 5295a 5295b 5296,,5264a,not known,
 DA-1424,da,"Helligaand, hør hvad vi bede",original,DA-1424,,,,not known,
 DA-1425,da,"Helligaand, de frommes Glæde",translation,DE-05911,,,,public domain,all credited persons died by 1764
 DA-1426,da,"Gud Helligaand, o kom",original,DA-1426,,,,not known,
@@ -2002,7 +2002,7 @@ DE-00028,de,Ach du Menschenblum,original,DE-00028,3273 3274,,,public domain,know
 DE-00029,de,"Ach endlich, Dulder, findest du",original,DE-00029,683,,,public domain,known by 1787
 DE-00030,de,"Ach erkennet, liebste Seelen",original,DE-00030,6716,,6709,public domain,known by 1711
 DE-00031,de,"Ach es scheint, ich sei verlassen",original,DE-00031,3639 3640,,,public domain,known by 1667
-DE-00032,de,Ach es sind der Thränen unterm Mond,original,DE-00032,,1125 1126,,public domain,in Zahn's register (1892)
+DE-00032,de,Ach es sind der Thränen unterm Mond,original,DE-00032,,1125 1126,,public domain,known by 1791
 DE-00033,de,"Ach frommer Gott, wo soll ich hin",original,DE-00033,2471,,,public domain,known by 1650
 DE-00034,de,Ach Geist des Höchsten,original,DE-00034,4097,,,public domain,known by 1714
 DE-00035,de,"Ach, getreuer Gott und Herre",original,DE-00035,6549,,,public domain,known by 1639
@@ -2190,7 +2190,7 @@ DE-00216,de,"Ach, was hat dich doch bewogen",original,DE-00216,,3633,,public dom
 DE-00217,de,"Ach, was hat doch des Menschen Sohn",original,DE-00217,4633,,,public domain,known by 1656
 DE-00218,de,"Ach, was ist des Menschen Leben",original,DE-00218,7348,,,public domain,known by 1693
 DE-00219,de,"Ach, was ist doch das Leben",original,DE-00219,5410,,,public domain,known by 1621
-DE-00220,de,"Ach, was ist doch unser Leben Nichtig",original,DE-00220,6498,,,public domain,in Zahn's register (1892)
+DE-00220,de,"Ach, was ist doch unser Leben Nichtig",original,DE-00220,6498,,,public domain,known by 1732
 DE-00221,de,Ach was ist doch unser Leben Nur ein,original,DE-00221,4909,,,public domain,known by 1667
 DE-00222,de,Ach was ist doch unser Leb'n,original,DE-00222,1208a 1208b 1208c 1209,,,public domain,known by 1661
 DE-00223,de,Ach was ist doch unsre Zeit,original,DE-00223,6268 6269 6270,,,public domain,known by 1725
@@ -2253,7 +2253,7 @@ DE-00279,de,"Ach Herre: du gerechter Gott, wir habens",original,DE-00279,4536,,,
 DE-00280,de,"Ach schone doch, o großer Menschenhüter",original,DE-00280,959,975,,public domain,known by 1679
 DE-00281,de,Agni pugna et draconis,original,DE-00281,,3852a 3852b,,public domain,known by 1692
 DE-00282,de,"Aimons, aimons nos chaines",original,DE-00282,,5551a 5551b,,public domain,in Zahn's register (1892)
-DE-00283,de,Ainsì que la biche ree,original,DE-00283,,6543,,public domain,in Zahn's register (1892)
+DE-00283,de,Ainsì que la biche ree,original,DE-00283,,6543,,public domain,known by 1562
 DE-00284,de,"All, die auf Gott den Herren haben",original,DE-00284,,2738,,public domain,in Zahn's register (1892)
 DE-00285,de,All Ehr und Lob soll Gottes sein,original,DE-00285,8618,,2564,public domain,known by 1545
 DE-00286,de,All meine Sünden reuen mich,original,DE-00286,1840 1841a 1841b,,,public domain,known by 1738
@@ -2555,7 +2555,7 @@ DE-00581,de,"Bewahr mich, Herr, thu mir",original,DE-00581,900,,,public domain,k
 DE-00582,de,"Bewahr mich, Herr, und sei",original,DE-00582,8209,,,public domain,known by 1593
 DE-00583,de,"Bewege dich nicht, wenn dir",original,DE-00583,1447,,1440,public domain,known by 1738
 DE-00584,de,"Bewein, o Christenmensch",original,DE-00584,5073 5074 8773,,,public domain,known by 1684
-DE-00585,de,Bienheureux est la personne,original,DE-00585,,3114,,public domain,in Zahn's register (1892)
+DE-00585,de,Bienheureux est la personne,original,DE-00585,,3114,,public domain,known by 1562
 DE-00586,de,Bis der Tod ihm winkt,original,DE-00586,3679,,,public domain,known by 1808
 DE-00587,de,"Bis gnädig, o Herr, deinem Land",original,DE-00587,,7556,,public domain,known by 1545
 DE-00588,de,"Bis mir gnädig, o Herre Gott",original,DE-00588,1710,,,public domain,known by 1601
@@ -2669,7 +2669,7 @@ DE-00695,de,Christus wird mich nicht lassen,original,DE-00695,,5366,,public doma
 DE-00696,de,Coelos ascendit hodie,original,DE-00696,187b 187c 188a 496,187a 188b 189,,public domain,known by 1601
 DE-00697,de,Coeperit faustis avibus,original,DE-00697,,4999 5005,,public domain,known by 1611
 DE-00698,de,Collauda Deum optimum,original,DE-00698,,8387,,public domain,in Zahn's register (1892)
-DE-00699,de,Combien est plaisant,original,DE-00699,,3171,,public domain,in Zahn's register (1892)
+DE-00699,de,Combien est plaisant,original,DE-00699,,3171,,public domain,known by 1562
 DE-00700,de,Conditor alme siderum,original,DE-00700,,320 339,,public domain,known by 1544
 DE-00701,de,Consolator gubernator,original,DE-00701,,1614a,,public domain,in Zahn's register (1892)
 DE-00702,de,Corde natus ex parentis,original,DE-00702,4888,4887 4889,,public domain,known by 1542
@@ -2716,7 +2716,7 @@ DE-00742,de,Danket dem Herrn heut und allzeit,original,DE-00742,439 440 441 442,
 DE-00743,de,Danket dem Herrn und laßt euch,original,DE-00743,8097,,,public domain,known by 1553
 DE-00744,de,Danket Gott dem Herren,original,DE-00744,,4795,,public domain,known by 1540
 DE-00745,de,Danket Gott mit Schalle,original,DE-00745,,1129,,public domain,known by 1782
-DE-00746,de,"Danket, singet, jubilieret",original,DE-00746,,1461,,public domain,in Zahn's register (1892)
+DE-00746,de,"Danket, singet, jubilieret",original,DE-00746,,1461,,public domain,known by 1817
 DE-00747,de,Danket und lobt den Herren,original,DE-00747,5261,,,public domain,known by 1573
 DE-00748,de,Danksagen wir alle Gott,original,DE-00748,8619b 8619c 8619d 8619f,8619g,,public domain,known by 1537
 DE-00749,de,"Dankt, dankt dem Herrn, verehret",original,DE-00749,5262,,,public domain,known by 1806
@@ -2974,7 +2974,7 @@ DE-01000,de,"Der Tag bricht an, die Nacht",original,DE-01000,5769,,,public domai
 DE-01001,de,Der Tag der ist so freudenreich,original,DE-01001,7870,,7715,public domain,known by 1535
 DE-01002,de,Der Tag der ist nun auch verflossen,original,DE-01002,,3000,,public domain,known by 1823
 DE-01003,de,Der Tag hat sich geneiget,original,DE-01003,5420a 5420b 5421 7219,,,public domain,known by 1608
-DE-01004,de,Der Tag if wieder hin,original,DE-01004,,5206b,,public domain,in Zahn's register (1892)
+DE-01004,de,Der Tag ist wieder hin,original,DE-01004,,5206b,,public domain,in Zahn's register (1892)
 DE-01005,de,Der Tag ist da,original,DE-01005,1927,,,public domain,known by 1747
 DE-01006,de,"Der Tag ist hin, der Sonnenglanz",original,DE-01006,626,,,public domain,known by 1654
 DE-01007,de,"Der Tag ist hin, die Nacht",original,DE-01007,902,,,public domain,known by 1745
@@ -3045,7 +3045,7 @@ DE-01071,de,Die Bußglocken am Himmel,original,DE-01071,,356,,public domain,know
 DE-01072,de,Die Christen herzlich verlangen,original,DE-01072,7152,,,public domain,known by 1553
 DE-01073,de,Die christlich Kirch hat trauriglich,original,DE-01073,5615 5616,,,public domain,known by 1580
 DE-01074,de,Die Erd und was sich auf ihr regt,original,DE-01074,1742,,1741b,public domain,known by 1602
-DE-01075,de,Die Erde und was drinnen if,original,DE-01075,,2666,,public domain,in Zahn's register (1892)
+DE-01075,de,Die Erde und was drinnen ist,original,DE-01075,,2666,,public domain,in Zahn's register (1892)
 DE-01076,de,Die Feind haben mich oft gedrängt,original,DE-01076,4600,,,public domain,known by 1602
 DE-01077,de,Die Freude macht es nicht,original,DE-01077,5081,5087,,public domain,known by 1711
 DE-01078,de,Die freudenvolle Zeit,original,DE-01078,2133 2134 2135,,,public domain,known by 1668
@@ -3165,7 +3165,7 @@ DE-01191,de,"Dir sei, o milder Gott",original,DE-01191,4966,,,public domain,know
 DE-01192,de,"Dir wollt ich gern, o Gott",original,DE-01192,,5190,,public domain,known by 1743
 DE-01193,de,"Höchste Vollkommenheit, reineste Sonne",original,DE-01193,1607 1608,1606,,public domain,known by 1731
 DE-01194,de,Doman war mit Brunst beeilet,original,DE-01194,,3567a,,public domain,in Zahn's register (1892)
-DE-01195,de,Donnez au Seigneur gloire,original,DE-01195,,5261,,public domain,in Zahn's register (1892)
+DE-01195,de,Donnez au Seigneur gloire,original,DE-01195,,5261,,public domain,known by 1562
 DE-01196,de,Dorothea coronata,original,DE-01196,,1574,,public domain,in Zahn's register (1892)
 DE-01197,de,Drei Ständ hat Gott der Herr,original,DE-01197,2122,,,public domain,known by 1627
 DE-01198,de,"Dreieinigkeit, der Gottheit wahrer Spiegel",original,DE-01198,4125 924 925 926 927 928,,923 958,public domain,known by 1655
@@ -3357,7 +3357,7 @@ DE-01383,de,Elend hat mich umfangen,original,DE-01383,5561,,,public domain,known
 DE-01384,de,Eltern weinet auf das Grab,original,DE-01384,1239 1240 1241,,,public domain,known by 1805
 DE-01385,de,"Ich bin vergnügt, nun ich dich",original,DE-01385,5056,,,public domain,known by 1738
 DE-01386,de,En e mola typica,original,DE-01386,,1973,,public domain,in Zahn's register (1892)
-DE-01387,de,En moy le secret pensement,original,DE-01387,,8303,,public domain,in Zahn's register (1892)
+DE-01387,de,En moy le secret pensement,original,DE-01387,,8303,,public domain,known by 1562
 DE-01388,de,En morte pater divinus,original,DE-01388,,8463,,public domain,in Zahn's register (1892)
 DE-01389,de,En natus est Emmanuel,original,DE-01389,1939a,1939b,,public domain,known by 1591
 DE-01390,de,En trinitatis speculum,original,DE-01390,7018,,7017,public domain,known by 1609
@@ -3475,7 +3475,7 @@ DE-01501,de,"Es hebt sich, spricht Gottes Sohn",original,DE-01501,1171,,,public 
 DE-01502,de,Es schuf die ewge Liebe,original,DE-01502,5346,,,public domain,known by 1808
 DE-01503,de,Es ist fürwahr ein köstlich Ding,original,DE-01503,4138a 4138b,,,public domain,known by 1602
 DE-01504,de,Es ist genug; so nimm,original,DE-01504,7173 7174 7175a 7176 7177 7178 7179 7180 7181 7182 7183,7175b,,public domain,known by 1662
-DE-01505,de,Es if gewiß ein große Lieb,original,DE-01505,,5740,,public domain,in Zahn's register (1892)
+DE-01505,de,Es ist gewiß ein große Lieb,original,DE-01505,,5740,,public domain,in Zahn's register (1892)
 DE-01506,de,Es ist das Heil uns kommen her,original,DE-01506,4430,,4452,public domain,known by 1524
 DE-01507,de,"Es ist der Herr, der überall",original,DE-01507,727,,,public domain,known by 1829
 DE-01508,de,Es ist doch in diesem Leben,original,DE-01508,1284,,,public domain,known by 1682
@@ -3549,7 +3549,7 @@ DE-01575,de,Es wird schier der letzte Tag,original,DE-01575,1423 1424 1425,,,pub
 DE-01576,de,"Es wird uns sein, wie süßer",original,DE-01576,823,,,public domain,known by 1857
 DE-01577,de,Es wohnet Lieb bei Liebe,original,DE-01577,,4331,,public domain,in Zahn's register (1892)
 DE-01578,de,Es wollt uns Gott genädig sein,original,DE-01578,7246 7247 7248 7249,,,public domain,known by 1524
-DE-01579,de,Estans assis aux rives,original,DE-01579,,3186,,public domain,in Zahn's register (1892)
+DE-01579,de,Estans assis aux rives,original,DE-01579,,3186,,public domain,known by 1562
 DE-01580,de,"Entfernet euch, ihr matten Kräfte",original,DE-01580,,5972,,public domain,known by 1697
 DE-01581,de,Evanuit lux candida,original,DE-01581,,7640,,public domain,known by 1631
 DE-01582,de,"Ew'ge Liebe, mein Gemüte",original,DE-01582,6668,,,public domain,known by 1731
@@ -3691,7 +3691,7 @@ DE-01717,de,Gebenedeit sei unser Heiland,original,DE-01717,8420,,,public domain,
 DE-01718,de,Gebet Gott Lob und Preis,original,DE-01718,,6012,,public domain,known by 1740
 DE-01719,de,"Gebeugte Sünder, hört!",original,DE-01719,4948,,,public domain,known by 1793
 DE-01720,de,"Gebeugter Sünder, mach dich auf",original,DE-01720,,2555,,public domain,known by 1867
-DE-01721,de,Geborn ist der Immanuel,original,DE-01721,,1939a,,public domain,in Zahn's register (1892)
+DE-01721,de,Geborn ist der Immanuel,original,DE-01721,,1939a,,public domain,known by 1591
 DE-01722,de,Geborn ist Gottes Söhnelein,original,DE-01722,449b,,,public domain,known by 1609
 DE-01723,de,Geborn ist uns der heilig Christ,original,DE-01723,193a 194 1941b 195 196,,1941a,public domain,known by 1560
 DE-01724,de,Gebt dem Tode seinen Raub,original,DE-01724,1168 1169,,,public domain,known by 1804
@@ -4100,7 +4100,7 @@ DE-02126,de,"Heilig ist Gott, der Herre Zebaoth",original,DE-02126,8637,,,public
 DE-02127,de,Heilig ist Gott der Vater,original,DE-02127,8630b 8630c,,,public domain,known by 1601
 DE-02128,de,Heilig und zart ist Christi Menschheit,original,DE-02128,8515,,,public domain,known by 1566
 DE-02129,de,Heilige Majestät,original,DE-02129,3922 3926,,,public domain,known by 1680
-DE-02130,de,"Heiliger, allmächtiger, ewiger Schöpfer",original,DE-02130,,8632,,public domain,in Zahn's register (1892)
+DE-02130,de,"Heiliger, allmächtiger, ewiger Schöpfer",original,DE-02130,,8632,,public domain,known by 1544
 DE-02131,de,"Heiliger, ewiger, barmherziger Herr",original,DE-02131,,8631,,public domain,known by 1544
 DE-02132,de,"Heiliger, ewiger Gott",original,DE-02132,,11 12,,public domain,in Zahn's register (1892)
 DE-02133,de,"Heiliger Geist, Herre Gott",original,DE-02133,35 8621b,,34,public domain,known by 1544
@@ -4162,7 +4162,7 @@ DE-02188,de,"Herr, du hast für alle Sünder",original,DE-02188,6653,,,public do
 DE-02189,de,"Herr, du hast in deinem Reich",original,DE-02189,,3455,,public domain,known by 1789
 DE-02190,de,"Herr, du hast Lust zu deinem Land",original,DE-02190,4737,,,public domain,known by 1538
 DE-02191,de,"Herr, du hast vormals oft getröst'",original,DE-02191,5610,,,public domain,known by 1553
-DE-02192,de,"Herr, du hocherhabner",original,DE-02192,,880,,public domain,in Zahn's register (1892)
+DE-02192,de,"Herr, du hocherhabner",original,DE-02192,,880,,public domain,known by 1714
 DE-02193,de,"Herr, du regierst, daß alles",original,DE-02193,1012,,1014,public domain,known by 1788
 DE-02194,de,"Herr, du thust, was dir gefällt",original,DE-02194,4032 4033a 4033b,,,public domain,known by 1640
 DE-02195,de,"Herr, du weißt alles",original,DE-02195,7256,,,public domain,known by 1553
@@ -4378,7 +4378,7 @@ DE-02404,de,"Herzliebster Jesu, wie schmerzlich",original,DE-02404,5057 5058,,,p
 DE-02405,de,Herzog der erlösten Sünder,original,DE-02405,6836,,6832,public domain,known by 1792
 DE-02406,de,Herzog unsrer Seligkeiten,original,DE-02406,,7130,,public domain,known by 1731
 DE-02407,de,Het was my wel,original,DE-02407,,6678,,public domain,in Zahn's register (1892)
-DE-02408,de,Heu! quid jaces stabulo,original,DE-02408,,8803,,public domain,in Zahn's register (1892)
+DE-02408,de,Heu! quid jaces stabulo,original,DE-02408,,8803,,public domain,known by 1501
 DE-02409,de,Heut fänget an das neue Jahr,original,DE-02409,223,,,public domain,known by 1698
 DE-02410,de,Heut hat Marien Kindelein,original,DE-02410,,4962,,public domain,known by 1679
 DE-02411,de,Heut ist der geboren,original,DE-02411,3306,,,public domain,known by 1662
@@ -4411,7 +4411,7 @@ DE-02437,de,Hier lieg ich armes Würmelein und schlaf,original,DE-02437,2593 259
 DE-02438,de,"Hier lieg ich, Gott, in Angst",original,DE-02438,6073,,,public domain,known by 1844
 DE-02439,de,Hier lieg ich in der Erde,original,DE-02439,4560,,,public domain,known by 1620
 DE-02440,de,"Hier lieg ich nun, mein Gott",original,DE-02440,953 954 955 956,,,public domain,known by 1708
-DE-02441,de,Hier lieg ich tiefgebeugt,original,DE-02441,,781,,public domain,in Zahn's register (1892)
+DE-02441,de,Hier lieg ich tiefgebeugt,original,DE-02441,,781,,public domain,known by 1873
 DE-02442,de,Hier liegt mein Heiland,original,DE-02442,4196 8719,,2946,public domain,known by 1676
 DE-02443,de,Hier liegt vor deiner Majestät,original,DE-02443,5606 5607,,,public domain,known by 1819
 DE-02444,de,Hier sinkt das Herz,original,DE-02444,,728,,public domain,known by 1883
@@ -4804,7 +4804,7 @@ DE-02830,de,Ich wills wagen,original,DE-02830,,7341a 7342,,public domain,in Zahn
 DE-02831,de,"Ich wollt, daß ich daheime wär",original,DE-02831,1 2,,,public domain,known by 1430
 DE-02832,de,Ich wünsch den Tod,original,DE-02832,4227 4228,,,public domain,known by 1680
 DE-02833,de,Ich zieh aus diesem Jammerthal,original,DE-02833,4165,,,public domain,known by 1682
-DE-02834,de,Id bin mit meinem Gott zufrieden,original,DE-02834,,2835,,public domain,in Zahn's register (1892)
+DE-02834,de,Ich bin mit meinem Gott zufrieden,original,DE-02834,,2835,,public domain,in Zahn's register (1892)
 DE-02835,de,Jehovah ist mein Licht und Gnadensonne,original,DE-02835,6194 6195 6196a 6196b 6196c 6197,6192,,public domain,known by 1680
 DE-02836,de,"Ihm, der das Licht entstehen hieß",original,DE-02836,1700 1701 1702 8691,,,public domain,known by 1802
 DE-02837,de,"Ihr alle, die ihr Jesum liebt",original,DE-02837,1943,,,public domain,known by 1657
@@ -4845,7 +4845,7 @@ DE-02871,de,"Ihr Schäferinnen, die ihr bald",original,DE-02871,,709,,public dom
 DE-02872,de,Ihr selgen Scharen,original,DE-02872,,4092,,public domain,known by 1855
 DE-02873,de,"Ihr Töchter Zions, die ihr bald",original,DE-02873,709,,,public domain,known by 1677
 DE-02874,de,Ihr Völker auf der Erden all,original,DE-02874,367,,,public domain,known by 1573
-DE-02875,de,Il faut que de tous mes esprits,original,DE-02875,,8268,,public domain,in Zahn's register (1892)
+DE-02875,de,Il faut que de tous mes esprits,original,DE-02875,,8268,,public domain,known by 1562
 DE-02876,de,Il me suffit de tous mes maulx,original,DE-02876,,7568,,public domain,known by 1534
 DE-02877,de,Im Abend blinkt der Morgenstern,original,DE-02877,697,,,public domain,known by 1727
 DE-02878,de,Im Christentum ist zwar der Anfang schwer,original,DE-02878,3116,,,public domain,known by 1710
@@ -4927,7 +4927,7 @@ DE-02953,de,Ist Gott auf unsrer Seiten,original,DE-02953,,2267,,public domain,in
 DE-02954,de,"Ist Gott für mich, so trete",original,DE-02954,5492 5493,,5451,public domain,known by 1656
 DE-02955,de,Ist Gott für uns das höchste Gut,original,DE-02955,2712,,,public domain,known by 1699
 DE-02956,de,Ists gefährlich und beschwerlich,original,DE-02956,7335,,,public domain,known by 1735
-DE-02957,de,"It das der Leib, Herr Jesu Christ",original,DE-02957,,2016a,,public domain,in Zahn's register (1892)
+DE-02957,de,"Ist das der Leib, Herr Jesu Christ",original,DE-02957,,2016a,,public domain,in Zahn's register (1892)
 DE-02958,de,Ist denn fürn bittern Tod,original,DE-02958,2121,,,public domain,known by 1627
 DE-02959,de,Ist nicht der Menschen Leben,original,DE-02959,2259,,,public domain,known by 1657
 DE-02960,de,"Ja, er ists, das Heil der Welt",original,DE-02960,3498a,,,public domain,known by 1664
@@ -4940,7 +4940,7 @@ DE-02966,de,"Jakobs Stern, du Licht der Erden",original,DE-02966,3776,,,public d
 DE-02967,de,Jam mea declino,original,DE-02967,,8682,,public domain,in Zahn's register (1892)
 DE-02968,de,Jam moesta quiesce querela,original,DE-02968,1454a,,375a 422,public domain,known by 1542
 DE-02969,de,Jam satis terrae nivis,original,DE-02969,966,,,public domain,known by 1507
-DE-02970,de,Jamais ne cesseray,original,DE-02970,,5230,,public domain,in Zahn's register (1892)
+DE-02970,de,Jamais ne cesseray,original,DE-02970,,5230,,public domain,known by 1562
 DE-02971,de,Jammer hat mich ganz umgeben,original,DE-02971,4895,,4904,public domain,known by 1642
 DE-02972,de,"Jauchz, Erd und Himmel",original,DE-02972,,8304,,public domain,known by 1609
 DE-02973,de,Jauchzet allsamt und lobt,original,DE-02973,8227,,,public domain,known by 1553
@@ -5072,7 +5072,7 @@ DE-03098,de,"Jesu, meines Glaubens Zier",original,DE-03098,6453,,,public domain,
 DE-03099,de,"Jesu, meines Herzens Freud",original,DE-03099,4798a 4798b 4798c 4798d 4798e 4799,4797 4798f,,public domain,known by 1668
 DE-03100,de,"Jesu, meines Herzens Freude, Jesu meiner",original,DE-03100,3893,,,public domain,known by 1714
 DE-03101,de,"Jesu, meines Herzens Freude, meine",original,DE-03101,6707 6708,,,public domain,known by 1698
-DE-03102,de,"Jesu, meines Herzens Wonne",original,DE-03102,7107,,,public domain,in Zahn's register (1892)
+DE-03102,de,"Jesu, meines Herzens Wonne",original,DE-03102,7107,,,public domain,known by 1732
 DE-03103,de,"Jesu, meines Lebens Leben",original,DE-03103,6794 6795 6796 6797 6798 6799 6800 6801 6802 6803,,6779a 6787 6826b,public domain,known by 1659
 DE-03104,de,"Jesu, meines Lebens Licht",original,DE-03104,7874 7875,,,public domain,known by 1698
 DE-03105,de,"Jesu, Meister der Elenden",original,DE-03105,3714,,,public domain,known by 1667
@@ -5357,7 +5357,7 @@ DE-03383,de,Laßt uns mit Danken kommen,original,DE-03383,,5307,,public domain,k
 DE-03384,de,Laßt uns mit Ernst betrachten,original,DE-03384,4315 4316,,,public domain,known by 1656
 DE-03385,de,Laßt uns mit Lust und Freud,original,DE-03385,,3159,,public domain,known by 1606
 DE-03386,de,Laßt uns mit traurigem Herzen,original,DE-03386,1618,,1619,public domain,known by 1566
-DE-03387,de,Laßt uns nun alle Dank sagen,original,DE-03387,,8619a,,public domain,in Zahn's register (1892)
+DE-03387,de,Laßt uns nun alle Dank sagen,original,DE-03387,,8619a,,public domain,known by 1524
 DE-03388,de,Laßt uns schreien alle gleich,original,DE-03388,3387,,3386,public domain,known by 1531
 DE-03389,de,"Laßt uns singen, unsre Stimmen",original,DE-03389,7432,7433,,public domain,known by 1566
 DE-03390,de,"Laßt uns vereinigt, meine Brüder",original,DE-03390,2898,,,public domain,known by 1799
@@ -5377,7 +5377,7 @@ DE-03403,de,Leite mich nach deinem Willen,original,DE-03403,1893,,,public domain
 DE-03404,de,"Lerne, sehr betrübtes Herz",original,DE-03404,6398 6399,,,public domain,known by 1681
 DE-03405,de,Les cieux en chaque lieu,original,DE-03405,,8232,,public domain,known by 1542
 DE-03406,de,"Lesbia, mein Leben",original,DE-03406,,8031,,public domain,in Zahn's register (1892)
-DE-03407,de,Leve le cueur ouure l'oreille,original,DE-03407,,750,,public domain,in Zahn's register (1892)
+DE-03407,de,Leve le cueur ouure l'oreille,original,DE-03407,,750,,public domain,known by 1562
 DE-03408,de,"Lichtes Vater, der das Leben",original,DE-03408,6890,,,public domain,known by 1824
 DE-03409,de,Lieb hab ich von Herzen,original,DE-03409,7069,,,public domain,known by 1619
 DE-03410,de,"Liebe, die du mich geliebet",original,DE-03410,,6709,,public domain,known by 1727
@@ -5473,7 +5473,7 @@ DE-03499,de,Lobsingt ihr Chöre,original,DE-03499,,8079b,,public domain,known by
 DE-03500,de,Lobt alle Heiden,original,DE-03500,,2570,,public domain,known by 1806
 DE-03501,de,Lobt den Herren inniglich,original,DE-03501,1181,,,public domain,known by 1573
 DE-03502,de,"Lobt den Herrn, der Tag erscheint",original,DE-03502,3420 3421,,3419,public domain,known by 1807
-DE-03503,de,"Lobt den Herrn, die Morgensonne",original,DE-03503,,1315 1316 1317 1318,1314,public domain,in Zahn's register (1892)
+DE-03503,de,"Lobt den Herrn, die Morgensonne",original,DE-03503,,1315 1316 1317 1318,1314,public domain,known by 1805
 DE-03504,de,Lobt den Herrn weit und fern,original,DE-03504,8400a,8400b 8400c,,public domain,known by 1723
 DE-03505,de,Lobt euren Herren insgemein,original,DE-03505,632,,,public domain,known by 1657
 DE-03506,de,"Lobt Gott den Herrn, ihr Heiden all",original,DE-03506,4533 4534,,,public domain,known by 1609
@@ -5553,7 +5553,7 @@ DE-03579,de,Mein Geschrei und meine Thränen,original,DE-03579,3819 3820 3821,,,
 DE-03580,de,Mein getreues Vaterherze,original,DE-03580,7885,,,public domain,known by 1664
 DE-03581,de,Mein Glaub ist meines Lebens Ruh,original,DE-03581,5829,,,public domain,known by 1773
 DE-03582,de,Mein Glaube sieget doch zuletzt,original,DE-03582,7758,,,public domain,known by 1767
-DE-03583,de,Mein G’müt ist mir verwirret,original,DE-03583,,5385a,,public domain,in Zahn's register (1892)
+DE-03583,de,Mein G’müt ist mir verwirret,original,DE-03583,,5385a,,public domain,known by 1601
 DE-03584,de,Mein gnug beschwerter Sinn,original,DE-03584,,5124,,public domain,known by 1727
 DE-03585,de,"Mein Gott, ach lehre mich erkennen",original,DE-03585,,2832,,public domain,known by 1741
 DE-03586,de,"Mein Gott, das Herz ich bringe dir",original,DE-03586,224 225,,210 211 223 229,public domain,known by 1692
@@ -5586,7 +5586,7 @@ DE-03612,de,"Mein Gott, nun ist es wieder Morgen",original,DE-03612,,2781 2815d 
 DE-03613,de,Mein Gott selbst ist für mich,original,DE-03613,109,,,public domain,known by 1692
 DE-03614,de,"Mein Gott und Herr, ach sei nicht ferr",original,DE-03614,5030,,,public domain,known by 1627
 DE-03615,de,Mein Gott und Hort,original,DE-03615,1926,,,public domain,known by 1672
-DE-03616,de,Mein Gott und Vater kann mich nimmer hassen,original,DE-03616,3208,,,public domain,in Zahn's register (1892)
+DE-03616,de,Mein Gott und Vater kann mich nimmer hassen,original,DE-03616,3208,,,public domain,known by 1714
 DE-03617,de,"Mein Gott, verlaß mich nicht",original,DE-03617,1119 1120,,,public domain,known by 1667
 DE-03618,de,"Mein Gott, wie läßt du mich",original,DE-03618,8775,,,public domain,known by 1702
 DE-03619,de,"Mein Gott, wie soll ich singen",original,DE-03619,5337,,,public domain,known by 1700
@@ -5779,14 +5779,14 @@ DE-03805,de,"Merkt auf, ihr Menschenkinder",original,DE-03805,5436,,,public doma
 DE-03806,de,"Merkt auf, merkt Himmel, Erde",original,DE-03806,5490 5491,,,public domain,known by 1666
 DE-03807,de,"Veni, sancte spiritus, et emitte",original,DE-03807,34,,36,public domain,known by 1612
 DE-03808,de,"Mich, Staub vom Staube, führt",original,DE-03808,2430,,,public domain,known by 1838
-DE-03809,de,Mihi sacellum coelicum,original,DE-03809,,615,,public domain,in Zahn's register (1892)
+DE-03809,de,Mihi sacellum coelicum,original,DE-03809,,615,,public domain,known by 1646
 DE-03810,de,Mit fröhlichem Gemüte,original,DE-03810,5417,,,public domain,known by 1602
 DE-03811,de,"Mir fället, Jesu, immer ein",original,DE-03811,2396,,,public domain,known by 1663
 DE-03812,de,Mir ist ein geistlichs Kirchelein,original,DE-03812,615,,,public domain,known by 1646
 DE-03813,de,Mir ist Erbarmung widerfahren,original,DE-03813,2907,,,public domain,known by 1767
 DE-03814,de,Mir nach! spricht Christus,original,DE-03814,2399 2400 2401,2382,2383 2406,public domain,known by 1668
 DE-03815,de,Mir schauert nicht vor dir,original,DE-03815,3991 3992,,,public domain,known by 1799
-DE-03816,de,Mir vergeht zu leben,original,DE-03816,6251,,,public domain,in Zahn's register (1892)
+DE-03816,de,Mir vergeht zu leben,original,DE-03816,6251,,,public domain,known by 1694
 DE-03817,de,Mir winkt die Welt,original,DE-03817,,5981,,public domain,known by 1736
 DE-03818,de,Mit bewunderndem Gemüte,original,DE-03818,6662,,,public domain,known by 1797
 DE-03819,de,Mit Dank wir sollen loben,original,DE-03819,5283,,,public domain,known by 1602
@@ -5853,7 +5853,7 @@ DE-03879,de,"Nach dir verlangt mich, Herr",original,DE-03879,7586 7587a,7587b 75
 DE-03880,de,"Nähert euch immer, Schmerz",original,DE-03880,3920b,,,public domain,known by 1731
 DE-03881,de,Name voller Güte,original,DE-03881,6261 6262a 6262b 6263 6264,,,public domain,known by 1657
 DE-03882,de,När jag besinnar,original,DE-03882,,7738,,public domain,known by 1873
-DE-03883,de,Ne sis fasché sì durant,original,DE-03883,,3159,,public domain,in Zahn's register (1892)
+DE-03883,de,Ne sis fasché sì durant,original,DE-03883,,3159,,public domain,known by 1562
 DE-03884,de,"Nein, dergleichen schwere Plagen",original,DE-03884,,6858,,public domain,in Zahn's register (1892)
 DE-03885,de,"Nein, ich will nicht sorgen",original,DE-03885,8061,,,public domain,known by 1853
 DE-03886,de,"Nein, nein, das ist kein Sterben",original,DE-03886,1669 1670 1671,,1668,public domain,known by 1838
@@ -5919,7 +5919,7 @@ DE-03945,de,"Nun freut euch, ihr Hirten",original,DE-03945,2021,2018 2019,,publi
 DE-03946,de,Nun geht frisch drauf,original,DE-03946,,200,,public domain,known by 1656
 DE-03947,de,Nun geht mein Leib,original,DE-03947,3119,,,public domain,known by 1747
 DE-03948,de,Nun giebet der Höchste,original,DE-03948,4058,,,public domain,known by 1662
-DE-03949,de,"Nun giebst du so, mein Jesu",original,DE-03949,,849 850 851 852,,public domain,in Zahn's register (1892)
+DE-03949,de,"Nun giebst du so, mein Jesu",original,DE-03949,,849 850 851 852,,public domain,known by 1694
 DE-03950,de,Nun giebt mein Jesus gute Nacht,original,DE-03950,,423,,public domain,known by 1655
 DE-03951,de,"Nun gottlob, es ist vollbracht, aller Jammer",original,DE-03951,,8068 8069 8070 8071 8072 8073,,public domain,known by 1668
 DE-03952,de,"Nun gottlob, es ist vollbracht, Singen",original,DE-03952,3504 3505 3506,,,public domain,known by 1693
@@ -6114,7 +6114,7 @@ DE-04140,de,O Fürstenkind aus Davids Stamm,original,DE-04140,8377,,,public doma
 DE-04141,de,O gesegnetes Regieren,original,DE-04141,,6699,,public domain,known by 1784
 DE-04142,de,O getreuer frommer Gott,original,DE-04142,7876 7877,,,public domain,known by 1678
 DE-04143,de,"O Gewissenspein! ach, ach",original,DE-04143,6450,,,public domain,known by 1682
-DE-04144,de,O God wilt my salveren,original,DE-04144,,5372a,,public domain,in Zahn's register (1892)
+DE-04144,de,O God wilt my salveren,original,DE-04144,,5372a,,public domain,known by 1540
 DE-04145,de,"O Gott, auch unsre Ohren hörten",original,DE-04145,6117b,,,public domain,known by 1806
 DE-04146,de,"O Gott, der du aus Herzengrund",original,DE-04146,4696,,,public domain,known by 1668
 DE-04147,de,"O Gott, der du bist ein Geist",original,DE-04147,3386,,,public domain,known by 1531
@@ -6334,7 +6334,7 @@ DE-04360,de,"O Jesu zart, in neuer Art",original,DE-04360,8552,,8532,public doma
 DE-04361,de,"O Jesulein, du bist das Heil",original,DE-04361,8298 8299,,,public domain,known by 1716
 DE-04362,de,"O Jesulein süß, o Jesulein mild",original,DE-04362,,2016a,,public domain,known by 1650
 DE-04363,de,"O Kindlein klein, o König groß",original,DE-04363,2439,,,public domain,known by 1648
-DE-04364,de,"O komm, heiliger Geist, erfüll",original,DE-04364,,8598,,public domain,in Zahn's register (1892)
+DE-04364,de,"O komm, heiliger Geist, erfüll",original,DE-04364,,8598,,public domain,known by 1663
 DE-04365,de,O König aller Ehren,original,DE-04365,5457 5458,,5513,public domain,known by 1606
 DE-04366,de,"O König, dessen Majestät",original,DE-04366,7702 7703 7704,7721,,public domain,known by 1713
 DE-04367,de,"O Lamm, das meine Schuldenlast",original,DE-04367,,6225,,public domain,known by 1731
@@ -6494,9 +6494,9 @@ DE-04520,de,Ohn Gott muß ich mich aller Freuden,original,DE-04520,31,,,public d
 DE-04521,de,Ohne Rast und unverweilt,original,DE-04521,1238,,1242,public domain,known by 1793
 DE-04522,de,Omnis mundus jocundetur,original,DE-04522,8581a,8581b,,public domain,known by 1561
 DE-04523,de,Omnium sanctorum,original,DE-04523,,1566,,public domain,known by 1555
-DE-04524,de,On laisse Createur,original,DE-04524,,2126,,public domain,in Zahn's register (1892)
+DE-04524,de,On laisse Createur,original,DE-04524,,2126,,public domain,known by 1562
 DE-04525,de,"Or sus, serviteurs",original,DE-04525,,368,,public domain,known by 1551
-DE-04526,de,Or sus tous humains,original,DE-04526,,8337,,public domain,in Zahn's register (1892)
+DE-04526,de,Or sus tous humains,original,DE-04526,,8337,,public domain,known by 1562
 DE-04527,de,"Packet euch, ihr eitlen Sorgen",original,DE-04527,3650a 3650b,,,public domain,known by 1692
 DE-04528,de,Pange lingua,original,DE-04528,,3682a,,public domain,in Zahn's register (1892)
 DE-04529,de,Papiers Natur ist Rauschen,original,DE-04529,,5361a,,public domain,in Zahn's register (1892)
@@ -6535,10 +6535,10 @@ DE-04561,de,"Quell der Liebe, holdes Lamm",original,DE-04561,,4807,,public domai
 DE-04562,de,Quem pastores laudavere,original,DE-04562,1380,,8573,public domain,known by 1555
 DE-04563,de,Questa dolche sirena,original,DE-04563,,5381,,public domain,in Zahn's register (1892)
 DE-04564,de,"Qui adstatis, adspiratis",original,DE-04564,,7362,,public domain,in Zahn's register (1892)
-DE-04565,de,Qui au conseil,original,DE-04565,,3096a,,public domain,in Zahn's register (1892)
+DE-04565,de,Qui au conseil,original,DE-04565,,3096a,,public domain,known by 1562
 DE-04566,de,Qui Deo sacri per aquam lavacri,original,DE-04566,,5002,,public domain,known by 1594
 DE-04567,de,Qui pourrait sonder,original,DE-04567,,2765b,,public domain,known by 1862
-DE-04568,de,Quod Esajas dixerat,original,DE-04568,,402,,public domain,in Zahn's register (1892)
+DE-04568,de,Quod Esajas dixerat,original,DE-04568,,402,,public domain,known by 1571
 DE-04569,de,"Quot Chrysyle, quot Harta",original,DE-04569,162,,,public domain,known by 1590
 DE-04570,de,Quousque rector unice,original,DE-04570,406a,,,public domain,known by 1585
 DE-04571,de,Recht wunderbarlich stand gebauet,original,DE-04571,6004,,,public domain,known by 1662
@@ -6551,11 +6551,11 @@ DE-04577,de,"Reiß durch, bekränkte Seele",original,DE-04577,5501,,,public doma
 DE-04578,de,"Reißt, ihr Felsen, Erde bebe",original,DE-04578,6732,,6722,public domain,known by 1684
 DE-04579,de,Reißt mich der Tod schon grimmiglich,original,DE-04579,2397,,,public domain,known by 1664
 DE-04580,de,Religion von Gott gegeben,original,DE-04580,2918,,2781,public domain,known by 1842
-DE-04581,de,Rendez à Dieu louange et gloire,original,DE-04581,,6002,,public domain,in Zahn's register (1892)
+DE-04581,de,Rendez à Dieu louange et gloire,original,DE-04581,,6002,,public domain,known by 1562
 DE-04582,de,Resonet in laudibus,original,DE-04582,8573,8574 8575,1572 20,public domain,known by 1543
 DE-04583,de,"Resurrexit dominus, qui pro nobis",original,DE-04583,,25a 25b,,public domain,known by 1625
 DE-04584,de,Rett mich aus meiner Feinde Händen,original,DE-04584,,6119,,public domain,in Zahn's register (1892)
-DE-04585,de,Reveillez vous chacun fidele,original,DE-04585,,7990,,public domain,in Zahn's register (1892)
+DE-04585,de,Reveillez vous chacun fidele,original,DE-04585,,7990,,public domain,known by 1562
 DE-04586,de,Rex Christe factor omnium,original,DE-04586,,314a 314b 314c 317 664,,public domain,in Zahn's register (1892)
 DE-04587,de,"Rych God, wien sal ick klagen",original,DE-04587,,5392,,public domain,in Zahn's register (1892)
 DE-04588,de,"Richt mich, daß ichs mög leiden",original,DE-04588,7210 7211,,,public domain,known by 1538
@@ -6676,7 +6676,7 @@ DE-04702,de,"Sei, meine Seel, in dich gestellt",original,DE-04702,2695,,,public 
 DE-04703,de,Sei mir gelobt in deiner Pracht,original,DE-04703,729 730 731,,,public domain,known by 1799
 DE-04704,de,"Sei mir gnädig, o Gott, mein Herr",original,DE-04704,7258,,,public domain,known by 1602
 DE-04705,de,Sei mir tausendmal gegrüßet,original,DE-04705,6581 6582 6583,,,public domain,known by 1666
-DE-04706,de,"Sei nicht betrübt, erfreue dich",original,DE-04706,,5812,,public domain,in Zahn's register (1892)
+DE-04706,de,"Sei nicht betrübt, erfreue dich",original,DE-04706,,5812,,public domain,known by 1785
 DE-04707,de,Sei nur getrost und unverzaget,original,DE-04707,2927,,,public domain,known by 1652
 DE-04708,de,Sei nur still und harr auf Gott,original,DE-04708,,3431,,public domain,known by 1704
 DE-04709,de,"Sei uns gesegnet, Tag der stillen Feier",original,DE-04709,1015,,,public domain,known by 1808
@@ -6701,7 +6701,7 @@ DE-04727,de,Seid fröhlich in dem Herren,original,DE-04727,160 161,,,public doma
 DE-04728,de,Seid fröhlich und jubilieret,original,DE-04728,8581b 8582,8581a,,public domain,known by 1560
 DE-04729,de,"Seid gegrüßt, ihr Honiggraben",original,DE-04729,4044 4045 4046,4047,,public domain,known by 1657
 DE-04730,de,Seigneur Dieu oys l’oraison,original,DE-04730,1816a,,,public domain,known by 1539
-DE-04731,de,Seigneur je n'’ay point,original,DE-04731,,367,,public domain,in Zahn's register (1892)
+DE-04731,de,Seigneur je n'’ay point,original,DE-04731,,367,,public domain,known by 1562
 DE-04732,de,Seigneur puisque m'as retiré,original,DE-04732,,2652,,public domain,known by 1551
 DE-04733,de,Seitdem das Lamm am rauhen Kreuz,original,DE-04733,6181 6182,,,public domain,known by 1784
 DE-04734,de,"Seelchen, was ist Schöners wohl",original,DE-04734,7070 7071 7072 7073 7074 7075,,7098b,public domain,known by 1662
@@ -6785,7 +6785,7 @@ DE-04811,de,"Singet, liebe Leut, und lobet Christum",original,DE-04811,1609,,161
 DE-04812,de,Singet nun mit großem Schalle,original,DE-04812,1347,,,public domain,known by 1714
 DE-04813,de,"Singt dem Herren, singet",original,DE-04813,6267,,,public domain,known by 1843
 DE-04814,de,"Singt dem Herrn ein neues Lied, die Gemeine",original,DE-04814,6424 6425,,,public domain,known by 1644
-DE-04815,de,"Singt dem Herrn ein neues Lied, sein Gemein",original,DE-04815,,1979a,,public domain,in Zahn's register (1892)
+DE-04815,de,"Singt dem Herrn ein neues Lied, sein Gemein",original,DE-04815,,1979a,,public domain,known by 1604
 DE-04816,de,Singt dem Herrn nah und fern,original,DE-04816,8401,,8400a,public domain,known by 1723
 DE-04817,de,Singt ein fröhlichs Lied zu Ehrn,original,DE-04817,4152,,,public domain,known by 1566
 DE-04818,de,Singt ein Sieggesang,original,DE-04818,,3263,,public domain,known by 1710
@@ -6862,13 +6862,13 @@ DE-04888,de,"So will ich, Jesu, dich nicht lassen",original,DE-04888,4195,,,publ
 DE-04889,de,So wir jetzt sind dem Tag am End,original,DE-04889,,349,,public domain,in Zahn's register (1892)
 DE-04890,de,So wird die Woche denn beschlossen,original,DE-04890,,2892,,public domain,known by 1809
 DE-04891,de,So wünsch ich euch ein gute Nacht,original,DE-04891,,4405a,,public domain,known by 1586
-DE-04892,de,So wünsch ich ihr ein gute Nacht,original,DE-04892,,4405a 7566,,public domain,in Zahn's register (1892)
+DE-04892,de,So wünsch ich ihr ein gute Nacht,original,DE-04892,,4405a 7566,,public domain,known by 1600
 DE-04893,de,So wünsch ich mir zu guter letzt,original,DE-04893,5891 5892,,,public domain,known by 1642
 DE-04894,de,So wünsch ich nun ein gute Nacht,original,DE-04894,,2766 4405a 4405b 4405c 4406 4407 4408 4409 4410 4411 4412 4413 4416 5618 5622 5624,,public domain,known by 1608
 DE-04895,de,Sobald der achte Tag sich findt,original,DE-04895,7965,,,public domain,known by 1636
 DE-04896,de,Sobald ich meine Sünd betracht,original,DE-04896,4115 658,,,public domain,known by 1644
 DE-04897,de,"Sohn des Höchsten, sollst du sterben",original,DE-04897,6727 6728,,,public domain,known by 1735
-DE-04898,de,"Sois, O grand Dieu",original,DE-04898,,3115,,public domain,in Zahn's register (1892)
+DE-04898,de,"Sois, O grand Dieu",original,DE-04898,,3115,,public domain,known by 1562
 DE-04899,de,"Soll denn, schönste Doris, ich",original,DE-04899,,1221,,public domain,in Zahn's register (1892)
 DE-04900,de,Soll ich denn im Kreuz verzagen,original,DE-04900,4886,,,public domain,known by 1747
 DE-04901,de,Soll ich mich denn täglich kränken,original,DE-04901,6870 6871 6872 6873 6874a,6874b 6875 6880b,6865,public domain,known by 1674
@@ -6886,7 +6886,7 @@ DE-04912,de,Sollt ich meinem Gott nicht trauen,original,DE-04912,3607,,3596,publ
 DE-04913,de,Sollt ich meinen Gott nicht lieben,original,DE-04913,7900,,,public domain,known by 1659
 DE-04914,de,Sollt mich die Liebe des Ird'schen bethören,original,DE-04914,,6991,,public domain,known by 1738
 DE-04915,de,"Sollten Menschen, meine Brüder",original,DE-04915,3606,,,public domain,known by 1769
-DE-04916,de,"Sonn, du schöne Kreatur",original,DE-04916,,4399,,public domain,in Zahn's register (1892)
+DE-04916,de,"Sonn, du schöne Kreatur",original,DE-04916,,4399,,public domain,known by 1628
 DE-04917,de,"Sorge, Vater, sorge du",original,DE-04917,6350 6351,,6288b 6335,public domain,known by 1672
 DE-04918,de,Sorgen ist der größte Schmerze,original,DE-04918,1408 1409 1410,,,public domain,known by 1667
 DE-04919,de,Spaltet Augen und erwacht,original,DE-04919,1207,,,public domain,known by 1659
@@ -6928,7 +6928,7 @@ DE-04954,de,Surrexit Christus Dominus,original,DE-04954,1747a,,291,public domain
 DE-04955,de,Surrexit Christus hodie,original,DE-04955,,8572,1565 1746 1747a 287 288,public domain,in Zahn's register (1892)
 DE-04956,de,Surgit in hac die,original,DE-04956,,6240a 6240b 6240c,,public domain,in Zahn's register (1892)
 DE-04957,de,Süß klingt der edle Freudenschall,original,DE-04957,5640,,,public domain,known by 1855
-DE-04958,de,Sus louez Dieu mon ame,original,DE-04958,,3187,,public domain,in Zahn's register (1892)
+DE-04958,de,Sus louez Dieu mon ame,original,DE-04958,,3187,,public domain,known by 1562
 DE-04959,de,"Susanna, wilt du mit",original,DE-04959,,112a,,public domain,in Zahn's register (1892)
 DE-04960,de,"Süßer Christ, du, du bist",original,DE-04960,3235 3236 3237 3238,,3233a,public domain,known by 1660
 DE-04961,de,"Süßer Heiland, unser Leben",original,DE-04961,6649,,,public domain,known by 1663
@@ -6949,7 +6949,7 @@ DE-04975,de,Teuerster Immanuel,original,DE-04975,3481,,,public domain,known by 1
 DE-04976,de,"Tief anbetend, tief im Staube",original,DE-04976,6888 6889,,,public domain,known by 1782
 DE-04977,de,Tief in Todesschmerzen,original,DE-04977,8190,,,public domain,known by 1785
 DE-04978,de,Tiefes Geheimnis der blutigen Liebe,original,DE-04978,7441,,,public domain,known by 1817
-DE-04979,de,Tout homme qui son esperance,original,DE-04979,,2738,,public domain,in Zahn's register (1892)
+DE-04979,de,Tout homme qui son esperance,original,DE-04979,,2738,,public domain,known by 1551
 DE-04980,de,"Thränen fließt, er ist verschieden",original,DE-04980,,7111c,,public domain,known by 1807
 DE-04981,de,"Thränet, ihr Augen, mit Reue",original,DE-04981,1489,,,public domain,known by 1738
 DE-04982,de,"Thränet, ihr Augen, und weinet",original,DE-04982,1511,,,public domain,known by 1747
@@ -7100,7 +7100,7 @@ DE-05126,de,Verleih uns Frieden gnädiglich,original,DE-05126,1945a,,,public dom
 DE-05127,de,Verliebter in die Sünderschaft,original,DE-05127,,5730,,public domain,known by 1743
 DE-05128,de,Vermerkend großen Kummer,original,DE-05128,,7213,,public domain,in Zahn's register (1892)
 DE-05129,de,"Vernimm, O Gott, vernimm mein Flehen",original,DE-05129,2760,,,public domain,known by 1771
-DE-05130,de,Vers les mons j’ai levé,original,DE-05130,,2350,,public domain,in Zahn's register (1892)
+DE-05130,de,Vers les mons j’ai levé,original,DE-05130,,2350,,public domain,known by 1562
 DE-05131,de,Versammelt euch zum guten Hirten,original,DE-05131,,788,,public domain,in Zahn's register (1892)
 DE-05132,de,"Versiegle, Geist der Gnaden",original,DE-05132,5562,,,public domain,known by 1722
 DE-05133,de,"Versöhnter Vater, der du bist",original,DE-05133,2688,,,public domain,known by 1727
@@ -7113,7 +7113,7 @@ DE-05139,de,"Verzage nicht, o frommer Christ, der du von Gott",original,DE-05139
 DE-05140,de,"Verzage nicht, o Häuflein klein",original,DE-05140,2516,,2542,public domain,known by 1636
 DE-05141,de,"Verzeuch doch nicht, dich zu bekehren",original,DE-05141,,2775a,,public domain,known by 1708
 DE-05142,de,"Verzucke mich, verzucke mich",original,DE-05142,3995 3997,,,public domain,known by 1657
-DE-05143,de,Veuilles Seigneur estre recors,original,DE-05143,,1785,,public domain,in Zahn's register (1892)
+DE-05143,de,Veuilles Seigneur estre recors,original,DE-05143,,1785,,public domain,known by 1562
 DE-05144,de,Vexilla regis prodeunt,original,DE-05144,,315a 315b,,public domain,in Zahn's register (1892)
 DE-05145,de,Victime pascali laudes,original,DE-05145,,8759,,public domain,in Zahn's register (1892)
 DE-05146,de,Wie bald ist doch ein Jahr vergangen,original,DE-05146,795 797 798,796,,public domain,known by 1780
@@ -7148,7 +7148,7 @@ DE-05174,de,Von des Himmels ewgem Thron,original,DE-05174,6317,,,public domain,k
 DE-05175,de,"Von dir, du Gott der Einigkeit",original,DE-05175,8387,,,public domain,known by 1838
 DE-05176,de,Von dir kommt jede gute Gabe,original,DE-05176,,2835 2900,,public domain,known by 1820
 DE-05177,de,"Von dir, o Vater, nimmt mein Herz",original,DE-05177,688,,698,public domain,known by 1771
-DE-05178,de,Von dir will ich nicht weihen,original,DE-05178,,5522,,public domain,in Zahn's register (1892)
+DE-05178,de,Von dir will ich nicht weichen,original,DE-05178,,5522,,public domain,in Zahn's register (1892)
 DE-05179,de,"Von edler Art, auch rein und zart",original,DE-05179,,8089,,public domain,in Zahn's register (1892)
 DE-05180,de,"Von edler Art, ganz schön",original,DE-05180,,8088,,public domain,known by 1555
 DE-05181,de,Von edler Art geboren ward,original,DE-05181,8088,,,public domain,known by 1551
@@ -7265,7 +7265,7 @@ DE-05291,de,"Was ist der Mensch, daß du, Herr",original,DE-05291,3155,,,public 
 DE-05292,de,Was ist der Tod,original,DE-05292,98,,,public domain,known by 1829
 DE-05293,de,Was ist die Welt,original,DE-05293,2093 2094 2095,,,public domain,known by 1670
 DE-05294,de,Was ist doch der Menschen Leben,original,DE-05294,3666 8738,,,public domain,known by 1682
-DE-05295,de,Was ist doch diese Welt,original,DE-05295,7048,,,public domain,in Zahn's register (1892)
+DE-05295,de,Was ist doch diese Welt,original,DE-05295,7048,,,public domain,known by 1732
 DE-05296,de,Was ist doch diese Zeit,original,DE-05296,1062a,,,public domain,known by 1731
 DE-05297,de,Was ist doch nur der Mensch,original,DE-05297,5720 5721 5722,,,public domain,known by 1672
 DE-05298,de,Was ist doch wohl allhier,original,DE-05298,8235 8236,,,public domain,known by 1738
@@ -7372,7 +7372,7 @@ DE-05398,de,Wenn Drangsal und Gefahr,original,DE-05398,2132,,,public domain,know
 DE-05399,de,Wenn erblick ich dich einmal,original,DE-05399,4804 4805,,,public domain,known by 1727
 DE-05400,de,Wenn erblick ich doch einmal,original,DE-05400,,4798f,,public domain,known by 1727
 DE-05401,de,Wenn Gott einst unsre Bande bricht,original,DE-05401,5865,,,public domain,known by 1806
-DE-05402,de,Wenn hülfreich der Herr zum Menschen,original,DE-05402,,6933,,public domain,in Zahn's register (1892)
+DE-05402,de,Wenn hülfreich der Herr zum Menschen,original,DE-05402,,6933,,public domain,known by 1844
 DE-05403,de,Wenn ich nur habe dich allein,original,DE-05403,4608,,,public domain,known by 1648
 DE-05404,de,Wenn ich bin in Trübsal,original,DE-05404,2012 2013,,,public domain,known by 1610
 DE-05405,de,Wenn ich des Morgens früh aufsteh,original,DE-05405,572,,,public domain,known by 1630
@@ -7570,7 +7570,7 @@ DE-05596,de,Wie mächtig spricht in meiner Seele,original,DE-05596,6010,,6068,pu
 DE-05597,de,Wie magst du dich so kränken,original,DE-05597,5435,,,public domain,known by 1651
 DE-05598,de,Wie mein gerechter Gott nur will,original,DE-05598,4637,,,public domain,known by 1657
 DE-05599,de,"Wie meinst dus doch, ach Herr",original,DE-05599,4578,,,public domain,known by 1602
-DE-05600,de,Wie mit grimm'gem Unverstand,original,DE-05600,,7090 7091,7089,public domain,in Zahn's register (1892)
+DE-05600,de,Wie mit grimm'gem Unverstand,original,DE-05600,,7090 7091,7089,public domain,known by 1826
 DE-05601,de,Wie mühselig und beladen,original,DE-05601,,3798a,,public domain,known by 1663
 DE-05602,de,Wie nach einem (einer) Wasserquelle,original,DE-05602,6543 6544,6562,,public domain,known by 1573
 DE-05603,de,Wie oft hab ich den Bund gebrochen,original,DE-05603,6001,,5988,public domain,known by 1786
@@ -7705,7 +7705,7 @@ DE-05731,de,Wo ist denn hin mein Leiden,original,DE-05731,8110,,,public domain,k
 DE-05732,de,Wo ist der Liebste hingegangen,original,DE-05732,3003 3004 3005,,,public domain,known by 1657
 DE-05733,de,"Wo ist der Ort, da meine Seele",original,DE-05733,3129,,,public domain,known by 1740
 DE-05734,de,"Wo ist der Schönste, den ich liebe",original,DE-05734,5956 5957 5958a 5958b 5959 5960,,,public domain,known by 1657
-DE-05735,de,Wo ‘ist die Schule denn auf Erden,original,DE-05735,,3011,,public domain,in Zahn's register (1892)
+DE-05735,de,Wo ist die Schule denn auf Erden,original,DE-05735,,3011,,public domain,in Zahn's register (1892)
 DE-05736,de,"Wo ist die Welt, die dich umschließt",original,DE-05736,8325,,,public domain,known by 1793
 DE-05737,de,Wo ist doch der Kön'g der Ehren,original,DE-05737,,8572,,public domain,in Zahn's register (1892)
 DE-05738,de,"Wo ist Jesus, meine Liebe",original,DE-05738,,6719,,public domain,in Zahn's register (1892)
@@ -7790,7 +7790,7 @@ DE-05816,de,"Wollt ihr wissen, was mein Preis",original,DE-05816,1861 1862 1863 
 DE-05817,de,Womit soll ich dich wohl loben,original,DE-05817,6822 6823,,6836,public domain,known by 1723
 DE-05818,de,Wort aus Gottes Munde,original,DE-05818,8060,,8052,public domain,known by 1825
 DE-05819,de,Wort des höchsten Mundes,original,DE-05819,,8054b,,public domain,known by 1743
-DE-05820,de,Wunderanfang! herrlichs Ende,original,DE-05820,,3836,,public domain,in Zahn's register (1892)
+DE-05820,de,Wunderanfang! herrlichs Ende,original,DE-05820,,3836,,public domain,known by 1708
 DE-05821,de,Wunderbarer König,original,DE-05821,7854 7855 7856 7857 7858 7859 7860,,,public domain,known by 1679
 DE-05822,de,Wunderbarlich ist Gottes G'richt,original,DE-05822,411,,662,public domain,known by 1587
 DE-05823,de,Wunderlich Ding hat sich ergangen,original,DE-05823,62 63,,,public domain,known by 1531
@@ -7847,7 +7847,7 @@ DE-05873,de,Zu Gott in dem Himmel droben,original,DE-05873,,6863,,public domain,
 DE-05874,de,Zu Gott wir unser Zuflucht haben,original,DE-05874,6118,,,public domain,known by 1573
 DE-05875,de,Zu Gott wollen wir uns kehren,original,DE-05875,1894,,,public domain,known by 1566
 DE-05876,de,Zu Gottes Ehr und meinem Nutz,original,DE-05876,4167,,,public domain,known by 1685
-DE-05877,de,Zu Gottes Preise tôn das Lied,original,DE-05877,,8079b,,public domain,in Zahn's register (1892)
+DE-05877,de,Zu Gottes Preise tön das Lied,original,DE-05877,,8079b,,public domain,in Zahn's register (1892)
 DE-05878,de,Zu Lob und Ehr mit Freuden singt,original,DE-05878,7260,,,public domain,known by 1602
 DE-05879,de,Zu Mey als die Vögel,original,DE-05879,,1788,,public domain,known by 1595
 DE-05880,de,Zu mei’m Herrn alleine hin,original,DE-05880,,7148,,public domain,known by 1784
@@ -10035,6 +10035,12 @@ DE-08080,de,Nicht Opfer und nicht Gaben,original,DE-08080,,,,public domain,known
 DE-08081,de,"Erlöser, der du selbst",original,DE-08081,,,,public domain,known by 1805
 DE-08082,de,Der du die Wahrheit selber bist,original,DE-08082,,,,public domain,known by 1841
 DE-08083,de,"Wem Weisheit fehlt, der bitte",original,DE-08083,,,,public domain,known by 1786
+DE-08084,de,Dies ist die rechte Freudenzeit,original,DE-08084,,,,public domain,known by 1667
+DE-08085,de,"Meine Seele, laß Gott walten",original,DE-08085,,,,public domain,first printed 1683
+DE-08086,de,Was zagst du? Gott regiert die Welt,original,DE-08086,,,,public domain,known by 1793
+DE-08087,de,Suchst du den guten Ruf,original,DE-08087,,,,public domain,known by 1807
+DE-08088,de,Verwirf mich nicht im Alter,original,DE-08088,,,,public domain,known by 1769
+DE-08089,de,Von dem Grab stand Jesus auf,original,DE-08089,,,,public domain,known by 1801
 EN-00001,en,All Glory Be to God on High,translation,DE-00295,4457,,,public domain,"printed in CBfE1863 (1863); hymnary.org gives a copyright notice for a later version: © 2006 Concordia Publishing House || Tr. © 1978 Lutheran Book of Worship, admin. Augsburg Fortress |"
 EN-00002,en,"Abide, O Dearest Jesus",translation,DE-00016,136 137 138 139 140 5532,,132,public domain,printed in ELHB (1912)
 EN-00003,en,"Abide with Us, Our Savior",translation,DE-00016,136 137 138 139 140 5532,,132,public domain,hymnary.org: Public Domain
@@ -18914,13 +18920,13 @@ IS-0285,is,Ó það djúpið auðlegðar,original,IS-0285,,,,public domain,first
 IS-0286,is,"Réttláti drottinn, hver rannsaka má",original,IS-0286,,,,public domain,first printed 1886
 IS-0287,is,"Þitt nafn, ó drottinn, dýrðlegt er",original,IS-0287,,,,public domain,first printed 1886
 IS-0288,is,Alt gerði guð minn við mig vel,original,IS-0288,,,,public domain,first printed 1886
-IS-0289,is,Sérhvert ljós um lifsins nótt,original,IS-0289,,,,public domain,first printed 1886
+IS-0289,is,Sérhvert ljós um lifsins nótt,translation,DA-0771,,,,public domain,first printed 1886
 IS-0290,is,Í gegnum lífsins æðar allar,original,IS-0290,,,,public domain,first printed 1886
 IS-0291,is,"Ó, hver fær, guð og herra minn",original,IS-0291,,,,public domain,first printed 1886
 IS-0292,is,"Upp, sál mín lát ei linna",original,IS-0292,,,,public domain,first printed 1886
 IS-0293,is,"Ó kærleiks djúp, ó gæsku gnótt",original,IS-0293,,,,public domain,first printed 1886
 IS-0294,is,"Komum, fögnum fyrir drotni",original,IS-0294,,,,public domain,first printed 1886
-IS-0295,is,Upp skapað alt í heimi hér,original,IS-0295,,,,public domain,first printed 1886
+IS-0295,is,Upp skapað alt í heimi hér,translation,DA-0461,,,,public domain,first printed 1886
 IS-0296,is,Um guðs dýrð ræða himnar hátt,translation,DE-01102,1544 1545a 1545b 1546 1549 1550 1551 1553 1554 1555 1556 1557 1558 1559 1560,,,public domain,first printed 1886
 IS-0297,is,"Lofið vorn drottin, hinn liknsama",translation,DE-03462,1912c,,,public domain,first printed 1886
 IS-0298,is,"Guð minn, þér eg þakkir segi",original,IS-0298,,,,public domain,first printed 1886
@@ -18932,7 +18938,7 @@ IS-0303,is,"Sólin, ljóma sínum skrýdd",original,IS-0303,,,,public domain,fir
 IS-0304,is,Lit þú upp Í loftið bláa,original,IS-0304,,,,public domain,first printed 1886
 IS-0305,is,Ný upp rann þín sumarsól,original,IS-0305,,,,public domain,first printed 1886
 IS-0306,is,"Hver sá, er vigi velur sér",original,IS-0306,,,,public domain,first printed 1886
-IS-0307,is,"Frá guði"" eg vilei vikja",original,IS-0307,,,,public domain,first printed 1886
+IS-0307,is,Frá guði eg vil ei víkja,translation,DE-05185,5264b 5265 5266a 5266b,,,public domain,first printed 1886
 IS-0308,is,Hve oft er mannsins æivbraut,original,IS-0308,,,,public domain,first printed 1886
 IS-0309,is,Ég guði fel mitt gjörvalt ráð,translation,DE-02664,1679 1680 1722 1723 1724 1725 1726 1727 1728,1678,,public domain,first printed 1886
 IS-0310,is,"Hver sá, er góðan guð lét ráða",translation,DE-05491,2778 2779 2780 2781 2782 2783 2784 2785 2786 2787 2788 2789 2790 2791 2792 2793 2794 2795 2796a 2796b 2797 2798 2799,2886,,public domain,first printed 1886
@@ -18944,7 +18950,7 @@ IS-0315,is,"Ó Jesú minn, þá mikli guð",original,IS-0315,,,,public domain,fi
 IS-0316,is,"Upp, gleðjist allir, gleðjist þér",translation,DA-0360,,,,public domain,first printed 1886
 IS-0317,is,Nú eru byrjuð blessuð jól,original,IS-0317,,,,public domain,first printed 1886
 IS-0318,is,"Syng guði dýrð, hans dýrkeypt hjörð",original,IS-0318,,,,public domain,first printed 1886
-IS-0319,is,Syng með oss þakkarljóð,original,IS-0319,,,,public domain,first printed 1886
+IS-0319,is,Syng með oss þakkarljóð,translation,DE-07316,,,,public domain,first printed 1886
 IS-0320,is,Hin fegursta rósin er fundin,translation,DA-0367,,,,public domain,first printed 1886
 IS-0321,is,Ö Mín sál er leyst frá syndaneyð,original,IS-0321,,,,public domain,first printed 1886
 IS-0322,is,"Kom blessuð stundin, blíð og góð",original,IS-0322,,,,public domain,first printed 1886
@@ -18966,7 +18972,7 @@ IS-0337,is,Ætti ég að láta linna,original,IS-0337,,,,public domain,first pri
 IS-0338,is,Faðir andanna,original,IS-0338,,,,public domain,first printed 1886
 IS-0339,is,"Þitt nafn er, Jesú, unun öll",original,IS-0339,,,,public domain,first printed 1886
 IS-0340,is,Í Jesú nafni byrja ber,original,IS-0340,,,,public domain,first printed 1886
-IS-0341,is,Ó hve dýrðleg er að sjá,original,IS-0341,,,,public domain,first printed 1886
+IS-0341,is,Ó hve dýrðleg er að sjá,translation,DA-0813,,,,public domain,first printed 1886
 IS-0342,is,Ef guðlegt líf á undan er,original,IS-0342,,,,public domain,first printed 1886
 IS-0343,is,"Ó, hversu gott að ganga",original,IS-0343,,,,public domain,first printed 1886
 IS-0344,is,Í anda Kristur kæri,original,IS-0344,,,,public domain,first printed 1886
@@ -18981,7 +18987,7 @@ IS-0352,is,"Þú, sem mæddri móður",original,IS-0352,,,,public domain,first p
 IS-0353,is,Í dýflissunnar dimmri neyð,original,IS-0353,,,,public domain,first printed 1886
 IS-0354,is,Hér er stríðog hér er mæða,original,IS-0354,,,,public domain,first printed 1886
 IS-0355,is,"Blindir sjá, er býður þú",original,IS-0355,,,,public domain,first printed 1886
-IS-0356,is,Forðum þar sem herrann hreini,original,IS-0356,,,,public domain,first printed 1886
+IS-0356,is,Forðum þar sem herrann hreini,translation,DA-0824,,,,public domain,first printed 1886
 IS-0357,is,Af himni drýpur döggin tær,original,IS-0357,,,,public domain,first printed 1886
 IS-0358,is,"Ó guð, þín kenning góða",original,IS-0358,,,,public domain,first printed 1886
 IS-0359,is,Í akur heims var hveiti sáð,original,IS-0359,,,,public domain,first printed 1886
@@ -19023,7 +19029,7 @@ IS-0394,is,Óvinum friðar blíður bað,original,IS-0394,,,,public domain,first
 IS-0395,is,Yfirgefinn kvað son guðssig,original,IS-0395,,,,public domain,first printed 1886
 IS-0396,is,Steini harðara' er hjarta það,original,IS-0396,,,,public domain,first printed 1886
 IS-0397,is,"Í þínum dauða, ó Jesú",original,IS-0397,,,,public domain,first printed 1886
-IS-0398,is,"Sem vorsól ljúf, er lýsir grund",original,IS-0398,,,,public domain,first printed 1886
+IS-0398,is,"Sem vorsól ljúf, er lýsir grund",translation,DA-0860,,,,public domain,first printed 1886
 IS-0399,is,Nú fæ eg friðinn,original,IS-0399,,,,public domain,first printed 1886
 IS-0400,is,Þá eg kem að þinnigröf,original,IS-0400,,,,public domain,first printed 1886
 IS-0401,is,Sem í gegnum sortann skýja,original,IS-0401,,,,public domain,first printed 1886
@@ -19031,11 +19037,11 @@ IS-0402,is,Látið nú,original,IS-0402,,,,public domain,first printed 1886
 IS-0403,is,"Sjá, ljós er þar yfir",original,IS-0403,,,,public domain,first printed 1886
 IS-0404,is,"Ver hjá oss, drottinn, degi hallar",translation,DA-1223,,,,public domain,first printed 1886
 IS-0405,is,"Ó Jesú Kristur, kom til mín",original,IS-0405,,,,public domain,first printed 1886
-IS-0406,is,Eg heyrði Jesá himneskt örð,original,IS-0406,,,,public domain,first printed 1886
+IS-0406,is,Eg heyrði Jesú himneskt orð,original,IS-0406,,,,public domain,first printed 1886
 IS-0407,is,Í dag vér höldum hátíð þá,original,IS-0407,,,,public domain,first printed 1886
 IS-0408,is,Fyrst boðar guð sitt blessað náðarorðið,original,IS-0408,,,,public domain,first printed 1886
 IS-0409,is,"Til hæða lyft þér, hugur minn",original,IS-0409,,,,public domain,first printed 1886
-IS-0410,is,Hann ský að vagni velur sér,original,IS-0410,,,,public domain,first printed 1886
+IS-0410,is,Hann ský að vagni velur sér,translation,DA-0873,,,,public domain,first printed 1886
 IS-0411,is,Min huggun og von,original,IS-0411,,,,public domain,first printed 1886
 IS-0412,is,"Þú einn, sem leystir eymdabönd",original,IS-0412,,,,public domain,first printed 1886
 IS-0413,is,"Þú, brúður, Kristi kær",original,IS-0413,,,,public domain,first printed 1886
@@ -19066,19 +19072,19 @@ IS-0437,is,"Kom, guð andi helgi hér",original,IS-0437,,,,public domain,first p
 IS-0438,is,"Kom þú, eg kveina",original,IS-0438,,,,public domain,first printed 1886
 IS-0439,is,"Þitt orð og andi', 6 guð, veit nú",original,IS-0439,,,,public domain,first printed 1886
 IS-0440,is,oss skína,original,IS-0440,,,,public domain,first printed 1886
-IS-0441,is,"Send oss nú, faðir, anda þinn",original,IS-0441,,,,public domain,first printed 1886
+IS-0441,is,"Send oss nú, faðir, anda þinn",translation,DE-02013,2538 2539 2540,,,public domain,first printed 1886
 IS-0442,is,Forðum tómt var alt og autt,original,IS-0442,,,,public domain,first printed 1886
 IS-0443,is,"Kom þú, himins ástgjöf æðsta",original,IS-0443,,,,public domain,first printed 1886
 IS-0444,is,Þá dimmar hríðir dynja,original,IS-0444,,,,public domain,first printed 1886
 IS-0445,is,Hátið er í himinsölum,original,IS-0445,,,,public domain,first printed 1886
 IS-0446,is,Syndugi maður sjá að þér. 8,original,IS-0446,,,,public domain,first printed 1886
-IS-0447,is,Í dag er dýrmæt tíð,original,IS-0447,,,,public domain,first printed 1886
+IS-0447,is,Í dag er dýrmæt tíð,translation,DE-07208,,,,public domain,first printed 1886
 IS-0448,is,"Mín sála, vakna' og værðum hafna",original,IS-0448,,,,public domain,first printed 1886
 IS-0449,is,Straumur tímans stöðvast eigi,original,IS-0449,,,,public domain,first printed 1886
 IS-0450,is,"Upp, kristnir, bregðið blundi",original,IS-0450,,,,public domain,first printed 1886
 IS-0451,is,"Ó, vaknið, jarðar viltu lýðir",original,IS-0451,,,,public domain,first printed 1886
-IS-0452,is,"Æ, vissir þú, sem viðjar dregur synda",original,IS-0452,,,,public domain,first printed 1886
-IS-0453,is,"Kom, bjarta, reikning haltu nú",original,IS-0453,,,,public domain,first printed 1886
+IS-0452,is,"Æ, vissir þú, sem viðjar dregur synda",translation,DA-0552,,,,public domain,first printed 1886
+IS-0453,is,"Kom, bjarta, reikning haltu nú",translation,DA-0371,,,,public domain,first printed 1886
 IS-0454,is,"Kom til Jesú, sjúka sál",original,IS-0454,,,,public domain,first printed 1886
 IS-0455,is,Hve fögur mannleg myndin var,original,IS-0455,,,,public domain,first printed 1886
 IS-0456,is,"Herra, blygðast hlýt eg",original,IS-0456,,,,public domain,first printed 1886
@@ -19086,7 +19092,7 @@ IS-0457,is,Hvað huggað fær mitt hjarta,original,IS-0457,,,,public domain,firs
 IS-0458,is,"Ó minn guð, eg illa breytti",original,IS-0458,,,,public domain,first printed 1886
 IS-0459,is,"Á þér, ó Jesú Kristur kær",translation,DE-00299,7292a 7292b 7293 7294 7296,7295,,public domain,first printed 1886
 IS-0460,is,"Alt eg, Jesú, illa gerði",original,IS-0460,,,,public domain,first printed 1886
-IS-0461,is,"Hjartkæri Jesú, af hjarta eg þrái",original,IS-0461,,,,public domain,first printed 1886
+IS-0461,is,"Hjartkæri Jesú, af hjarta eg þrái",translation,DE-03055,6990 6991 6992,,,public domain,first printed 1886
 IS-0462,is,"Ó herra guð, í hæð til þín",original,IS-0462,,,,public domain,first printed 1886
 IS-0463,is,"Eg hlýt, minn guð, að gráta",original,IS-0463,,,,public domain,first printed 1886
 IS-0464,is,"Til þin, ó Jesú minn, lát þú mig langa",original,IS-0464,,,,public domain,first printed 1886
@@ -19111,13 +19117,13 @@ IS-0482,is,Til himins upp eg augum lit,original,IS-0482,,,,public domain,first p
 IS-0483,is,Hvernig voga má eg mæta,original,IS-0483,,,,public domain,first printed 1886
 IS-0484,is,Sáð hef eg niður synda rót,original,IS-0484,,,,public domain,first printed 1886
 IS-0485,is,Mig hefur ljúfur lausnarinn,original,IS-0485,,,,public domain,first printed 1886
-IS-0486,is,Vor hvítasunnuhátíð fer,original,IS-0486,,,,public domain,first printed 1886
+IS-0486,is,Vor hvítasunnuhátíð fer,translation,DA-0442,,,,public domain,first printed 1886
 IS-0487,is,"Kom þú, sál kristin, hér",original,IS-0487,,,,public domain,first printed 1886
 IS-0488,is,"Ó faðir, faðir kæri",original,IS-0488,,,,public domain,first printed 1886
 IS-0489,is,"Sæll er maður sá, er eigi",original,IS-0489,,,,public domain,first printed 1886
 IS-0490,is,Hve sælt bvert hús,translation,DE-07118,,,,public domain,first printed 1886
 IS-0491,is,"Gef þú, maður, guði þinum",original,IS-0491,,,,public domain,first printed 1886
-IS-0492,is,"Ó mikli, mildi guð",original,IS-0492,,,,public domain,first printed 1886
+IS-0492,is,"Ó mikli, mildi guð",translation,DE-04162,5144 5147 5148 5150 5151 5206c,5145 5146 5149 5168b 5206b,,public domain,first printed 1886
 IS-0493,is,"Þinn góður andi, guð, mig leiði",original,IS-0493,,,,public domain,first printed 1886
 IS-0494,is,Minn guð á rétta lífsins leið,original,IS-0494,,,,public domain,first printed 1886
 IS-0495,is,"Æ, leið mig, Jesú, lífs um daga",original,IS-0495,,,,public domain,first printed 1886
@@ -19133,9 +19139,9 @@ IS-0504,is,"Skapari' alls, er skepna heitir",original,IS-0504,,,,public domain,f
 IS-0505,is,"Guðs föður geisli"" og kraftur",original,IS-0505,,,,public domain,first printed 1886
 IS-0506,is,Ráðvanda þanka' og hjartað hreint,original,IS-0506,,,,public domain,first printed 1886
 IS-0507,is,Eg geng í hættu hvar eg fer,translation,DA-0676,,,,public domain,first printed 1886
-IS-0508,is,"Jesúm hafðu' í huga"" og minni",original,IS-0508,,,,public domain,first printed 1886
+IS-0508,is,Jesúm hafðu í hug og minni,original,IS-0508,,,,public domain,first printed 1886
 IS-0509,is,"Ó herra Jesú, hjálpa mér",original,IS-0509,,,,public domain,first printed 1886
-IS-0510,is,Vertu trúr í þrautum þínum,original,IS-0510,,,,public domain,first printed 1886
+IS-0510,is,Vertu trúr í þrautum þínum,translation,DE-06203,,,,public domain,first printed 1886
 IS-0511,is,Svo sem Jesús sjálfur gerði,original,IS-0511,,,,public domain,first printed 1886
 IS-0512,is,"Styrk oss, Jesú, styrk oss veika",original,IS-0512,,,,public domain,first printed 1886
 IS-0513,is,Burt með heimsins ónýtt yndi,original,IS-0513,,,,public domain,first printed 1886
@@ -19174,7 +19180,7 @@ IS-0545,is,"Þú, guð, ert minn, eg á þig að",original,IS-0545,,,,public dom
 IS-0546,is,Eg er guðs og gað er minn,original,IS-0546,,,,public domain,first printed 1886
 IS-0547,is,Þá særð og hreld er sála mín,original,IS-0547,,,,public domain,first printed 1886
 IS-0548,is,Þetta líf ér þraút og mæða,original,IS-0548,,,,public domain,first printed 1886
-IS-0549,is,Hve gott í Jesú ástarörmum,original,IS-0549,,,,public domain,first printed 1886
+IS-0549,is,Hve gott í Jesú ástarörmum,translation,DE-07197,,,,public domain,first printed 1886
 IS-0550,is,Í helgum skrúða himnum á,original,IS-0550,,,,public domain,first printed 1886
 IS-0551,is,Þegar aðstoð alla brestur,original,IS-0551,,,,public domain,first printed 1886
 IS-0552,is,"Hér er útlegð, harmur, kvíði",original,IS-0552,,,,public domain,first printed 1886
@@ -19189,7 +19195,7 @@ IS-0560,is,"Ó herra guð, lát hjá oss mætast",original,IS-0560,,,,public dom
 IS-0561,is,"Þitt orð er, guð, vort erfðafé",translation,DA-0945,,,,public domain,first printed 1886
 IS-0562,is,Þín lífsins orð á lífsins veg,original,IS-0562,,,,public domain,first printed 1886
 IS-0563,is,Vor guð oss sjálfur biðja bauð,original,IS-0563,,,,public domain,first printed 1886
-IS-0564,is,Biðjið — og þá öðlist þér,original,IS-0564,,,,public domain,first printed 1886
+IS-0564,is,Biðjið — og þá öðlist þér,translation,DA-1033,,,,public domain,first printed 1886
 IS-0565,is,Ef fund þú girnist frelsarans,original,IS-0565,,,,public domain,first printed 1886
 IS-0566,is,Hver býður oss að biðja?,original,IS-0566,,,,public domain,first printed 1886
 IS-0567,is,"Sú bezta dögg, sem drottinn",original,IS-0567,,,,public domain,first printed 1886
@@ -19293,14 +19299,14 @@ IS-0664,is,Eg af mínum klæðist klæðum,original,IS-0664,,,,public domain,fir
 IS-0665,is,"Guð, í náðarnafni þínu",original,IS-0665,,,,public domain,first printed 1886
 IS-0666,is,Guð miskunnsami' og mildi. G. Sa?,original,IS-0666,,,,public domain,first printed 1886
 IS-0667,is,Þreyttur legst eg nú til náða,original,IS-0667,,,,public domain,first printed 1886
-IS-0668,is,Nú legg eg augun aftur,original,IS-0668,,,,public domain,first printed 1886
+IS-0668,is,Nú legg eg augun aftur,translation,DA-1141,,,,public domain,first printed 1886
 IS-0669,is,"Hver dagur, vika, ár og öld",original,IS-0669,,,,public domain,first printed 1886
 IS-0670,is,"Ó minn guð, hve yndislegir",original,IS-0670,,,,public domain,first printed 1886
-IS-0671,is,Sunnudags er ljós tók lýsa,original,IS-0671,,,,public domain,first printed 1886
+IS-0671,is,Sunnudags er ljós tók lýsa,translation,DA-0949,,,,public domain,first printed 1886
 IS-0672,is,Í helgan stað eg hingað kem,original,IS-0672,,,,public domain,first printed 1886
 IS-0673,is,"Ó guð, fyrir augsjón þína",original,IS-0673,,,,public domain,first printed 1886
 IS-0674,is,Í drottins helgidómi,original,IS-0674,,,,public domain,first printed 1886
-IS-0675,is,"Sjá, ó Jesú, saman vér",original,IS-0675,,,,public domain,first printed 1886
+IS-0675,is,"Sjá, ó Jesú, saman vér",translation,DE-03443,3498b 3499 3500 3501 3502,3498a,,public domain,first printed 1886
 IS-0676,is,"Inndælan, blíðan",original,IS-0676,,,,public domain,first printed 1886
 IS-0677,is,"Í þínum, herra, belgidóm",original,IS-0677,,,,public domain,first printed 1886
 IS-0678,is,Í kirkju þína kenn þú mér,original,IS-0678,,,,public domain,first printed 1886
@@ -19334,8 +19340,8 @@ IS-0705,is,En með því út var leiddur,original,IS-0705,,,,public domain,first
 IS-0706,is,"Þér ástvinir, eyðið nú hörmum",original,IS-0706,,,,public domain,first printed 1886
 IS-0707,is,Til jarðar hniga hlýtur,original,IS-0707,,,,public domain,first printed 1886
 IS-0708,is,"Ætíð, þá sér þú sálað hold",original,IS-0708,,,,public domain,first printed 1886
-IS-0709,is,Sem bliknar fagurt blóm á engi,original,IS-0709,,,,public domain,first printed 1886
-IS-0710,is,Nú felum vér í myrkri mold,original,IS-0710,,,,public domain,first printed 1886
+IS-0709,is,Sem bliknar fagurt blóm á engi,translation,DA-1023,,,,public domain,first printed 1886
+IS-0710,is,Nú felum vér í myrkri mold,translation,DE-03996,340b 340c 351 352,340a,,public domain,first printed 1886
 IS-0711,is,Sofðu vært hinn síðsta blund,original,IS-0711,,,,public domain,first printed 1886
 IS-0712,is,Í dauðans faðm nú fallið er,original,IS-0712,,,,public domain,first printed 1886
 IS-0713,is,"Sæll ert þú, er saklaus réðir",original,IS-0713,,,,public domain,first printed 1886
@@ -20078,7 +20084,7 @@ NO-0091,no,Igjennem Tidens Plager,translation,DE-01300,,,5385a,public domain,pri
 NO-0096,no,Jeg gaar til fjerne Lande,translation,DE-02893,,,2293b,public domain,printed in Landstad 1869 (1869)
 NO-0097,no,Jeg har min Sag til Gud hjemstilit,translation,DE-02664,1679,,,public domain,printed in Pontoppidan 1740 (1740)
 NO-0099,no,"Jeg raaber, Herre Jesu Krist",translation,DE-02725,7400,,,public domain,printed in Landstad 1869 (1869)
-NO-0102,no,Jesu giv Seier! Livs-Fyrste og Kilde!,translation,DE-03052,3953a 3953b 3954 3955 3956 3957 3958 3959,,3950,public domain,printed in Pontoppidan 1740 (1740)
+NO-0102,no,Jesu giv Seier! Livs-Fyrste og Kilde!,translation,DE-03052,3953a 3953b 3954 3955 3956 3957 3958 3959,,3949a 3950,public domain,printed in Pontoppidan 1740 (1740)
 NO-0103,no,"Jesu, kom dog selv til mig",translation,DE-03064,1187 1188 1189 1190 1191 1192 1193 1194 1195 1196 1197 1198,,1174,public domain,printed in Pontoppidan 1740 (1740)
 NO-0104,no,"Jesu, Livets rige Kilde",translation,DE-03041,,,6773,public domain,printed in Landstad 1869 (1869)
 NO-0106,nn,"Jesus, dine djupe vunder",translation,DE-03018,6571 6572 6573 6574 6575a 6575b 6576 6577 6578,6652,,public domain,printed in MBLK1897 (1897)
@@ -20090,7 +20096,7 @@ NO-0117,no,"Kom, Brødre, lad os haste",translation,DE-07884,,,,public domain,pr
 NO-0119,no,"Kom, du Folke-Frelser sand",translation,DE-03990,1174 1175,,,public domain,printed in Landstad 1869 (1869)
 NO-0121,nn,"Kom, heilag Ande, til oss ned!",translation,DE-04228,8371,,,public domain,printed in MBLK1897 (1897)
 NO-0122,no,Kom Helligaand med Skaber-Magt,translation,DE-03240,294,295,,public domain,printed in Landstad 1869 (1869)
-NO-0123,no,"Kom, Hellige Aand, Herre Gud!",translation,DE-03252,7445a,,,public domain,printed in Landstad 1869 (1869)
+NO-0123,no,"Kom, Hellige Aand, Herre Gud!",translation,DE-03252,7445a,,8593,public domain,printed in Landstad 1869 (1869)
 NO-0124,no,"Kom hid, og hør de ti Bud-Ord",translation,DE-01163,1951,,350a,public domain,printed in Landstad 1869 (1869)
 NO-0125,no,Kom hid til mig enhver især,translation,DE-03295,2496c,,,public domain,printed in Landstad 1869 (1869)
 NO-0126,no,"Kom, Menneske, at skue mig!",translation,DE-04628,6336,,4437,public domain,printed in Landstad 1869 (1869)
@@ -20201,7 +20207,7 @@ NO-0285,no,Med fred og glede lar du nå,translation,DE-03827,3986 3987 3988 3989
 NO-0286,no,Midt i livet finnes vi,translation,DE-03843,8502,,,public domain,all credited persons died by 1880
 NO-0287,no,"Nå ber vi Gud, Den Hellig Ånd",translation,DE-03927,2029a 2029b,2029c 2029d,,not known,
 NO-0288,no,"Nå fryd deg, kristne menighet",translation,DE-03941,4427 4428 4429a,4429b,,not known,
-NO-0289,no,Oppstandelsen og livet visst,original,NO-0289,,,,public domain,all credited persons died by 1880
+NO-0289,no,Oppstandelsen og livet visst,translation,DE-00627,6,,,public domain,all credited persons died by 1880
 NO-0290,no,Vår Herre Krist i dødens band,translation,DE-00631,7012a 7012b,,,not known,
 NO-0291,no,"Jerusalem, du Herrens høge stad",translation,DE-02998,6141 6142 6143,,,not known,
 NO-0292,no,"Lovsyng vår Herre, den mektige kongen med ære",translation,DE-03462,1912c,,,not known,
@@ -20422,7 +20428,7 @@ NO-0506,no,Jeg ligger her i Vaande,original,NO-0506,,,,public domain,printed in 
 NO-0507,no,Bedre kan jeg ikke fare,original,NO-0507,,,,public domain,printed in Landstad 1869 (1869)
 NO-0508,da,"O gode Gud, vi takke dig",original,NO-0508,,,,not known,
 NO-0509,da,Nu Blomstertiden kommer,translation,SV-0358,,,,public domain,printed in Landstad 1869 (1869)
-NO-0510,da,"Du, Herre, gav mig mine Kaar",original,NO-0510,,,,not known,
+NO-0510,da,"Du, Herre, gav mig mine Kaar",translation,SV-0987,,,,not known,
 NO-0511,da,"Jesus, naadig dig forbarme",translation,SV-0203,,,,not known,
 NO-0512,da,Min Sjæl er frelst fra Synd og Død,original,NO-0512,,,,not known,
 NO-0513,da,"Han, som med et Kys fremtraadte",original,NO-0513,,,,not known,
@@ -20503,7 +20509,7 @@ PL-0061,pl,"Noc to jest, w której zajaśniała",translation,DE-01160,2832,,,pub
 PL-0062,pl,Tak Pan Bóg świat umiłował,translation,DE-00353,228 5920,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0063,pl,Tenci dzień od Boga dany,translation,DE-01157,689 690,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0064,pl,Tenci to dzień wesołości,translation,DE-01158,2390 2391 2392 2393 2394,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
-PL-0065,pl,Toć prawdziwy czas radości,original,PL-0065,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
+PL-0065,pl,Toć prawdziwy czas radości,translation,DE-08084,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0066,pl,Z nieba idę wysokiego,translation,DE-05167,344a 344b 346,297d 344c 344d,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0067,pl,"Chryste, Synu kochany Ojca niebieskiego",translation,DE-02148,4297a,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0068,pl,"Jezu, tyś jest pobożności najdoskonalszym",original,PL-0068,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
@@ -20588,7 +20594,7 @@ PL-0146,pl,Boga chcę mieć w pamięci,translation,DE-07294,,,,public domain,"pr
 PL-0147,pl,Choćby wszyscy odpadli,translation,DE-07416,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0148,pl,Jak pięknie świeci jutrzenka,translation,DE-05610,8359,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0149,pl,"Jezu, ma radości",translation,DE-03083,8032 8033 8034 8035 8036 8037 8038 8039 8040,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
-PL-0150,pl,"Kogóżbym, Boże",original,PL-0150,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
+PL-0150,pl,"Kogóżbym, Boże",translation,DE-06215,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0151,pl,"Miłości, coś mię stworzyła Na obraz bóstwa twego",translation,DE-03411,3667 3668 3669,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0152,pl,Nie mówcie mi o skarbach,translation,DE-00183,2800 2801 2802 2803 2804 2805 2806,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0153,pl,Pójdźcie do mnie wszyscy,original,PL-0153,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
@@ -20611,7 +20617,7 @@ PL-0169,pl,Ma dusza się nie puści,translation,DE-05185,5264b 5265 5266a 5266b,
 PL-0170,pl,"Mój Boże, jak ty chcesz",translation,DE-03671,5197,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0171,pl,Na dół Chrystus idzie,translation,DE-07843,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0172,pl,Porucz Bogu swe drogi,translation,DE-00541,5459 5460 5461 5462 5463 5464 5465 5466 5467 5468 5469,5393 5522,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
-PL-0173,pl,Ufaj! światem Bóg kieruje,original,PL-0173,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
+PL-0173,pl,Ufaj! światem Bóg kieruje,translation,DE-08086,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0174,pl,"Ach strzeż, Panie!",original,PL-0174,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0175,pl,"Bądź gotowy, duchu mój!",translation,DE-03545,6277 6278,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0176,pl,Bez przestanku,translation,DE-04521,1238,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
@@ -20638,13 +20644,13 @@ PL-0196,pl,"Nie ofiary, nie dary",translation,DE-08080,,,,public domain,"printed
 PL-0197,pl,O ty istotna miłości,translation,DE-00006,7935,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0198,pl,"Pomóż mi, Jezu",translation,DE-02462,1030,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0199,pl,"Spraw to, abym stał się",original,PL-0199,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
-PL-0200,pl,Szukaszli przyprawić O cześć bliźniego,original,PL-0200,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
+PL-0200,pl,Szukaszli przyprawić O cześć bliźniego,translation,DE-08087,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0201,pl,"Wszystkim, co nie odpuszczają",translation,DE-08075,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0202,pl,"Co mój Bóg chce, niech się stanie",translation,DE-05313,7568 7569 7570,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0203,pl,Czemu się duszo trwożysz A na Pana nie włożysz Brzemienia twojego?,translation,DE-05305,2318 2319 2320 2321,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0204,pl,"Czemuż się tak, serce moje, dręczysz",translation,DE-05242,1689a 1689c 1690 1691,1689b 1689d,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0205,pl,Dla czego się tak smucisz,translation,DE-05344,5334a 5334b 5335,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
-PL-0206,pl,"Duszo moja, niech Bóg rządzi",original,PL-0206,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
+PL-0206,pl,"Duszo moja, niech Bóg rządzi",translation,DE-08085,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0207,pl,Gdyśmy w największej przykrości,translation,DE-05236,393 394 395,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0208,pl,"Im większy krzyż, tem bliższe niebo",translation,DE-02990,2868,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0209,pl,Kto tak na Bogu swym spolega,translation,DE-05491,2778 2779 2780 2781 2782 2783 2784 2785 2786 2787 2788 2789 2790 2791 2792 2793 2794 2795 2796a 2796b 2797 2798 2799,2886,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
@@ -20665,7 +20671,7 @@ PL-0223,pl,jak pięknie jest,translation,DE-05612,8368 8369,,,public domain,"pri
 PL-0224,pl,Pilnie rodzice słuchajcie,translation,DE-02518,432 433,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0225,pl,"Boże, racz mnie /strzedz łaskawie I ro",translation,DE-07157,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0226,pl,Ten dom przez nas wystawiony Z twej,original,PL-0226,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
-PL-0227,pl,Nie odrzuć mię w starości,original,PL-0227,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
+PL-0227,pl,Nie odrzuć mię w starości,translation,DE-08088,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0228,pl,"Panie, dni życia mego",original,PL-0228,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0229,pl,Idź wesół w Bożem imieniu,translation,DE-07393,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0230,pl,Panie! ty życia mego,translation,DE-02171,2330 2331 2332,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
@@ -20759,7 +20765,7 @@ PL-0317,pl,Dziś jeszcze żyję,translation,DE-08078,,,,public domain,"printed i
 PL-0318,pl,"Idźcie, by grób kopać mój",translation,DE-07103,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0319,pl,Nie będziem cię trzymali,original,PL-0319,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 PL-0320,pl,Zbawiciel nasz umęczony Pokój nam dał upragniony,original,PL-0320,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
-PL-0321,pl,Z grobu powstał zbawca mój,original,PL-0321,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
+PL-0321,pl,Z grobu powstał zbawca mój,translation,DE-08089,,,,public domain,"printed in Heczko Kancjonał (Cieszyn, 16th ed. [1914?]) (1914)"
 SK-0001,sk,"Ach, môj Bože, ja som zblúdil,",translation,CS-0001,,,,not known,
 SK-0002,sk,"Ach Bože, zhliadni z výsosti",translation,DE-00063,4431 4432a,,,not known,
 SK-0003,sk,"Ach, Bože, vyslyš moje vzdychy, lkanie,",translation,DE-00043,1830 1831a 1831b 1832 1833 1834,,,not known,

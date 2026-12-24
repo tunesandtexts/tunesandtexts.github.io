@@ -560,10 +560,57 @@ _owny = collections.defaultdict(list)
 for l in links:
     if l[2] == 'own' and l[1] in _tyear and (l[5] == 1 or (l[5] == '' and _key(_tune_head[l[1]].strip('[] '))[:4] == _key(texts[l[0]][2])[:4])):
         _owny[l[0]].append(_tyear[l[1]])
+# 2026-12-24: the year of the Nordic and other translations: 'Year (2026-12-09)' ("written" and "first published" are the year itself, the rest is
+# the latest it can be, "by 1740"), or the oldest dated hymnal here that has the text, whichever is earlier. Only years up to 1930.
+def _hint(v):
+    return int(v) if re.fullmatch(r'1[4-9]\d\d', str(v or '')) else None
+_hyy = {h['code']: _hint(h['year']) for h in hymnals}
+_print = {}
+for a in appear:
+    y = _hyy.get(a[1])
+    if y and y <= 1930 and y < _print.get(a[0], 9999): _print[a[0]] = y
+# A year before the writer could write (born + 12) belongs to an older hymn with the same first line, or to the text the writer revised: left out.
+def _young(tid):
+    b = [_hint(p.get('born')) for p in _persons.get(tid, [])]
+    return min(b) + 12 if b and all(b) else 0
+_ownyear = set()
+_nyr = collections.Counter()
+for f in ('scandinavian_texts.csv', 'other_language_texts.csv'):
+    for r in rd(f):
+        t = texts.get(r['Text ID'])
+        if not t: continue
+        k = clean(r.get('Year kind (2026-12-09)')); m = re.search(r'\b1[4-9]\d\d\b', clean(r.get('Year (2026-12-09)')))
+        y = int(m.group()) if m and not k.startswith('mentioned') else None
+        c = [(_hint(t[8]), 0 if _hint(t[8]) and 'yb' not in t[7] and t[1] == 'is' else 1)] if _hint(t[8]) else []
+        if y: c.append((y, 0 if k in ('written', 'first published') else 1))
+        for col, cy in (('Thomissøn 1569 (2026-12-10)', 1569), ('Jespersen 1573 (2026-12-10)', 1573), ('Vanha virsikirja 1701 no.', 1701), ('Koralpsalmboken 1697, scan page (link, 2026-12-16)', 1697)):
+            v = clean(r.get(col))
+            if v and not re.search(r'check|\bnot\b|\?', v): c.append((cy, 1))
+        if t[0] in _print: c.append((_print[t[0]], 1))
+        c = [x for x in c if _young(t[0]) <= x[0] <= 1930]
+        if c:
+            y, by = min(c); t[8] = str(y); t[7] = [f for f in t[7] if f != 'yb'] + (['yb'] if by else []); _nyr[t[1], 'by' if by else 'year'] += 1
+            _ownyear.add(t[0])
+        else: t[8] = ''; t[7] = [f for f in t[7] if f != 'yb']
+print('years of the Nordic and other texts:', dict(_nyr))
+# An original is at least as old as its translations ('check' links left out); also over several steps (German -> Danish -> Norwegian).
 _kids = collections.defaultdict(list)
+def _bound(tid, seen=()):
+    t = texts[tid]; y = [_hint(t[8]) or _print.get(tid) or 9999] if tid[:2] != 'DE' else [9999]
+    if tid not in seen: y += [_bound(k, seen + (tid,)) for k in _ch.get(tid, [])]
+    return min(y)
+_ch = collections.defaultdict(list)
 for t in texts.values():
-    if t[5] and not t[6] and re.fullmatch(r'1[4-9]\d\d', str(t[8] or '')):
-        _kids[t[5]].append(int(t[8]))
+    if t[5] and t[6] != 'c' and not any(str(f).startswith(('dup:', 'nd')) for f in t[7]): _ch[t[5]].append(t[0])
+for tid, ks in _ch.items():
+    ys = [y for y in (_bound(k) for k in ks) if y <= (1900 if tid[:2] == 'DE' else 1930)]
+    if ys: _kids[tid] = ys
+_late = []
+for tid, ys in _kids.items():   # originals and in-between texts that are not German
+    t = texts[tid]; y = _hint(t[8])
+    if tid[:2] in ('DE', 'EN'): continue
+    if y and 'yb' not in t[7] and y > min(ys): _late.append((tid, y, min(ys)))
+    elif not y or y > min(ys): t[8] = str(min(ys)); t[7] = [f for f in t[7] if f != 'yb'] + ['yb']
 _yk = collections.Counter(); _dbasis = {}
 _zahn_ids = set()
 for r in rd('zahn_texts.csv'):
@@ -583,13 +630,30 @@ for r in rd('zahn_texts.csv'):
     if ys: c.append((min(ys), 'melody printed with it'))
     if sure and died and all(died): c.append((max(died), "writer's death"))
     sch = clean(r.get('Schrader 1731 (2026-12-22)'))
-    if sch and 'check' not in sch.lower(): c.append((1731, 'Schrader 1731'))
+    if sch and 'check' not in sch.lower() and 1731 >= _young(tid): c.append((1731, 'Schrader 1731'))
     pb = num(r.get('Printed in a dated book by (year, 2026-12-23)'))
     if pb and not (sure and born and all(born) and pb < min(born) + 12): c.append((pb, 'dated book named by Zahn or Fischer'))
     if _kids.get(tid): c.append((min(_kids[tid]), 'first dated translation'))
     y = min(c) if c else ('', 'none')
     t[8] = str(y[0]); _yk[y[1]] += 1; _dbasis[tid] = y[1]
     if c: t[7] = [f for f in t[7] if f != 'yb'] + ['yb']
+# 2026-12-24: the same for the German texts added by the project: the writer's death and the first dated translation, where that is earlier
+for r in rd('de_texts_added.csv'):
+    tid = r['Text ID']; t = texts.get(tid)
+    if not t: continue
+    y = _hint(t[8]); c = []
+    if y and y < _young(tid) and tid != 'DE-06861':   # DE-06861: the elder Johann Olearius (1546-1623), whose dates the author list does not have
+        m = re.search(r'(?<![–-])\b1[5-9]\d\d\b(?!\s*[–-])', t[3]); y = int(m.group()) if m and int(m.group()) >= _young(tid) else None
+        t[8] = str(y or ''); t[7] = [f for f in t[7] if f != 'yb']; _yk['added: year of an older hymn left out'] += 1
+    if y and 'yb' not in t[7]:
+        if _kids.get(tid) and min(_kids[tid]) < y: _late.append((tid, y, min(_kids[tid])))
+        continue
+    ps = _persons.get(tid, []); died = [_hint(p.get('died')) for p in ps]
+    if ps and all(died) and tid not in ('DE-05933',) and not re.search(r'\?|\b(anon|nach|after|asc|attr|alt|altered|bearb)', t[3], re.I): c.append((max(died), "writer's death"))
+    if _kids.get(tid): c.append((min(_kids[tid]), 'first dated translation'))
+    if c and (not y or min(c)[0] < y):
+        t[8] = str(min(c)[0]); t[7] = [f for f in t[7] if f != 'yb'] + ['yb']; _yk['added: ' + min(c)[1]] += 1; _dbasis[tid] = min(c)[1]
+print('translation older than the year given for its original:', _late)
 print('years of the German texts:', dict(_yk))
 if os.environ.get('YEAR_BASIS'): json.dump(_dbasis, open(os.environ['YEAR_BASIS'], 'w'))  # which evidence each year rests on
 _copyright = {}
@@ -628,6 +692,9 @@ for tid, t in texts.items():
     if code == 'pd' and '©' in cpr:
         why += '; hymnary.org gives a copyright notice for a later version: ' + cpr[:100]
     t[10:] = [code, why]
+# 2026-12-24: English texts: the oldest dated book here that has them (up to 1930), after the guidance so that it stays as it was
+for t in texts.values():
+    if t[1] == 'en' and not t[8] and t[0] in _print and _print[t[0]] >= _young(t[0]): t[8] = str(_print[t[0]]); t[7] = t[7] + ['yb']
 _pdc = collections.Counter(t[10] for t in texts.values())
 print('public domain guidance:', dict(_pdc))
 

@@ -1,10 +1,11 @@
 # Tunes and Texts: Lutheran Hymns in German, Scandinavian and English
 
-Release 0.9, provisional and under review: built 2026-12-24 from the working database DATA v258, Zahn master v20 and Zahn texts and links v30. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
+Release 0.9, provisional and under review: built 2026-12-24 from the working database DATA v261, Zahn master v20 and Zahn texts and links v30. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
 
 Compiled by John Hutchins.
 
 ## Recent changes
+- **2026-12-24 (DATA v261), years on the pages, Polish and Icelandic originals:** nearly every Danish, Norwegian, Swedish, Finnish, Icelandic, Polish, Lithuanian and Greenlandic text now shows a year: the year it was written or first printed where a source gives it, otherwise the latest it can be (*by 1740*), from the oldest dated hymnal here. About half of the English texts have one too. German texts are now also dated by their oldest translation, and the German texts added by the project by their writer's death. This check found three translations older than the German text named as their original; they are unlinked (DA-0195, SV-0565, SV-0791). Four others now point to the older hymn instead of a later one with the same beginning. Ten more Polish hymns have their German original, and 23 more Icelandic ones (after Brorson, Kingo, Grundtvig, Wexels, Landstad, Luther, Addison, Milman and others), all *probable*.
 - **2026-12-24 (DATA v258, Zahn texts v30), Nordic tune names, Icelandic originals, dates:** 584 more places where a Nordic hymnal names a melody now say which melody it is, and 32 half-solved ones are complete. In *Den Danske Salmebog* 2002 the melody credit (composer or book, and year) was compared with Zahn; in the older books the name was compared with the tune books already read. Most are marked *probable*. The originals of 33 Icelandic hymns of 1886 are named, 13 Danish, 10 German, 5 Latin and 5 English, by comparing the first stanzas. 48 German-register texts have a latest year, 20 of them French psalms (by 1562).
 - **2026-12-24, Störl, Hiller, Stötzel:** 62 melodies that Zahn cites from Störl's Württemberg chorale book of 1710 open in the printing of 1721, which has the same hymn numbers; the links say that they go to a later edition. 12 more open in the appendix of 1797 to Hiller's chorale book and 7 in Stötzel's edition of Störl, 1744.
 - **2026-12-24, Winterfeld's old tunes:** 124 more melodies open in a later edition, the music at the back of the three volumes of Winterfeld's *Der evangelische Kirchengesang* (1843, 1845, 1847). For 56 of them no scan of the original print was found, among them tunes by Landgrave Moritz of Hessen, Burck, Eccard, Altenburg and Crüger; for the others a scan of the original is linked, but the page is not known yet. The links say that they go to a later edition. 32 more melodies open at the very page of Mejer 1692 (13) and Kühnau 1786 and 1790 (19).
@@ -139,7 +140,7 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/core/en_texts.csv` | 7,388 | EN Texts |
 | `data/core/en_tune_links.csv` | 4,083 | EN-Tune links |
 | `data/core/scandinavian_texts.csv` | 3,205 | Scandinavian texts |
-| `data/core/scandinavian_tune_links.csv` | 1,801 | Scandinavian–Tune links |
+| `data/core/scandinavian_tune_links.csv` | 1,802 | Scandinavian–Tune links |
 | `data/core/scandinavian_english_links.csv` | 277 | Scandinavian–English links |
 | `data/core/de_texts_added.csv` | 2,173 | New DE texts |
 | `data/core/becker_psalter_schuetz.csv` | 159 | Becker Psalter (Schütz) |
@@ -147,7 +148,7 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/core/hymnal_appearances.csv` | 7,906 | Hymnal appearances |
 | `data/core/scandinavian_appearances.csv` | 3,829 | Scandinavian appearances |
 | `data/core/other_language_texts.csv` | 3,225 | Other-language texts |
-| `data/core/other_language_tune_links.csv` | 1,075 | Other-language–Tune links |
+| `data/core/other_language_tune_links.csv` | 1,088 | Other-language–Tune links |
 | `data/core/other_language_appearances.csv` | 2,107 | Other-language appearances |
 | `data/core/tune_names_to_zahn.csv` | 1,783 | Tune names → Zahn |
 | `data/core/tune_evidence.csv` | 531 | Tune evidence |
@@ -225,7 +226,7 @@ Evidence tags for links taken from Julian: **PR** printed page (certain), **SC/J
 - **QC #2** (2026-11-14 to 11-19): seeded random samples in 16 batches, one per way the data were made. A batch passed at no more than 1 serious error in 60 or more rows; every error found was fixed and looked for wherever else it could occur.
 - **QC #3** (2026-11-20): an automated check of every row, a full read of the latest changes, and a 500-row random sample with 1 serious error, so the serious-error rate is at most about 1 % at 95 % confidence. That error and 25 mislabelled rows found by the sweep were fixed.
 - **Last additions** (DATA v89): Finnish melodies re-read from the hymnal's printed music and Czech links checked against the Evangelický zpěvník 2021; 2 serious errors found and fixed in DATA v90.
-- **Since 2026-12-08** (DATA v99–v258): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
+- **Since 2026-12-08** (DATA v99–v261): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
 
 ## Method
 Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed many of the open questions; the rest are marked probable or check (columns "Owner's decision" / "Owner's review …"). Scans are linked, not copied.

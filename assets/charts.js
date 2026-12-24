@@ -28,7 +28,7 @@
 
   function usable(t) { return t && !window.TT.hasFlag(t, 'nd') && !window.TT.flagVal(t, 'dup:'); }
   function svgEl(w, h, label) {
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="' + window.TT.esc(label) + '">';
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="group" aria-label="' + window.TT.esc(label) + '">';
   }
 
   // ------------------------------------------------------------------ page
@@ -109,7 +109,7 @@
       var g = d3.sankey().nodeId(function (d) { return d.name; }).nodeWidth(12).nodePadding(16).nodeSort(null)
         .extent([[2, 8], [W - 150, H - 8]])({ nodes: names.map(function (n) { return { name: n }; }), links: links.map(function (e) { return { source: e[0], target: e[1], value: e[2] }; }) });
       var box = d3.select('#fl-svg'); box.selectAll('*').remove();
-      var svg = box.append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', '100%').attr('role', 'img')
+      var svg = box.append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', '100%').attr('role', 'group')
         .attr('aria-label', 'Flow of translated hymns between languages: ' + links.map(function (e) { return lname(e[0]) + ' to ' + lname(e[1]) + ' ' + e[2]; }).join('; '));
       svg.append('g').attr('fill', 'none').selectAll('path').data(g.links).join('path')
         .attr('d', d3.sankeyLinkHorizontal()).style('stroke', function (d) { return lcol(d.source.name); }).attr('stroke-opacity', 0.38)
@@ -193,7 +193,7 @@
       var xe = d3.extent(G.nodes, function (d) { return d.x; }), ye = d3.extent(G.nodes, function (d) { return d.y; }), m = 34;
       var k = Math.min((W - 2 * m) / Math.max(1, xe[1] - xe[0]), (H - 2 * m) / Math.max(1, ye[1] - ye[0]));
       G.nodes.forEach(function (d) { d.x = W / 2 + (d.x - (xe[0] + xe[1]) / 2) * k; d.y = H / 2 + (d.y - (ye[0] + ye[1]) / 2) * k; });
-      var svg = box.append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', '100%').attr('role', 'img')
+      var svg = box.append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', '100%').attr('role', 'group')
         .attr('aria-label', 'Network of ' + G.nodes.length + ' authors and translators');
       var wmax = d3.max(G.links, function (l) { return l.w; });
       var lk = svg.append('g').selectAll('line').data(G.links).join('line').attr('class', 'nw-edge')
@@ -280,7 +280,7 @@
       var ext = { type: 'MultiPoint', coordinates: [[3.5, 45.2], [27, 59.8]] };
       proj.fitExtent([[6, 6], [W - 6, H - 6]], ext);
       var path = d3.geoPath(proj);
-      var svg = d3.select('#mp-svg').append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', '100%').attr('role', 'img')
+      var svg = d3.select('#mp-svg').append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', '100%').attr('role', 'group')
         .attr('aria-label', 'Map of central Europe with the towns where Zahn tunes were first printed');
       svg.append('defs').append('clipPath').attr('id', 'mp-clip').append('rect').attr('width', W).attr('height', H);
       var g = svg.append('g').attr('clip-path', 'url(#mp-clip)');
@@ -357,7 +357,7 @@
       var W = 760, H = 480;
       d3.treemap().size([W, H]).paddingInner(2).round(true)(root);
       var box = d3.select('#mt-svg'); box.selectAll('*').remove();
-      var svg = box.append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', '100%').attr('role', 'img').attr('aria-label', 'Treemap of the most common meters');
+      var svg = box.append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', '100%').attr('role', 'group').attr('aria-label', 'Treemap of the most common meters');
       var cell = svg.selectAll('a').data(root.leaves()).join('a')
         .attr('href', function (d) { return d.data.other ? '#tunes-meter' : '#meter-' + d.data.k.replace(/\./g, '-'); });
       cell.append('rect').attr('x', function (d) { return d.x0; }).attr('y', function (d) { return d.y0; }).attr('rx', 3)
@@ -404,7 +404,7 @@
   // one row of cells, one per hymnal in date order; strong = this text, pale = another text of its family
   function strip(cols, hit, opts) {
     var TT = window.TT, esc = TT.esc, cw = opts.cw || 16, ch = opts.ch || 16, gap = 2, mx = opts.axis ? 14 : 0, W = cols.length * (cw + gap) + 2 * mx, H = ch + (opts.axis ? 18 : 0);
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + (opts.fit ? '100%' : W) + '" ' + (opts.fit ? '' : 'height="' + H + '" ') + 'role="img" aria-label="' + esc(opts.label || 'Hymnals that print it') + '" class="strip">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + (opts.fit ? '100%' : W) + '" ' + (opts.fit ? '' : 'height="' + H + '" ') + 'role="group" aria-label="' + esc(opts.label || 'Hymnals that print it') + '" class="strip">';
     var lastLab = -999;
     cols.forEach(function (h, i) {
       var x = mx + i * (cw + gap), v = hit(h), tl = h.name + (v ? ' — ' + v.tip : ' — not in this book');
@@ -453,7 +453,7 @@
       }).join('') + '</ul></details>' +
       '<p class="muted small">Only books with 20 or more hymn families in the index (' + bs.length + ' of ' + B.list.length + '); the index holds a book\'s German-derived hymns, not all its contents. Books in different languages share families through translation.</p>';
     var n = bs.length, lw = 190, cs = Math.max(10, Math.floor((760 - lw - 4) / n)), W = lw + n * cs + 4, H = n * cs + 60;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Matrix of shared hymn families between ' + n + ' hymnals">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="group" aria-label="Matrix of shared hymn families between ' + n + ' hymnals">';
     bs.forEach(function (h, i) {
       s += '<text class="ch-lbl bk-lbl" x="' + (lw - 6) + '" y="' + (i * cs + cs / 2) + '" text-anchor="end" dominant-baseline="central">' + esc(short(h.code, 20)) + ' ' + h.year + '</text>';
       for (var j = 0; j < i; j++) {

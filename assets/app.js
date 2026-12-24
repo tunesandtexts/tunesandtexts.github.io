@@ -111,6 +111,26 @@
     m.innerHTML = '<div class="view">' + html + '</div>';
     return m.firstChild;
   }
+  // wide tables and charts scroll sideways: let the keyboard reach the ones that do
+  var SCROLLERS = '.tablewrap, .grid-wrap, .chart-frame, .strip';
+  function markScrollers() {
+    document.querySelectorAll(SCROLLERS).forEach(function (el) {
+      var on = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+      if (on && !el.hasAttribute('tabindex')) {
+        el.setAttribute('tabindex', '0'); el.setAttribute('data-scr', '1');
+        if (!el.getAttribute('role')) { el.setAttribute('role', 'group'); el.setAttribute('data-scr', '2'); }
+        if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', 'Scrolls sideways');
+      } else if (!on && el.hasAttribute('data-scr')) {
+        el.removeAttribute('tabindex');
+        if (el.getAttribute('data-scr') === '2') el.removeAttribute('role');
+        el.removeAttribute('data-scr');
+      }
+    });
+  }
+  var scrTimer;
+  function queueScrollers() { clearTimeout(scrTimer); scrTimer = setTimeout(markScrollers, 150); }
+  new MutationObserver(queueScrollers).observe($('#main'), { childList: true, subtree: true });
+  window.addEventListener('resize', queueScrollers);
   function setTitle(s) { document.title = s ? s + ' · Tunes and Texts' : 'Tunes and Texts'; }
 
   // ------------------------------------------------------------------ data loading
@@ -163,6 +183,7 @@
       S.hymnals.forEach(function (h) { S.hymBySlug[h.slug] = h; S.hymByCode[h.code] = h; });
       S.people.forEach(function (p) {
         S.pBySlug[p.slug] = p;
+        (p.was || []).forEach(function (w) { if (!S.pBySlug[w]) S.pBySlug[w] = p; });
         p.n = norm(p.name + ' ' + (p.variants || []).join(' '));
         p.t.forEach(function (id) { (S.pByText[id] = S.pByText[id] || []).push(p); });
       });
@@ -325,7 +346,7 @@
     var v = view(
       '<div class="home-grid"><div class="section">' +
       '<h1>Which tune goes with this text, where does it come from, and is there already a translation?</h1>' +
-      '<p class="lede">Search a first line in German, Danish, Norwegian, Swedish, English, Finnish, Icelandic, Czech or Slovak, an author or translator, a Zahn number or a text ID (EN-05224, de 295).</p>' +
+      '<p class="lede">Search a first line in German, Danish, Norwegian, Swedish, English, Finnish, Icelandic, Czech, Polish or another language of the index, an author or translator, a Zahn number or a text ID (EN-05224, de 295).</p>' +
       '<form class="searchbox" role="search" id="sform"><label for="q" class="skip">Search</label>' +
       '<input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="e.g. Nun danket alle Gott, Winkworth, 5142, Af Dybsens Nød"></form>' +
       '<p class="search-hint">Old spellings find modern ones, and the other way round: Hertz and Herz, giebt and gibt, Hvad and Vad. Accents are ignored.</p>' +
@@ -396,7 +417,7 @@
 
   function showExamples() {
     var ex = ['DE-04097', 'DE-00295', 'NO-0001', 'DA-0402', 'FI-0001'].filter(T);
-    $('#results').innerHTML = '<div class="section"><h3>Try one</h3><ul class="rows">' + ex.map(textRow).join('') + '</ul></div>';
+    $('#results').innerHTML = '<div class="section"><h2 class="h3">Try one</h2><ul class="rows">' + ex.map(textRow).join('') + '</ul></div>';
   }
 
   function textRow(id, via) {
@@ -647,10 +668,10 @@
     var lim = S.state.lim || 60;
     var h = '';
     if (r.people.length) {
-      h += '<div class="section"><h3>Authors, translators, composers <span class="count">' + r.people.length + '</span></h3><p>' +
+      h += '<div class="section"><h2 class="h3">Authors, translators, composers <span class="count">' + r.people.length + '</span></h2><p>' +
         r.people.slice(0, 12).map(function (p) { var P = S.pBySlug[p[1]]; return '<a href="#person-' + P.slug + '">' + esc(P.name) + '</a> <span class="muted">(' + p[2] + ')</span>'; }).join(' · ') + '</p></div>';
     }
-    h += '<div class="section"><h3>Texts <span class="count">' + fmt(r.texts.length) + (filtersOn(f) ? ' (filtered)' : '') + '</span></h3>';
+    h += '<div class="section"><h2 class="h3">Texts <span class="count">' + fmt(r.texts.length) + (filtersOn(f) ? ' (filtered)' : '') + '</span></h2>';
     if (r.texts.length) {
       var shown = r.texts.slice(0, lim), near = r.texts.length - r.exact;
       var ex = shown.filter(function (x) { return x[0] < 20; }), lo = shown.filter(function (x) { return x[0] >= 20; });
@@ -662,7 +683,7 @@
     h += '<div class="result-tools">' + (r.texts.length > lim ? '<button class="btn" id="more">Show ' + Math.min(200, r.texts.length - lim) + ' more</button>' : '') +
       (r.texts.length ? '<button class="btn" id="xlsx">Export ' + fmt(r.texts.length) + ' texts to Excel</button>' : '') +
       '<button class="btn" id="totop">↑ Back to top</button><span class="muted" id="xlsx-note" style="font-size:var(--t-sm)"></span></div></div>';
-    if (r.tunes.length) h += '<div class="section"><h3>Tunes <span class="count">' + fmt(r.tunes.length) + '</span></h3><ul class="rows">' +
+    if (r.tunes.length) h += '<div class="section"><h2 class="h3">Tunes <span class="count">' + fmt(r.tunes.length) + '</span></h2><ul class="rows">' +
       r.tunes.slice(0, 30).map(function (x) { return tuneRow(x[1]); }).join('') + '</ul>' +
       (r.tunes.length > 30 ? '<p class="muted">First 30 shown. Narrow the search, or <a href="#tunes-az">browse the tunes</a>.</p>' : '') + '</div>';
     box.innerHTML = h;
@@ -1231,7 +1252,7 @@
       '<li><span class="badge c">check</span> needs a look.</li><li><span class="badge x">rejected</span> a link once made and later disproved. Kept, with the reason, in scholar view only.</li></ul>' +
       '<p>Turn on <b>Scholar view</b> (top right) to see on every line the source, evidence tags (PR printed page; SC/JV Julian\'s scanned text; KN compiler\'s judgement) and the reasoning, and the full source record of each text and tune.</p>' +
       '<h2>Copyright status</h2><p>Each text carries a copyright label, worked out from dates; it is guidance, not legal advice. <b>Public domain</b>: printed in a book before 1931 (public domain in the United States), marked Public Domain on hymnary.org, or every credited author and translator died by 1930. <b>Likely public domain (life + 70)</b>: every credited person died 1931–1955 and no printing before 1931 was found; public domain where the term is life + 70 years, but check before using it in the United States. <b>Probably in copyright</b>: hymnary.org gives a copyright notice, or a credited person died in 1956 or later or is living. <b>Not known</b>: no print date or death date to go on. A revised wording can be in copyright even when the older version is free. Death dates come from the authority list (German National Library, GND). Melodies from Zahn (1889–1893) are all public domain; harmonizations in modern hymnals may not be.</p>' +
-      '<h2>Method</h2><p>Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed the open questions and decided them. Quality control: seeded random samples in 16 batches (QC #2), an automated check of every row and a 500-row random sample (QC #3: serious-error rate at most about 1 % at 95 % confidence), and a full read of the last additions.</p>' +
+      '<h2>Method</h2><p>Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed many of the open questions; the rest are marked probable or check. Quality control: seeded random samples in 16 batches (QC #2), an automated check of every row and a 500-row random sample (QC #3: serious-error rate at most about 1 % at 95 % confidence), and a full read of the last additions.</p>' +
       '<h2>Credit and license</h2><p>Compiled by John Hutchins. <b>CC0 1.0</b> for this project\'s own contributions: IDs, links, decisions, corrections and readings. Values drawn from the listed sources remain subject to those sources\' terms; see <a href="#sources">Sources</a>. Please credit the sources you use.</p>' +
       '<h2>How to cite</h2><p>Hutchins, John (comp.). <i>Tunes and Texts: Lutheran Hymns in German, Scandinavian and English</i>, release 0.9 (provisional, ' + esc(S.meta.built || '') + '). https://tunesandtexts.github.io/</p>' +
       '<h2>Data</h2><p>Every table is free to download: <a href="#data">CSV files and one Excel workbook</a>.</p>' +
@@ -1386,7 +1407,7 @@
   function sourceLink(no) { return '<a href="#source-' + esc(no) + '">Zahn\'s source no. ' + esc(no) + '</a>'; }
   function viewSourcesZahn(page) {
     setTitle('Zahn\'s sources');
-    var v = view('<h1>Tunes</h1>' + tunesTabs('sources-zahn') + '<div id="zs"><p class="muted">Loading…</p></div>');
+    var v = view('<h1>Zahn\'s sources</h1>' + tunesTabs('sources-zahn') + '<div id="zs"><p class="muted">Loading…</p></div>');
     zsources().then(function (z) {
       var f = S.state.zsf = S.state.zsf || { q: '', type: '' };
       var types = {}; z.list.forEach(function (s) { types[s[8]] = 1; });

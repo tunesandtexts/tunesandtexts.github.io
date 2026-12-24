@@ -7,6 +7,9 @@ P = [
  ('waldis', 'Waldis, Burkard', 1490, 1556, 'author', ['Waldis, Burkard', 'Waldis, Burkh.']),
  ('koenig', 'König, Johann Balthasar', 1691, 1758, 'composer', ['König, B.']),
  ('herrmann-jg', 'Herrmann, Johann Gottfried', 1707, 1791, 'author', ['Hermann, Johann Gottfried']),
+ ('heermann-j', 'Heermann, Johann', 1585, 1647, 'author', ['Heermann, Johann']),   # 2026-12-23: had been merged with the row above
+ ('olearius-j', 'Olearius, Johannes', 1611, 1684, 'author', ['Olearius, Johannes']),   # 2026-12-23: had been merged with Johann Gottfried
+ ('weise-chr', 'Weise, Christian', 1642, 1708, 'author', ['Weise, Christian']),   # 2026-12-23: had been merged with Christian Felix Weisse
  ('herman-n', 'Herman, Nikolaus', 1500, 1561, 'author, composer', ['Herman, Nikolaus']),
  ('herrmann-z', 'Herrmann, Zacharias', 1643, 1716, 'author', ['Herrmann, Zacharias', 'Herrmann, M. Zach.']),
  ('becker-c', 'Becker, Cornelius', 1561, 1604, 'author', ['Becker, Cornelius']),
@@ -101,7 +104,7 @@ P = [
  ('dach', 'Dach, Simon', 1605, 1659, 'author', ['Dach, Simon']),
  ('tersteegen', 'Tersteegen, Gerhard', 1697, 1769, 'author', ['Tersteegen, Gerhard']),
  ('kittel', 'Kittel, Johann Christian', 1732, 1809, 'composer', ['Kittel, J. C.']),
- ('mejer', 'Mejer, Johann David', 1691, '', 'composer', ['Mejer, J. D.']),
+ ('mejer', 'Mejer, Johann David', '', '', 'composer', ['Mejer, J. D.']),
  ('strattner', 'Strattner, Georg Christoph', 1645, 1704, 'composer', ['Strattner, G. Chr.', 'Strattner, Baß']),
  ('anton-ulrich', 'Anton Ulrich, Herzog zu Braunschweig-Wolfenbüttel', 1633, 1714, 'author', ['Anton Ulrich, Herzog von Braunschweig-Wolfenbüttel']),
  ('triller-v', 'Triller, Valentin', 1493, 1573, 'author, composer', ['Triller, Valentin']),

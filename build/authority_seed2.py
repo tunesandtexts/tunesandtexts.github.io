@@ -62,7 +62,7 @@ P2 = [
  ('sieber', 'Sieber, Justus', 1628, 1695, 'author', ['Sieber, Justus']),
  ('werner-g', 'Werner, Georg', 1589, 1643, 'author', ['Werner, Georg']),
  ('woodward', 'Woodward, George Ratcliffe', 1848, 1934, 'translator', ['Woodward, G. R.']),
- ('bockerodt', 'Bockerodt, Johann Georg', 1668, 1727, 'author', ['Bockerodt, J.']),
+ ('bockerodt', 'Bockerodt, Johann', '', '', 'author', ['Bockerodt, J.']),
  ('bridges', 'Bridges, Robert', 1844, 1930, 'translator', ['Bridges, Robert']),
  ('buttstett', 'Buttstett, Franz Vollrath', 1735, 1814, 'composer', ['Buttstett']),
  ('charles', 'Charles, Elizabeth Rundle', 1828, 1896, 'translator', ['Charles, Elizabeth R.']),

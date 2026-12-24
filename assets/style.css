@@ -13,6 +13,10 @@
 @font-face { font-family: "Gentium Book Plus"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/gentium-book-plus-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: "Gentium Book Plus"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/gentium-book-plus-latin-ext-400-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: "Gentium Book Plus"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/gentium-book-plus-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 :root {
   --paper: #f5f6f4;
   --card: #ffffff;
@@ -57,7 +61,7 @@ a:hover { text-decoration-thickness: 2px; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; line-height: 1.2; margin: 0; }
 h1 { font-size: var(--t-xl); }
 h2 { font-size: var(--t-lg); }
-h3 { font-size: var(--t-md); }
+h3, h2.h3 { font-size: var(--t-md); }
 p { margin: 0; }
 .muted { color: var(--muted); }
 .mono, .id { font-family: var(--font-mono); font-size: 0.85em; }
@@ -325,7 +329,7 @@ table.cov { border-collapse: collapse; width: 100%; font-size: var(--t-sm); font
 table.cov th, table.cov td { padding: 5px 8px; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; }
 table.cov thead th { font-weight: 500; color: var(--muted); position: sticky; top: 0; background: var(--card); }
 table.cov .num { text-align: right; }
-table.cov td.cell { background: color-mix(in srgb, var(--lc-de) var(--pct), transparent); min-width: 2.6em; }
+table.cov td.cell { background: color-mix(in srgb, var(--lc-de) calc(var(--pct) * var(--cell-k, 0.8)), transparent); min-width: 2.6em; }
 table.cov th[scope="row"] { font-weight: 400; background: var(--card); position: static; color: var(--ink); }
 .map-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 @media (min-width: 900px) { .map-row { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); } }
@@ -367,3 +371,11 @@ ol.printed svg.strip { display: block; max-width: 100%; height: auto; }
 /* 2026-12-16: tunes across the family */
 td a.other, .other-key { text-decoration-style: dotted; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .near { margin: 24px 0 4px; font: 600 var(--t-sm)/1.4 var(--font-body); color: var(--muted); }
+
+/* 2026-12-23: long titles and link names wrap on a phone; shading stays readable in the dark theme; focus ring on scrolling boxes */
+.record-head h1, .facts > div > span, .rows li .main, .rows li .sub, .two .muted, .extlinks a { overflow-wrap: anywhere; }
+.two > *, .rows li > * { min-width: 0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cell-k: 0.6; } }
+:root[data-theme="dark"] { --cell-k: 0.6; }
+[data-scr]:focus-visible { outline: 2px solid var(--link, currentColor); outline-offset: 2px; }
+.facts > div { align-content: start; align-items: start; }

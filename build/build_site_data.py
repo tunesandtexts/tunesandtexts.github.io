@@ -134,7 +134,7 @@ for r in rd('zahn_texts.csv'):
     if re.search(r'\(weltl[.,]\)', first) or 'Secular song' in clean(r.get('Owner review (2026-12-01)')):
         first = re.sub(r'\s*\.?\s*\(weltl[.,]\)\s*$', '', first).rstrip(' .')
         flags.append('weltl')
-    author = clean(r.get('Author (Carver post, QC2 r5)')) or clean(r['Text author'])
+    author = clean(r.get('Author (corrected or added, 2026-12-23)')) or clean(r.get('Author (Carver post, QC2 r5)')) or clean(r['Text author'])
     if author == '?':
         author = ''
     put(tid, 'de', first, author, r['Meter (normalized)'], '', '', flags, clean(r['Earliest own-tune year']))
@@ -475,6 +475,10 @@ for _n, _s in writers.APART.items():
     _t = sorted(t[0] for t in texts.values() if t[3] == _n)
     if _t:
         plist.append({'name': _n, 'sort': _s, 'letter': _s[0].lower(), 't': _t, 'm': [], 'variants': []})
+# 2026-12-23: the 17th-century composer Martin Schneider (Geistliche Lieder, 1667) is not Martin Gotthard Schneider (1930-2017)
+for p in [p for p in plist if p.get('auth') == 'schneider-mg']:
+    plist.append({'name': 'Martin Schneider', 'sort': 'Schneider, Martin', 'letter': 's', 't': [], 'm': p['m'], 'variants': [v for v in p['variants'] if 'Gotthard' not in v]})
+    p['m'], p['variants'] = [], [v for v in p['variants'] if 'Gotthard' in v]
 import outlinks
 print('people with Wikidata links:', outlinks.people(plist))
 cnt = collections.Counter()
@@ -482,6 +486,9 @@ for p in sorted(plist, key=lambda p: -(len(p['t']) + len(p['m']))):
     base = slug(p['name'])
     cnt[base] += 1
     p['slug'] = base if cnt[base] == 1 else f'{base}-{cnt[base]}'
+import people_same                      # 2026-12-23: one person under several spellings
+plist, _n_same, _same_missing = people_same.apply(plist)
+print(f'people joined by hand: {_n_same}; addresses not found: {_same_missing}')
 plist.sort(key=lambda p: slug(p['sort']))
 with open(os.path.join(OUT, '..', 'build', 'people_rejected.tsv') if os.path.isdir(os.path.join(OUT, '..', 'build')) else os.devnull, 'w', encoding='utf-8') as f:
     f.write('credit as printed\tcount\n' + ''.join(f'{k}\t{v}\n' for k, v in rejected_credits.most_common()))
@@ -525,6 +532,48 @@ _persons = collections.defaultdict(list)
 for p in plist:
     for tid in p['t']:
         _persons[tid].append(p)
+# 2026-12-23: the year of a German text of Zahn's register. A melody's year counts only where Zahn prints the melody under this very text
+# (own tune, heading agrees) and the writer was alive; a borrowed or older tune says nothing about the text. Otherwise the latest the text can be:
+# the writer's death, Schrader's hymnal of 1731, or the first dated translation. All shown as "by 1738".
+# Genevan and other foreign psalm tunes are older than the German words Zahn prints under them: no evidence for the text.
+_foreign = re.compile(r'Gen[eè]v|Genf|Franz(ös)?\.? ?Ps|Französ|Crespin|Lausanne|Bourgeo|Souterl|Lyon', re.I)
+_tyear = {u[0]: int(m.group()) for u in tunes if not _foreign.search(str(u[8] or '')) for m in [re.search(r'1[3-9]\d\d', str(u[9] or ''))] if m}
+_owny = collections.defaultdict(list)
+for l in links:
+    if l[2] == 'own' and l[1] in _tyear and (l[5] == 1 or (l[5] == '' and _key(_tune_head[l[1]].strip('[] '))[:4] == _key(texts[l[0]][2])[:4])):
+        _owny[l[0]].append(_tyear[l[1]])
+_kids = collections.defaultdict(list)
+for t in texts.values():
+    if t[5] and not t[6] and re.fullmatch(r'1[4-9]\d\d', str(t[8] or '')):
+        _kids[t[5]].append(int(t[8]))
+_yk = collections.Counter(); _dbasis = {}
+_zahn_ids = set()
+for r in rd('zahn_texts.csv'):
+    tid = r['Text ID']; t = texts.get(tid)
+    if not t:
+        continue
+    _zahn_ids.add(tid)
+    ps = _persons.get(tid, [])
+    num = lambda v: int(v) if re.fullmatch(r'\d{4}', str(v or '')) else None
+    born = [num(p.get('born')) for p in ps]
+    died = [num(p.get('died')) for p in ps]
+    if not any(died) and len(ps) <= 1:
+        m = re.search(r'\bd\. (1\d{3})', t[3]); died = [int(m.group(1))] if m else died
+    sure = not re.search(r'\?|\b(nach|after|asc|alt|altered|rework|bearb|umgearb)', t[3], re.I)
+    c = []
+    ys = [y for y in _owny.get(tid, []) if not (sure and born and all(born) and y < min(born) + 12)]
+    if ys: c.append((min(ys), 'melody printed with it'))
+    if sure and died and all(died): c.append((max(died), "writer's death"))
+    sch = clean(r.get('Schrader 1731 (2026-12-22)'))
+    if sch and 'check' not in sch.lower(): c.append((1731, 'Schrader 1731'))
+    pb = num(r.get('Printed in a dated book by (year, 2026-12-23)'))
+    if pb and not (sure and born and all(born) and pb < min(born) + 12): c.append((pb, 'dated book named by Zahn or Fischer'))
+    if _kids.get(tid): c.append((min(_kids[tid]), 'first dated translation'))
+    y = min(c) if c else ('', 'none')
+    t[8] = str(y[0]); _yk[y[1]] += 1; _dbasis[tid] = y[1]
+    if c: t[7] = [f for f in t[7] if f != 'yb'] + ['yb']
+print('years of the German texts:', dict(_yk))
+if os.environ.get('YEAR_BASIS'): json.dump(_dbasis, open(os.environ['YEAR_BASIS'], 'w'))  # which evidence each year rests on
 _copyright = {}
 for r in rd('en_texts.csv'):
     col = next((c for c in r if c.startswith('Copyright (hymnary')), None)
@@ -543,7 +592,7 @@ for tid, t in texts.items():
     births = [_yr(p.get('born')) for p in ps]
     code, why = '', ''
     if ty and ty < 1931:
-        code, why = 'pd', f'first printed {ty}'
+        code, why = 'pd', (f'known by {ty}' if 'yb' in t[7] else f'first printed {ty}')
     elif fp and fp[0] < 1931:
         code, why = 'pd', f'printed in {fp[1]} ({fp[0]})'
     elif 'public domain' in cpr.lower() and '©' not in cpr:
@@ -556,6 +605,8 @@ for tid, t in texts.items():
         code, why = 'cr', 'a credited person died 1956 or later, or is living'
     elif ps and all(d and d <= 1955 for d in deaths):
         code, why = 'pd70', 'all credited persons died by ' + str(max(deaths)) + '; first printing found is 1931 or later'
+    if not code and tid in _zahn_ids:
+        code, why = 'pd', "in Zahn's register (1892)"
     if code == 'pd' and '©' in cpr:
         why += '; hymnary.org gives a copyright notice for a later version: ' + cpr[:100]
     t[10:] = [code, why]

@@ -20,7 +20,7 @@ SAME = {
 }
 JOIN = {v: k for k, vs in SAME.items() for v in vs}
 NOBODY = re.compile(r"^(?:anonymous|unknown|—|-|\?|Svensk\b|Swedish original|Danish\b|German\b|Latin\b|watchman|'D\.S\.'|Kingo or Arrebo)", re.I)
-APART = {'Hans Albertsen': 'Albertsen, Hans', 'Hyler Hardenberg': 'Hardenberg, Hyler'}   # not Heinrich Albert, not Friedrich von Hardenberg (Novalis): own entries
+APART = {'Hans Albertsen': 'Albertsen, Hans', 'Hyler Hardenberg': 'Hardenberg, Hyler', 'Heinrich Müller (16th century)': 'Müller, Heinrich (16th century)', 'Johannes Herman': 'Herman, Johannes', 'Georg Werner, d. 1671': 'Werner, Georg (d. 1671)'}   # not Heinrich Albert, not Friedrich von Hardenberg (Novalis): own entries
 DOUBT = re.compile(r'\?|probable|ascribed|to confirm', re.I)
 
 

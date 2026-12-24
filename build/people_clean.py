@@ -186,13 +186,33 @@ def compatible(g_short, g_long):
     return True
 
 
+def apart(raw, c):
+    """2026-12-23: people whose names are too alike for the rules below -> (clean name, group key) or (c, None).
+    Johann Heermann (1585-1647) is not J. G. Hermann (1707-1791); Johannes Olearius (1611-1684) is not Johann Gottfried
+    Olearius (1635-1711); Christian Weise (1642-1708) is not Christian Felix Weisse (1726-1804)."""
+    f = ascii_fold(c)
+    if re.search(r'\bHeerman', f):
+        return c, 'heermann!'
+    if re.fullmatch(r'(?:J|Joh|Johann|Johannes)\.? Olearius', f):
+        return ('Johann Gottfried Olearius', None) if '1711' in raw else ('Johannes Olearius', 'olearius!1611')
+    if re.search(r'\bM\. (?:G\.|Georg) Schirmer', f):          # Magister Georg Schirmer is not Michael Schirmer (1606-1673)
+        return 'Georg Schirmer', 'schirmer!g'
+    if re.fullmatch(r'Ch(?:r|rist|ristian)?\.? Weise', f):
+        return 'Christian Weise', 'weise!1642'
+    return c, None
+
+
 def build(entries):
     """entries: list of (credit string, kind 't'|'m', record id). Returns (people list, rejected Counter, raw->slugs map)."""
     raw_clean = collections.defaultdict(list)   # clean name -> [(kind, id, raw)]
     rejected = collections.Counter()
+    forced = {}
     for credit, kind, rid in entries:
         for p in split_credit(credit)[:4]:
             c = clean_one(p)
+            c, ak = apart(p, c)
+            if ak:
+                forced[c] = ak
             if c and is_name(c):
                 raw_clean[c].append((kind, rid, p))
             elif p.strip():
@@ -200,12 +220,12 @@ def build(entries):
     groups = collections.defaultdict(list)       # surname key -> clean names
     for c in raw_clean:
         g, sur, sortsur = parts(c)
-        groups[sur_key(sur) if not NOBLE.search(c) else 'noble:' + ascii_fold(sur).lower()].append(c)
+        groups[forced.get(c) or (sur_key(sur) if not NOBLE.search(c) else 'noble:' + ascii_fold(sur).lower())].append(c)
     # an abbreviated surname (Prätor.) joins the one longer surname it begins
     for k in sorted(groups, key=len):
-        if k.startswith('noble:') or len(k) < 6:
+        if k.startswith('noble:') or '!' in k or len(k) < 6:
             continue
-        longer = [o for o in groups if o != k and o.startswith(k) and not o.startswith('noble:')]
+        longer = [o for o in groups if o != k and o.startswith(k) and '!' not in o and not o.startswith('noble:')]
         if len(longer) == 1:
             groups[longer[0]].extend(groups.pop(k))
     people = []

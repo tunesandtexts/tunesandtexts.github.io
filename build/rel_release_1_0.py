@@ -5,7 +5,7 @@
 Usage: python3 rel_release_1_0.py <release dir> <repo dir> <date> <DATA version> <master version> <texts version>"""
 import sys, re, csv, json, shutil, collections, os
 R, REPO, DATE, DV, MV, TV = sys.argv[1:7]
-VER, DOI, RDATE, RDV = '1.0', '10.5281/zenodo.25663175', '2026-12-26', '266'   # the published release; later data updates keep it and add a 'since' line
+VER, DOI, RDATE, RDV = '1.1', '10.5281/zenodo.25663174', '2026-12-26', '271'   # the published release; later data updates keep it and add a 'since' line. The DOI is Zenodo's DOI for all versions (it opens the newest), so it never changes
 SINCE = json.load(open(os.path.join(REPO, 'build', 'since_release.json'), encoding='utf-8'))   # [[date, DATA version, text], ...], newest first
 TITLE = 'Tunes and Texts: Lutheran Hymns in German, Scandinavian and English'
 rd = lambda n: list(csv.DictReader(open(f'{R}/data/core/{n}', encoding='utf-8-sig')))
@@ -37,7 +37,7 @@ cite = f"Hutchins, John (comp.). *{TITLE}*, release {VER} ({RDATE}). https://doi
 folders = sec('Folders')
 new = f"""# {TITLE}
 
-Release {VER}, {RDATE}{', with later additions (data updated ' + DATE + ')' if DV != RDV else ''}. DOI: [{DOI}](https://doi.org/{DOI}). Compiled by John Hutchins.
+Release {VER}, {RDATE}{', with later additions (data updated ' + DATE + ')' if DV != RDV else ''}. DOI: [{DOI}](https://doi.org/{DOI}) (it always opens the newest release; every release also has its own DOI there). Compiled by John Hutchins.
 
 Built {DATE} from the working database DATA v{DV}, Zahn master v{MV} and Zahn texts and links v{TV}. Links marked *probable* or *check* may still change in later releases; the changes are listed in `CHANGELOG.md`.
 
@@ -78,15 +78,18 @@ Built {DATE} from the working database DATA v{DV}, Zahn master v{MV} and Zahn te
 {sec('Corrections')}
 """
 put('README.md', new)
-since = '## Since release ' + VER + '\n' + '\n'.join(f'- **{a} (DATA v{b}):** {t}' for a, b, t in SINCE) + '\n\n' if SINCE else ''
+_ln = lambda L: '\n'.join(f'- **{a} (DATA v{b}):** {t}' for a, b, t in L) + '\n\n'
+_new = [x for x in SINCE if int(x[1]) > int(RDV)]; _old = [x for x in SINCE if int(x[1]) <= int(RDV)]
+since = ('## Since release ' + VER + '\n' + _ln(_new) if _new else '') + '## From 1.0 to 1.1\n' + _ln(_old)
 c = get('CHANGELOG.md'); body = c.split('# Changelog (DATA versions)', 1)[1].strip()
 put('CHANGELOG.md', f"""# Changelog
 
 ## Releases
-- **{VER} ({RDATE}, DATA v{RDV}):** first release with a DOI ({DOI}). Since 0.9: the Danish, Norwegian and Swedish texts grew from 1,106 to 3,206 and the other languages to 3,225; the hymnals of Thomissøn 1569, Kingo 1699, Pontoppidan 1740, Guldberg 1778 and Landstad 1869 were worked through hymn by hymn; a Nordic tune index of {n(nt)} melodies; links to scanned pages; English translations shown on the pages of Danish and Norwegian hymns; a last accuracy check over the whole data.
+- **1.1 (2026-12-26, DATA v271):** corrections, with some additions: wrong dates and writers, 116 Finnish, Icelandic and Polish hymns whose origin was open, the years of about 1,900 English translations, doubles in the English list, and 48 hymns from Matthew Carver's Hymnoglypt.
+- **1.0 (2026-12-26, DATA v266):** first release with a DOI (10.5281/zenodo.25663175). Since 0.9: the Danish, Norwegian and Swedish texts grew from 1,106 to 3,206 and the other languages to 3,225; the hymnals of Thomissøn 1569, Kingo 1699, Pontoppidan 1740, Guldberg 1778 and Landstad 1869 were worked through hymn by hymn; a Nordic tune index of {n(nt)} melodies; links to scanned pages; English translations shown on the pages of Danish and Norwegian hymns; a last accuracy check over the whole data.
 - **0.9 (2026-11-20, provisional):** sent out for review.
 
-{since}## From 0.9 to {VER}
+{since}## From 0.9 to 1.0
 {recent}
 
 ## Versions of the working database

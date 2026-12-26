@@ -1,10 +1,12 @@
 # Changelog
 
 ## Releases
+- **1.1 (2026-12-26, DATA v271):** corrections, with some additions: wrong dates and writers, 116 Finnish, Icelandic and Polish hymns whose origin was open, the years of about 1,900 English translations, doubles in the English list, and 48 hymns from Matthew Carver's Hymnoglypt.
 - **1.0 (2026-12-26, DATA v266):** first release with a DOI (10.5281/zenodo.25663175). Since 0.9: the Danish, Norwegian and Swedish texts grew from 1,106 to 3,206 and the other languages to 3,225; the hymnals of Thomissøn 1569, Kingo 1699, Pontoppidan 1740, Guldberg 1778 and Landstad 1869 were worked through hymn by hymn; a Nordic tune index of 681 melodies; links to scanned pages; English translations shown on the pages of Danish and Norwegian hymns; a last accuracy check over the whole data.
 - **0.9 (2026-11-20, provisional):** sent out for review.
 
-## Since release 1.0
+## From 1.0 to 1.1
+- **2026-12-26 (DATA v271):** Two more Polish hymns have a probable German original; four lines in the English list that are not first lines of hymns are marked.
 - **2026-12-26 (DATA v270):** 116 Finnish, Icelandic and Polish hymns that were marked check are settled, most from K. Hallio's book on the Finnish hymnal (1936) and the index of the Icelandic hymnal of 1886. English translations now show the year they were first published instead of the year of Julian's dictionary (1907). 25 English translations listed twice are joined; 21 lines that are not English are out of the English list.
 - **2026-12-26 (DATA v269):** Corrections: impossible years in 18 German credits (among them J. Olearius 1571 → 1671), M. Weisse named for O gläubig Herz, gebenedei, and B. Crasselius after Lodenstein (probable) for Heiligster Jesu, Heiligungsquelle. 30 older English translations that were joined with one of Matthew Carver's have their own entry now (EN-07481 to EN-07510), and his translations are no longer called public domain. One new German text (DE-08128).
 - **2026-12-26 (DATA v268):** First lines without stray labels: Zahn 8632 is shown as "Heiliger, allmächtiger, ewiger Schöpfer" (Zahn labels its two texts a and b), its second text, by M. Thamm (DE-05986), is linked to the melody; marks from the scan taken off eight Greenlandic first lines.
@@ -304,3 +306,4 @@ From the "Start here" sheet of the working database.
 - **v268 (2026-12-26)** — First lines without stray labels: Zahn 8632 is shown as "Heiliger, allmächtiger, ewiger Schöpfer" (Zahn labels its two texts a and b), its second text, by M. Thamm (DE-05986), is linked to the melody; marks from the scan taken off eight Greenlandic first lines.
 - **v269 (2026-12-26)** — Corrections: impossible years in 18 German credits (among them J. Olearius 1571 → 1671), M. Weisse named for O gläubig Herz, gebenedei, and B. Crasselius after Lodenstein (probable) for Heiligster Jesu, Heiligungsquelle. 30 older English translations that were joined with one of Matthew Carver's have their own entry now (EN-07481 to EN-07510), and his translations are no longer called public domain. One new German text (DE-08128).
 - **v270 (2026-12-26)** — 116 Finnish, Icelandic and Polish hymns that were marked check are settled, most from K. Hallio's book on the Finnish hymnal (1936) and the index of the Icelandic hymnal of 1886. English translations now show the year they were first published instead of the year of Julian's dictionary (1907). 25 English translations listed twice are joined; 21 lines that are not English are out of the English list.
+- **v271 (2026-12-26)** — Two more Polish originals settled as probable; four lines in the English list that are not hymn lines marked. Release 1.1.

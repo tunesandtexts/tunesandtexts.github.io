@@ -1,8 +1,8 @@
 # Tunes and Texts: Lutheran Hymns in German, Scandinavian and English
 
-Release 1.0, 2026-12-26, with later additions (data updated 2026-12-26). DOI: [10.5281/zenodo.25663175](https://doi.org/10.5281/zenodo.25663175). Compiled by John Hutchins.
+Release 1.1, 2026-12-26. DOI: [10.5281/zenodo.25663174](https://doi.org/10.5281/zenodo.25663174) (it always opens the newest release; every release also has its own DOI there). Compiled by John Hutchins.
 
-Built 2026-12-26 from the working database DATA v270, Zahn master v23 and Zahn texts and links v33. Links marked *probable* or *check* may still change in later releases; the changes are listed in `CHANGELOG.md`.
+Built 2026-12-26 from the working database DATA v271, Zahn master v23 and Zahn texts and links v33. Links marked *probable* or *check* may still change in later releases; the changes are listed in `CHANGELOG.md`.
 
 ## What this is
 A linked index of Lutheran hymn **tunes** and **texts**. The question it answers: *which tune goes with this text, where does the text come from, and is there already a translation?*
@@ -46,7 +46,7 @@ Evidence tags for links taken from Julian: **PR** printed page (certain), **SC/J
 - **QC #2** (2026-11-14 to 11-19): seeded random samples in 16 batches, one per way the data were made. A batch passed at no more than 1 serious error in 60 or more rows; every error found was fixed and looked for wherever else it could occur.
 - **QC #3** (2026-11-20): an automated check of every row, a full read of the latest changes, and a 500-row random sample with 1 serious error, so the serious-error rate is at most about 1 % at 95 % confidence. That error and 25 mislabelled rows found by the sweep were fixed.
 - **Last additions** (DATA v89): Finnish melodies re-read from the hymnal's printed music and Czech links checked against the Evangelický zpěvník 2021; 2 serious errors found and fixed in DATA v90.
-- **Since 2026-12-08** (DATA v99–v270): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
+- **Since 2026-12-08** (DATA v99–v271): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
 - **QC #4** (2026-12-26, DATA v265, before release 1.0): a random sample of 288 links of every kind, read one by one. Translation links: 202 read, 2 wrong (none of the 92 without a label, 2 of the 110 marked probable). Tune links: 45 read, English links to Danish and Norwegian hymns: 25, links to a scanned page: 16 opened; none wrong. At 95 % confidence at most about 2.5 % of all links are wrong. The writers of 1,501 German hymns were compared with hymnary.org; the differences that a second source confirmed are corrected in DATA v266.
 
 **Not checked, and known to be weaker:**
@@ -173,7 +173,7 @@ Zahn I–VI (1889–1893); Julian, *A Dictionary of Hymnology* (1892; 2nd ed. 19
 Rows whose 'First-line QC (2026-11-13)' starts with NOT … are kept for the record but are not hymn first lines; leave them out of first-line searches. In `zahn_tunes.csv`, 'Zahn no.' is Zahn's number (the ID) and 'Sort key' is only for ordering. In `zahn_text_tune_links.csv` the corrected composer and year come from Zahn master v16 (after the QC re-reading of the composer fills). German texts marked DUPLICATE in `de_texts_added.csv` name the Zahn text that replaces them; no link uses them. For the Czech texts the German original is usually the compiler's identification from the Czech first line and the author credit (marked probable), because the Czech and Slovak hymnals do not name the originals.
 
 ## How to cite
-Hutchins, John (comp.). *Tunes and Texts: Lutheran Hymns in German, Scandinavian and English*, release 1.0 (2026-12-26). https://doi.org/10.5281/zenodo.25663175
+Hutchins, John (comp.). *Tunes and Texts: Lutheran Hymns in German, Scandinavian and English*, release 1.1 (2026-12-26). https://doi.org/10.5281/zenodo.25663174
 
 ## Corrections
 Corrections and objections are welcome, especially from the sources listed in `SOURCES.md`: use **Suggest a correction** on any page of the site, open an issue on this repository, or write to jhutchns@gmail.com.

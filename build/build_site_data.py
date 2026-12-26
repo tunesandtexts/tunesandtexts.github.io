@@ -203,7 +203,7 @@ for r in rd('en_texts.csv'):
     if re.search(r'\bPR\b', basis) or basis.lower().startswith(('provisional de', 'new de')):
         pb = ''
     links = []
-    if clean(r['hymnary URL']):
+    if 'hymnary.org' in clean(r['hymnary URL']):   # Carver's new posts carry the post itself in this column
         links.append(['hymnary.org', clean(r['hymnary URL'])])
     if clean(r['Hymnoglypt post (Carver) URL']):
         links.append(['Hymnoglypt (Carver)', clean(r['Hymnoglypt post (Carver) URL'])])
@@ -659,7 +659,7 @@ for r in rd('de_texts_added.csv'):
     tid = r['Text ID']; t = texts.get(tid)
     if not t: continue
     y = _hint(t[8]); c = []
-    if y and y < _young(tid) and tid != 'DE-06861':   # DE-06861: the elder Johann Olearius (1546-1623), whose dates the author list does not have
+    if y and y < _young(tid):
         m = re.search(r'(?<![–-])\b1[5-9]\d\d\b(?!\s*[–-])', t[3]); y = int(m.group()) if m and int(m.group()) >= _young(tid) else None
         t[8] = str(y or ''); t[7] = [f for f in t[7] if f != 'yb']; _yk['added: year of an older hymn left out'] += 1
     if y and 'yb' not in t[7]:
@@ -690,7 +690,9 @@ for tid, t in texts.items():
         deaths = [d if p.get('auth') not in ('carver', 'neuendorf') else 9999 for d, p in zip(deaths, ps)]
     births = [_yr(p.get('born')) for p in ps]
     code, why = '', ''
-    if ty and ty < 1931:
+    if t[1] == 'en' and ps and all(p.get('auth') in ('carver', 'neuendorf') for p in ps):   # 2026-12-26: never public domain, whatever the year of the German or of an older translation
+        code, why = 'cr', 'the translator is living'
+    elif ty and ty < 1931:
         code, why = 'pd', (f'known by {ty}' if 'yb' in t[7] else f'first printed {ty}')
     elif fp and fp[0] < 1931:
         code, why = 'pd', f'printed in {fp[1]} ({fp[0]})'

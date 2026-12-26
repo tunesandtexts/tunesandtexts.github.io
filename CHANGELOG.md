@@ -5,6 +5,7 @@
 - **0.9 (2026-11-20, provisional):** sent out for review.
 
 ## Since release 1.0
+- **2026-12-26 (DATA v269):** Corrections: impossible years in 18 German credits (among them J. Olearius 1571 → 1671), M. Weisse named for O gläubig Herz, gebenedei, and B. Crasselius after Lodenstein (probable) for Heiligster Jesu, Heiligungsquelle. 30 older English translations that were joined with one of Matthew Carver's have their own entry now (EN-07481 to EN-07510), and his translations are no longer called public domain. One new German text (DE-08128).
 - **2026-12-26 (DATA v268):** First lines without stray labels: Zahn 8632 is shown as "Heiliger, allmächtiger, ewiger Schöpfer" (Zahn labels its two texts a and b), its second text, by M. Thamm (DE-05986), is linked to the melody; marks from the scan taken off eight Greenlandic first lines.
 - **2026-12-26 (DATA v267):** 48 hymns from Matthew Carver's Hymnoglypt, posts of 13 November to 26 December 2026: first lines, writers, melodies and links; 38 German texts are new (DE-08090 to DE-08127). Scan links filled in for 58 tune links that had none.
 
@@ -300,3 +301,4 @@ From the "Start here" sheet of the working database.
 - **v266 (2026-12-26)** — Accuracy check of the whole data before release 1.0: two wrong originals put right (DA-0161; SV-0148 and SV-0497), 36 Finnish hymns settled from Hallio 1936 and their Swedish counterparts, dates of nine and credits of six Danish and Norwegian texts corrected, 18 German writers added or corrected, the Easter Kyrie (DA-0166) entered as a Danish original.
 - **v267 (2026-12-26)** — 48 hymns from Matthew Carver’s Hymnoglypt, posts of 13 November to 26 December 2026: first lines, credits, melodies and links; 38 German texts new (from DE-08090). Scan links filled in for 58 tune links that had none.
 - **v268 (2026-12-26)** — First lines without stray labels: Zahn 8632 is shown as "Heiliger, allmächtiger, ewiger Schöpfer" (Zahn labels its two texts a and b), its second text, by M. Thamm (DE-05986), is linked to the melody; marks from the scan taken off eight Greenlandic first lines.
+- **v269 (2026-12-26)** — Corrections: impossible years in 18 German credits (among them J. Olearius 1571 → 1671), M. Weisse named for O gläubig Herz, gebenedei, and B. Crasselius after Lodenstein (probable) for Heiligster Jesu, Heiligungsquelle. 30 older English translations that were joined with one of Matthew Carver's have their own entry now (EN-07481 to EN-07510), and his translations are no longer called public domain. One new German text (DE-08128).

@@ -44,6 +44,9 @@ for t in texts:
            'tunes': [{'zahn': l[1], 'relation': REL.get(l[2], l[2]), 'link': BADGE.get(l[3], l[3]), 'url': f'{SITE}api/tune/{safe(l[1])}.json'} for l in byText.get(tid, []) if l[3] != 'x'],
            'nordic_tunes': ntBy.get(tid, []),
            'hymnals': [{'hymnal': H[a[1]]['name'] if a[1] in H else a[1], 'code': a[1], 'number': a[2], 'scan': a[7] or None} for a in apBy.get(tid, [])]}
+    el = [{'first_line': e[0], 'credit': e[1] or None, 'url': e[2] or None, 'certainty': 'probable' if e[3] else 'confirmed', 'id': e[4] or None} for f in (t[7] or []) if isinstance(f, dict) and 'en' in f for e in f['en']]
+    if el:
+        rec['english_translations_of_this_text'] = el   # 2026-12-26
     w(f'text/{safe(tid)}.json', rec)
 for u in tunes:
     no = u[0]

@@ -222,6 +222,13 @@ for r in rd('en_texts.csv'):
 # Danish / Norwegian / Swedish
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import writers
+ENGL = {}   # 2026-12-26: text ID -> [[English first line, writer / translator, link, 'p' if probable, EN ID]]
+for q in rd('scandinavian_english_links.csv'):
+    if badge(q['Status']) == 'x' or not clean(q['English first line']):
+        continue
+    ENGL.setdefault(q['Danish text ID'], []).append([clean(q['English first line']), clean(q['Authors / translator (hymnary)']), clean(q['hymnary text URL']) or (clean(q['hymnary text']) if clean(q['hymnary text']).startswith('http') else ''),
+        '' if clean(q['Status']).startswith('confirmed') else 'p', clean(q['EN ID (if in our English list)'])])
+
 for r in rd('scandinavian_texts.csv'):
     tid = r['Text ID']
     lang = LANG.get((clean(r['Language']).split() or ['?'])[0], 'xx')
@@ -250,6 +257,8 @@ for r in rd('scandinavian_texts.csv'):
     ot = clean(r.get('Original title (as named in the source)')); om = re.match(r'translation of (\w+)', clean(r['Relation']))   # 2026-12-24: original not in the lists
     if ot and om and not parent:
         flags.append('orig:' + om.group(1) + '|' + ot)
+    if ENGL.get(tid):   # 2026-12-26: English translations made from this very text (scandinavian_english_links.csv)
+        flags.append({'en': ENGL[tid]})
     put(tid, lang, r['First line'], wname or r['Translator(s)'], r['Meter (normalized)'], parent, pb if parent else '', flags,
         '', ' | '.join(x for x in [clean(r['Relation']), clean(r['Link status']), clean(r['Source'])] if x))
     add_detail(tid, 'Scandinavian text (scandinavian_texts.csv)', row_fields(r))

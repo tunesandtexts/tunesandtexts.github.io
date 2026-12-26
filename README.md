@@ -1,10 +1,13 @@
 # Tunes and Texts: Lutheran Hymns in German, Scandinavian and English
 
-Release 0.9, provisional and under review: built 2026-12-26 from the working database DATA v263, Zahn master v21 and Zahn texts and links v30. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
+Release 0.9, provisional and under review: built 2026-12-26 from the working database DATA v266, Zahn master v21 and Zahn texts and links v31. Links marked *probable* or *check* may still change. The sources it draws on have been invited to send corrections; release 1.0, with a DOI, follows the review.
 
 Compiled by John Hutchins.
 
 ## Recent changes
+- **2026-12-26 (DATA v266), accuracy check before release 1.0:** a random sample of 288 links was read one by one; 2 were wrong, both among the 110 translation links marked probable. They are corrected (DA-0161, now from Luther's *Wir glauben all an einen Gott*; *O Jesu Krist, som mandom tog*, now Olaus Petri's own hymn). The writers of the German hymns were compared with hymnary.org and with the credits printed beside their translations: 18 are added or corrected, with Zahn's own reading kept beside them. 40 Finnish entries are settled or improved from Hallio 1936 and their Swedish counterparts, nine texts had a date from an older version, and the Easter Kyrie of 1740 (DA-0166) is entered as a Danish original.
+- **2026-12-26 (DATA v265), the tunes of Landstad's hymnal:** all 634 hymns of 1869 now have a tune. The last 47 were settled from the two melody books made for the hymnal, Lindeman's of 1875 and the edition with music of 1893: most of them are L. M. Lindeman's own melodies. These, 55 in all, are now in the Nordic tune index (NO-T0033 to NO-T0087), with one from Zinck's chorale book of 1801 and two from Sweden. Five hymns gained a Zahn tune (*probable*), among them *Gaa nu hen og grav min Grav* (3450). Nine entries that named a melody these books do not print are corrected. Where a book prints two melodies for a hymn, both are listed.
+- **2026-12-26 (DATA v264), more English translations from the Danish and Norwegian:** 74 more English translations are tied to hymns of Kingo 1699, Landstad 1869 and Pontoppidan 1740. Eighteen are Mark DeGarmeaux's translations of Kingo's Passion hymns, on his page at Bethany Lutheran College; the others come from hymnary.org's list of texts and from J. C. Aaberg's *Hymns and Hymnwriters of Denmark* (1945). First lines and names only. *Thy love, O gracious God and Lord* now stands with the right hymn, *O store Gud, din Kierlighed*. **On the site:** the pages of Danish and Norwegian hymns now list these translations under "In English" (383 in all; they were in the data but not shown), and the page Never translated and the search no longer count such hymns as untranslated.
 - **2026-12-26 (DATA v263, Zahn tunes v21), Kingo 1699 and Landstad 1869, hymn by hymn:** the two hymnals now have the same full table as Pontoppidan's. **Kingo** (`sources/kingo_1699_hymns.csv`, 303 lines): 151 originals and 151 translations, 213 writers or translators named, 89 unknown. **Landstad** (`sources/landstad_1869_hymns.csv`, 634 hymns): 375 originals and 259 translations, 596 names, 38 unknown; the register of poets in the edition of 1893 was read for every number and compared with Skaar and Malling. Each row says how sure the origin, the name and the tune are, and who says so. **Pontoppidan 1740:** 92 more origins are confirmed (26 remain *probable*), and seven hymns now point to the older Danish text instead of Landstad's later version. **Openings of Zahn's melodies:** 390 openings that the computer had read with doubt were checked by hand against the print; more than half had at least one wrong note and are corrected. About 1,030 openings of middling certainty have not been checked: in a sample of 85, 35 had at least one wrong note.
 - **2026-12-24 (DATA v262), Pontoppidan 1740, hymn by hymn:** Erik Pontoppidan's *Den nye Psalme-Bog* now has a full table (`sources/pontoppidan_1740_hymns.csv`): for each of the 549 hymns the writer or translator, whether it is a Danish original (214) or a translation (335) and of what, the tune, and a link to the page. 119 writers or translators are unknown, and 118 origins are only *probable*. The Danish melodies were compared with Zahn from Breitendich's chorale book of 1764: 33 of those listed as Danish are German melodies in Zahn. About 100 names were added to the text pages and some 20 wrong or missing originals corrected. The names come mainly from Malling's *Dansk Salmehistorie*, Skaar and Thomissøn's register, as facts only.
 - **2026-12-24 (DATA v261), years on the pages, Polish and Icelandic originals:** nearly every Danish, Norwegian, Swedish, Finnish, Icelandic, Polish, Lithuanian and Greenlandic text now shows a year: the year it was written or first printed where a source gives it, otherwise the latest it can be (*by 1740*), from the oldest dated hymnal here. About half of the English texts have one too. German texts are now also dated by their oldest translation, and the German texts added by the project by their writer's death. This check found three translations older than the German text named as their original; they are unlinked (DA-0195, SV-0565, SV-0791). Four others now point to the older hymn instead of a later one with the same beginning. Ten more Polish hymns have their German original, and 23 more Icelandic ones (after Brorson, Kingo, Grundtvig, Wexels, Landstad, Luther, Addison, Milman and others), all *probable*.
@@ -81,16 +84,16 @@ Every version of the working database is listed in `CHANGELOG.md`.
 
 ## Scope
 
-Release 1.0 aims to cover **Lutheran hymns written up to 1900**, with the same cut-off for every language: the German hymns with Zahn's melodies, their translations, and the hymns first written in Danish, Norwegian, Swedish, Finnish, Icelandic and the other languages of the Lutheran north and east. A few later texts stay where a hymnal of the period prints them or they carry an older tune; folk melodies come in only with a trustworthy source. Beside Zahn's melodies stands the Nordic tune index (623 melodies of the Nordic traditions that are not in Zahn, `data/core/nordic_tunes.csv`).
+Release 1.0 aims to cover **Lutheran hymns written up to 1900**, with the same cut-off for every language: the German hymns with Zahn's melodies, their translations, and the hymns first written in Danish, Norwegian, Swedish, Finnish, Icelandic and the other languages of the Lutheran north and east. A few later texts stay where a hymnal of the period prints them or they carry an older tune; folk melodies come in only with a trustworthy source. Beside Zahn's melodies stands the Nordic tune index (681 melodies of the Nordic traditions that are not in Zahn, `data/core/nordic_tunes.csv`).
 
 Originals first written in a Nordic or other non-German language (rows whose relation is '… original', including those marked only probable), by the year the data give for the text (a text with no year but found in a hymnal printed before 1900 counts as up to 1900):
 
 | Language of the original | Up to 1900 | After 1900 | No date |
 |---|---|---|---|
 | Danish | 981 | 8 | 0 |
-| Swedish | 575 | 11 | 0 |
+| Swedish | 571 | 11 | 0 |
 | Icelandic | 473 | 0 | 0 |
-| Finnish | 208 | 0 | 0 |
+| Finnish | 204 | 0 | 0 |
 | Norwegian | 83 | 56 | 0 |
 | Latin | 2 | 0 | 0 |
 | Faroese | 1 | 0 | 0 |
@@ -142,15 +145,15 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/core/en_texts.csv` | 7,388 | EN Texts |
 | `data/core/en_tune_links.csv` | 4,083 | EN-Tune links |
 | `data/core/scandinavian_texts.csv` | 3,206 | Scandinavian texts |
-| `data/core/scandinavian_tune_links.csv` | 1,845 | Scandinavian–Tune links |
-| `data/core/scandinavian_english_links.csv` | 309 | Scandinavian–English links |
+| `data/core/scandinavian_tune_links.csv` | 1,850 | Scandinavian–Tune links |
+| `data/core/scandinavian_english_links.csv` | 383 | Scandinavian–English links |
 | `data/core/de_texts_added.csv` | 2,173 | New DE texts |
 | `data/core/becker_psalter_schuetz.csv` | 159 | Becker Psalter (Schütz) |
 | `data/core/translators.csv` | 29 | Translators |
 | `data/core/hymnal_appearances.csv` | 7,906 | Hymnal appearances |
 | `data/core/scandinavian_appearances.csv` | 3,829 | Scandinavian appearances |
 | `data/core/other_language_texts.csv` | 3,225 | Other-language texts |
-| `data/core/other_language_tune_links.csv` | 1,088 | Other-language–Tune links |
+| `data/core/other_language_tune_links.csv` | 1,109 | Other-language–Tune links |
 | `data/core/other_language_appearances.csv` | 2,107 | Other-language appearances |
 | `data/core/tune_names_to_zahn.csv` | 1,783 | Tune names → Zahn |
 | `data/core/tune_evidence.csv` | 531 | Tune evidence |
@@ -204,7 +207,7 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/core/zahn_tunes.csv` | 9,538 | Sheet1 |
 | `data/core/zahn_texts.csv` | 5,897 | Texts |
 | `data/core/zahn_text_tune_links.csv` | 11,789 | Text-Tune |
-| `data/core/nordic_tunes.csv` | 623 | Tunes |
+| `data/core/nordic_tunes.csv` | 681 | Tunes |
 | `data/core/nordic_names_for_zahn_tunes.csv` | 431 | Nordic names for Zahn tunes |
 | `data/core/zahn_sources.csv` | 1,585 | (CSV) |
 | `data/core/zahn_source_scans.csv` | 575 | (CSV) |
@@ -229,7 +232,13 @@ Evidence tags for links taken from Julian: **PR** printed page (certain), **SC/J
 - **QC #2** (2026-11-14 to 11-19): seeded random samples in 16 batches, one per way the data were made. A batch passed at no more than 1 serious error in 60 or more rows; every error found was fixed and looked for wherever else it could occur.
 - **QC #3** (2026-11-20): an automated check of every row, a full read of the latest changes, and a 500-row random sample with 1 serious error, so the serious-error rate is at most about 1 % at 95 % confidence. That error and 25 mislabelled rows found by the sweep were fixed.
 - **Last additions** (DATA v89): Finnish melodies re-read from the hymnal's printed music and Czech links checked against the Evangelický zpěvník 2021; 2 serious errors found and fixed in DATA v90.
-- **Since 2026-12-08** (DATA v99–v263): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
+- **Since 2026-12-08** (DATA v99–v266): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
+- **QC #4** (2026-12-26, DATA v265, before release 1.0): a random sample of 288 links of every kind, read one by one. Translation links: 202 read, 2 wrong (none of the 92 without a label, 2 of the 110 marked probable). Tune links: 45 read, English links to Danish and Norwegian hymns: 25, links to a scanned page: 16 opened; none wrong. At 95 % confidence at most about 2.5 % of all links are wrong. The writers of 1,501 German hymns were compared with hymnary.org; the differences that a second source confirmed are corrected in DATA v266.
+
+**Not checked, and known to be weaker:**
+- About 1,030 of the melody openings in `zahn_incipits.csv` were read with medium confidence and have not been checked by ear. Of 85 that were played, 35 had a wrong note (5.3 % of the notes), so do not rest a match on such an opening alone.
+- Most tunes given for Landstad's hymnal of 1869 are marked probable: the hymnal prints no notes, and the tune is taken from the melody books made for it.
+- Texts in Finnish, Icelandic, Polish, Czech and Greenlandic have been matched from first lines, credits and hymnal handbooks, not by comparing whole texts.
 
 ## Method
 Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed many of the open questions; the rest are marked probable or check (columns "Owner's decision" / "Owner's review …"). Scans are linked, not copied.

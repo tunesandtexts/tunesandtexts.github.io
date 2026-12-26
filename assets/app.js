@@ -91,6 +91,19 @@
     for (var i = 0; i < fl.length; i++) if (typeof fl[i] === 'string' && fl[i].indexOf(prefix) === 0) return fl[i].slice(prefix.length);
     return '';
   }
+  // English translations made from this very text, known from hymnals and books (first lines only)
+  function enLinks(t) {
+    var fl = flags(t);
+    for (var i = 0; i < fl.length; i++) if (fl[i] && fl[i].en) return fl[i].en;
+    return [];
+  }
+  function enLinksHtml(t) {
+    var l = enLinks(t);
+    return l.length ? '<h3>In English</h3><ul>' + l.map(function (e) {
+      var name = esc(e[0]);
+      return '<li>' + (e[4] && T(e[4]) ? '<a href="#text-' + esc(e[4]) + '">' + name + '</a>' : e[2] ? '<a href="' + esc(e[2]) + '" rel="noopener">' + name + '</a>' : name) + (e[1] ? ' <span class="muted">' + esc(e[1]) + '</span>' : '') + badge(e[3]) + '</li>';
+    }).join('') + '</ul>' : '';
+  }
   function extLinks(t) {
     var fl = flags(t);
     for (var i = 0; i < fl.length; i++) if (fl[i] && fl[i].links) return fl[i].links;
@@ -556,8 +569,8 @@
       if (f.fam === 'tr' && !t[5]) return false;
       if ((f.fam === 'orig' || f.fam === 'origk') && t[5]) return false;
       if (f.fam === 'origk' && !(S.kids[t[0]] || []).length) return false;
-      if (f.fam === 'orignone' && (originalStatus(t) !== 'yes' || famIds(t[0]).length > 1)) return false;
-      if (f.fam === 'origen' && (originalStatus(t) !== 'yes' || t[1] === 'en' || famIds(t[0]).some(function (x) { return T(x) && T(x)[1] === 'en'; }))) return false;
+      if (f.fam === 'orignone' && (originalStatus(t) !== 'yes' || famIds(t[0]).length > 1 || enLinks(t).length)) return false;
+      if (f.fam === 'origen' && (originalStatus(t) !== 'yes' || t[1] === 'en' || famIds(t[0]).some(function (x) { return T(x) && (T(x)[1] === 'en' || enLinks(T(x)).length); }))) return false;
     }
     if (f.link) {
       if (f.link === 'none') { if (t[5]) return false; }
@@ -795,8 +808,8 @@
       (t[8] ? '<span' + (hasFlag(t, 'yb') ? ' title="The latest it can be: for example a book that prints it, or the writer\'s death"><b>Year:</b> by ' : '><b>Year:</b> ') + esc(t[8]) + '</span>' : '') + '<span class="pd pd-' + (t[10] || 'unk') + '" title="' + esc(t[11] || 'No print date or death date known') + '">' + PDLABEL[t[10] || ''] + '</span>' + '<span class="id">' + esc(id) + '</span></div>' +
       (ext ? '<div class="extlinks">' + ext + '</div>' : '') + notes.join('') + '</div>' +
       '<div class="two"><div class="section"><h2>Family of translations <span class="count">' + treeSize + ' text' + (treeSize === 1 ? '' : 's') + '</span></h2>' +
-      (flagVal(t, 'orig:') ? '<p class="muted">Original, not in these lists (' + esc(flagVal(t, 'orig:').split('|')[0]) + '): <i>' + esc(flagVal(t, 'orig:').split('|').slice(1).join('|')) + '</i>.</p>' : treeSize === 1 ? '<p class="muted">No translation or original of this text is recorded yet.</p>' : '') +
-      '<ul class="tree">' + nodeHtml(root, id, 0) + '</ul></div>' +
+      (flagVal(t, 'orig:') ? '<p class="muted">Original, not in these lists (' + esc(flagVal(t, 'orig:').split('|')[0]) + '): <i>' + esc(flagVal(t, 'orig:').split('|').slice(1).join('|')) + '</i>.</p>' : treeSize === 1 && !enLinks(t).length ? '<p class="muted">No translation or original of this text is recorded yet.</p>' : '') +
+      '<ul class="tree">' + nodeHtml(root, id, 0) + '</ul>' + enLinksHtml(t) + '</div>' +
       '<div class="section"><h2>Tunes</h2>' + tunesHtml + nordicForText(id) + '<h2>In hymnals</h2>' + apHtml + cpdlTextHtml(id) + '</div></div>' +
       familyTunesHtml(id) + '<div id="inbooks"></div><div id="journey"></div>' +
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
@@ -1252,7 +1265,8 @@
       '<li><span class="badge c">check</span> needs a look.</li><li><span class="badge x">rejected</span> a link once made and later disproved. Kept, with the reason, in scholar view only.</li></ul>' +
       '<p>Turn on <b>Scholar view</b> (top right) to see on every line the source, evidence tags (PR printed page; SC/JV Julian\'s scanned text; KN compiler\'s judgement) and the reasoning, and the full source record of each text and tune.</p>' +
       '<h2>Copyright status</h2><p>Each text carries a copyright label, worked out from dates; it is guidance, not legal advice. <b>Public domain</b>: printed in a book before 1931 (public domain in the United States), marked Public Domain on hymnary.org, or every credited author and translator died by 1930. <b>Likely public domain (life + 70)</b>: every credited person died 1931–1955 and no printing before 1931 was found; public domain where the term is life + 70 years, but check before using it in the United States. <b>Probably in copyright</b>: hymnary.org gives a copyright notice, or a credited person died in 1956 or later or is living. <b>Not known</b>: no print date or death date to go on. A revised wording can be in copyright even when the older version is free. Death dates come from the authority list (German National Library, GND). Melodies from Zahn (1889–1893) are all public domain; harmonizations in modern hymnals may not be.</p>' +
-      '<h2>Method</h2><p>Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed many of the open questions; the rest are marked probable or check. Quality control: seeded random samples in 16 batches (QC #2), an automated check of every row and a 500-row random sample (QC #3: serious-error rate at most about 1 % at 95 % confidence), and a full read of the last additions.</p>' +
+      '<h2>Method</h2><p>Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed many of the open questions; the rest are marked probable or check. Quality control: seeded random samples in 16 batches (QC #2), an automated check of every row and a 500-row random sample (QC #3: serious-error rate at most about 1 % at 95 % confidence), a full read of the additions made then, and a last sample before release 1.0 (QC #4, 2026-12-26: 288 links of every kind read one by one, 2 wrong, both marked probable; at 95 % confidence at most about 2.5 % of all links are wrong).</p>' +
+      '<p><b>Known to be weaker:</b> about 1,030 melody openings were read with medium confidence and not checked by ear (of 85 that were played, 35 had a wrong note), so do not rest a match on such an opening alone. Most tunes given for Landstad\'s hymnal of 1869 are marked probable, because the hymnal prints no notes. Finnish, Icelandic, Polish, Czech and Greenlandic texts were matched from first lines, credits and hymnal handbooks, not by comparing whole texts.</p>' +
       '<h2>Credit and license</h2><p>Compiled by John Hutchins. <b>CC0 1.0</b> for this project\'s own contributions: IDs, links, decisions, corrections and readings. Values drawn from the listed sources remain subject to those sources\' terms; see <a href="#sources">Sources</a>. Please credit the sources you use.</p>' +
       '<h2>How to cite</h2><p>Hutchins, John (comp.). <i>Tunes and Texts: Lutheran Hymns in German, Scandinavian and English</i>, release 0.9 (provisional, ' + esc(S.meta.built || '') + '). https://tunesandtexts.github.io/</p>' +
       '<h2>Data</h2><p>Every table is free to download: <a href="#data">CSV files and one Excel workbook</a>.</p>' +
@@ -1600,8 +1614,8 @@
         if (f.tune === 'own' && !tuneSplit(t[0]).own.length) return;
         if (f.tune === 'any' && !(S.byText[t[0]] || []).length && !S.nordic.byText[t[0]]) return;
         var fam = famIds(t[0]), langs = {};
-        fam.forEach(function (x) { if (x !== t[0] && T(x)) langs[T(x)[1]] = 1; });
-        if (f.into === 'any' ? fam.length > 1 : langs[f.into] || (f.into === 'no' && langs.nn)) return;
+        fam.forEach(function (x) { if (x !== t[0] && T(x)) langs[T(x)[1]] = 1; if (T(x) && enLinks(T(x)).length) langs.en = 1; });
+        if (f.into === 'any' ? fam.length > 1 || langs.en : langs[f.into] || (f.into === 'no' && langs.nn)) return;
         out.push([t[0], (S.apByText[t[0]] || []).length, Object.keys(langs)]);
       });
       out.sort(f.sort === 'az' ? function (a, b) { return T(a[0]).n.localeCompare(T(b[0]).n); } :

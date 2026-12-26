@@ -714,6 +714,32 @@ for tid, t in texts.items():
 # 2026-12-24: English texts: the oldest dated book here that has them (up to 1930), after the guidance so that it stays as it was
 for t in texts.values():
     if t[1] == 'en' and not t[8] and t[0] in _print and _print[t[0]] >= _young(t[0]): t[8] = str(_print[t[0]]); t[7] = t[7] + ['yb']
+# 2026-12-26: the year of the English translation itself, where Julian or the translator's own book gives it (it had been shown as "by 1907", the year of
+# Julian's dictionary). Julian's years are read from a scan and can belong to a German book named beside the translation, so: not before 1720 unless it is
+# Coverdale (1539) or the Gude and Godlie Ballatis (1567/68); never before the translator was 15; not when a German hymnal stands with it; for a
+# nameless translation before 1840 only with an English book named.
+_GER = re.compile(r'G\. ?B|Unv|Uhv|Geistr|Praxis|Sammlung|Gedichte|Kirchengeseng|Enchir|Gebet|Nachlese|YACHLESE|Freyling|L\. ?S\b', re.I)
+_ENG = re.compile(r'Moravian|H\. ?B|Hy[sl]|Ps\.|Coll|Hymn|Mag|Treas|Suppl|Lyra|Songs|Psal|Appendix', re.I)
+# working years of the translators met most often: a year outside them belongs to another book named in the same entry
+_WORK = {'Winkworth': (1853, 1878), 'Massie': (1850, 1887), 'Frances E. Cox': (1838, 1897), 'Borthwick': (1846, 1897), 'Findlater': (1850, 1886), 'John Kelly': (1866, 1904),
+         'Warner': (1855, 1915), 'Dunn': (1857, 1900), 'Russell': (1840, 1874), 'Woodward': (1890, 1934), 'Jacobi': (1720, 1750), 'Fry': (1845, 1868), 'Okel': (1740, 1794), 'Rimbach': (1895, 1941)}
+_neny = 0
+for r in rd('en_texts.csv'):
+    t = texts.get(r['EN ID']); y = _hint(r['Year (2026-12-09)']); src = r['Year source (2026-12-09)']
+    if not t or not y or y > 1930 or clean(r['Year kind (2026-12-09)']) != 'first published': continue
+    ref = clean(r['Julian']); who = clean(r['Translator (standard)'])
+    m = re.findall(r'\(([^()]*?%d)\)' % y, ref); at = m[0] if m else ''
+    if y < 1720 and not (y == 1539 and 'Coverdale' in who) and not (y in (1567, 1568) and re.search(r'Ball', ref + src)): continue
+    if y >= 1720 and _GER.search(at) and not _ENG.search(at.replace('G. B', '')): continue
+    if not who and 1720 <= y < 1840 and not _ENG.search(at): continue
+    if any(n in who and not a <= y <= z for n, (a, z) in _WORK.items()): continue
+    b = [_hint(p.get('born')) for p in _persons.get(t[0], [])]
+    if any(x and y < x + 15 for x in b): continue
+    pa = texts.get(t[5]); py = _hint(pa[8]) if pa else None
+    if py and y < py and 'yb' not in pa[7]: continue
+    if t[8] and int(t[8]) <= y: continue
+    t[8] = str(y); t[7] = [f for f in t[7] if f != 'yb']; _neny += 1
+print('English texts dated by their own first printing:', _neny)
 _pdc = collections.Counter(t[10] for t in texts.values())
 print('public domain guidance:', dict(_pdc))
 

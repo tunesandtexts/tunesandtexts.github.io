@@ -53,6 +53,7 @@ NEWM={'Second melody printed for this hymn (1875, 1893)':'Another melody that Li
  'Notes compared':"Whether the melody is one of Zahn's, or its opening was compared with Zahn's without a match.",
  'Original or translation':'original = written in Danish or Norwegian; translation = from another language.',
  'Printed in a dated book by (year, 2026-12-23)':'Year of a dated book that prints this text: the text is at latest from that year.','Printed in a dated book: which (2026-12-23)':'Where that is stated: the clause in Zahn\'s notes on a melody, or the page in Fischer.',
+ 'Text incipit (corrected)':'First line as the site shows it, where the printed one carries a label or lists two texts; empty = as printed. The reason stands in "Correction basis".','Also sung to (Zahn no., 2026-12-26)':'Zahn tune under which Zahn prints this text as a second text, although it is not in his register of first lines.',
  'Author (corrected or added, 2026-12-23)':'Writer added from Fischer where Zahn prints none, or put right where he was misread or joined to a namesake; comes before the other author columns.','Author basis (2026-12-23)':'Where that writer comes from.',
  'Language':'Language of the text (Finnish; Icelandic; Faroese; Czech of the Tranoscius tradition; Slovak; Polish; Lithuanian; Greenlandic; Spanish).',
  'First line correction (QC3 2026-11-20)':'Corrected first line (QC #3: OCR damage in Zahn\'s register; the register spelling is kept in "Register spelling(s) if different").','First line correction basis (QC3)':'Basis for that correction.',

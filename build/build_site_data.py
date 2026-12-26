@@ -310,7 +310,7 @@ for r in rd('zahn_tunes.csv'):
     author = clean(r['Text author (corrected)']) or clean(r['Text author'])
     scan = f'https://archive.org/details/{ARCH[vol]}/page/{page}/mode/1up' if vol in ARCH and page.isdigit() else ''
     tunes.append([no, ROMAN.get(vol, vol), page, clean(r['Meter type']), clean(r['Syllable pattern']),
-                  clean(r['Text incipit']), author, comp, src, yr, clean(r['Key signature']),
+                  clean(r.get('Text incipit (corrected)')) or clean(r['Text incipit']), author, comp, src, yr, clean(r['Key signature']),
                   clean(r['Time signature']), clean(r['Melodic incipit']), clean(r['Confidence']),
                   clean(r['Intervals (semitones)']), clean(r['Same melody as (Zahn)']), scan,
                   clean(r['Duplicate of row']), clean(r['Bibl. no.']), clean(r['Bibl. link']), TSP.get(r['Zahn no.'], '')])   # 20: scan of the cited page (2026-12-17)   # 18, 19: Zahn vol. 6 source no. and how it was tied (2026-12-16)
@@ -346,6 +346,11 @@ for r in rd('zahn_text_tune_links.csv'):
     for no in tune_nos(r['Zahn no(s). in master']):
         link(r['Text ID'], no, rel, '', 'Zahn register (vol. V) p. ' + clean(r['Register page (Zahn vol. V)']) + '; tune in vol. ' + clean(r['Tune in Zahn vol.']) + ('; ' + clean(r['Register note']) if clean(r['Register note']) else ''))
     add_detail(r['Text ID'], 'Zahn register: text–tune link (zahn_text_tune_links.csv)', row_fields(r))
+
+# 2026-12-26: second texts that Zahn prints under a melody (e.g. 8632 b), for German texts that are not in his register
+for r in rd('de_texts_added.csv'):
+    for no in tune_nos(r.get('Also sung to (Zahn no., 2026-12-26)', '')):
+        link(r['Text ID'], no, 'also', '', clean(r['Note']))
 
 
 def rel_of(s):

@@ -1,8 +1,8 @@
-# Data dictionary — Tunes and Texts: Lutheran Hymns in German, Scandinavian and English, release 0.9 (provisional, under review)
+# Data dictionary — Tunes and Texts: Lutheran Hymns in German, Scandinavian and English, release 1.0
 
-Generated 2026-12-22 from the 0.9 CSV export (DATA v223, Zahn tune master v19, Zahn texts and links v20; columns trimmed per SOURCE_AUDIT.csv are not listed). One section per CSV file: every column, how many rows have a value, an example, and what it means. Columns ending in **URL** hold the link that the spreadsheet cell to their left carried (Zahn scan, hymnary.org page, Julian page, source scan).
+Generated from the CSV files of release 1.0 (DATA v266, Zahn tune master v21, Zahn texts and links v31; columns trimmed per SOURCE_AUDIT.csv are not listed). One section per CSV file: every column, how many rows have a value, an example, and what it means. Columns ending in **URL** hold the link that the spreadsheet cell to their left carried (Zahn scan, hymnary.org page, Julian page, source scan).
 
-**IDs:** tunes = Zahn no. (with a/b/c variant); texts = DE-/DA-/NO-/SV-/FI-/CS-/SK-/PL-/ES- + number (DE-00001–05897 from Zahn's register, higher DE numbers added by us — provisional unless a source is given); English = EN-xxxxx; sources = vol. VI bibliography numbers.
+**IDs:** tunes = Zahn no. (with a/b/c variant); texts = DE-/DA-/NO-/SV-/FI-/CS-/SK-/PL-/ES- + number (DE-00001–05897 from Zahn's register, higher DE numbers added by this project); English = EN-xxxxx; sources = vol. VI bibliography numbers.
 **Status words:** confirmed (checked against the source or two agreeing sources) / probable / check (needs a look) / structural (implied by another link).
 **Evidence tags in 'DE link basis' (Julian rows, DATA v24 on):** PR printed page (certain) · SC Julian's scanned text, IMSLP copy (probable) · JV Julian 1907 scanned text, archive.org (probable) · KN Claude's judgement only (probable).
 **Anonymisation:** the project owner's review columns are headed "Owner's review …"; notes say "owner".

@@ -214,7 +214,7 @@ s = re.sub(r'## Scope\n\n.*?(?=## What this is)', '', s, flags=re.S)
 s = s.replace('## What this is', scope + '## What this is', 1)
 QC4 = ("- **QC #4** (2026-12-26, DATA v265, before release 1.0): a random sample of 288 links of every kind, read one by one. Translation links: 202 read, 2 wrong (none of the 92 without a label, 2 of the 110 marked probable). "
        "Tune links: 45 read, English links to Danish and Norwegian hymns: 25, links to a scanned page: 16 opened; none wrong. At 95 % confidence at most about 2.5 % of all links are wrong. The writers of 1,501 German hymns were compared with hymnary.org; the differences that a second source confirmed are corrected in DATA v266.\n"
-       "\n**Not checked, and known to be weaker:**\n- About 1,030 of the melody openings in `zahn_incipits.csv` were read with medium confidence and have not been checked by ear. Of 85 that were played, 35 had a wrong note (5.3 % of the notes), so do not rest a match on such an opening alone.\n"
+       "\n**Not checked, and known to be weaker:**\n- About 1,030 of the melody openings in `zahn_tunes.csv` (column 'Melodic incipit') were read with medium confidence and have not been checked by ear. Of 85 that were played, 35 had a wrong note (5.3 % of the notes), so do not rest a match on such an opening alone.\n"
        "- Most tunes given for Landstad's hymnal of 1869 are marked probable: the hymnal prints no notes, and the tune is taken from the melody books made for it.\n"
        "- Texts in Finnish, Icelandic, Polish, Czech and Greenlandic have been matched from first lines, credits and hymnal handbooks, not by comparing whole texts.\n\n")
 s = re.sub(r'- \*\*QC #4\*\*.*?(?=## Method)', '', s, flags=re.S)

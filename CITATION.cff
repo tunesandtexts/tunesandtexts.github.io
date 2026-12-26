@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite the release number. A DOI will be given with release 1.0."
+message: "If you use this dataset, please cite it with its release number and DOI."
 title: "Tunes and Texts: Lutheran Hymns in German, Scandinavian and English"
-version: "0.9 (provisional, under review)"
-date-released: 2026-12-14
+version: "1.0"
+doi: 10.5281/zenodo.25663175
+date-released: 2026-12-26
 type: dataset
 authors:
   - family-names: Hutchins

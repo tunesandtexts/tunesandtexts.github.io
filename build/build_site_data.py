@@ -757,7 +757,7 @@ dsz = 0
 for b, d in details.items():
     dsz += dump(f'details/{b}.json', d)
 langs = collections.Counter(t[1] for t in texts.values())
-meta = {'built': datetime.date.today().isoformat(), 'release': '0.9 provisional',
+meta = {'built': datetime.date.today().isoformat(), 'release': '1.0',
         'base': (lambda m: f'DATA v{m.group(1)}, Zahn master v{m.group(2)}, Zahn texts and links v{m.group(3)}' if m else '')(
             re.search(r'DATA v(\d+), Zahn master v(\d+) and Zahn texts and links v(\d+)', open(os.path.join(REL, 'README.md'), encoding='utf-8').read())),
         'texts': len(texts), 'langs': langs, 'tunes': sum(1 for tu in tunes if not tu[17]), 'links': len(links),

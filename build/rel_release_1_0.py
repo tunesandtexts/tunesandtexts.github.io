@@ -5,7 +5,8 @@
 Usage: python3 rel_release_1_0.py <release dir> <repo dir> <date> <DATA version> <master version> <texts version>"""
 import sys, re, csv, json, shutil, collections, os
 R, REPO, DATE, DV, MV, TV = sys.argv[1:7]
-VER, DOI = '1.0', '10.5281/zenodo.25663175'
+VER, DOI, RDATE, RDV = '1.0', '10.5281/zenodo.25663175', '2026-12-26', '266'   # the published release; later data updates keep it and add a 'since' line
+SINCE = json.load(open(os.path.join(REPO, 'build', 'since_release.json'), encoding='utf-8'))   # [[date, DATA version, text], ...], newest first
 TITLE = 'Tunes and Texts: Lutheran Hymns in German, Scandinavian and English'
 rd = lambda n: list(csv.DictReader(open(f'{R}/data/core/{n}', encoding='utf-8-sig')))
 get = lambda f: open(f'{R}/{f}', encoding='utf-8').read()
@@ -32,11 +33,11 @@ what = f"""A linked index of Lutheran hymn **tunes** and **texts**. The question
 - **{n(len(ol))} texts in other languages**: Finnish {n(C['FI'])}, Icelandic {n(C['IS'])}, Greenlandic {n(C['KL'])}, Polish {n(C['PL'])}, Czech {n(C['CS'])}, Lithuanian {n(C['LT'])}, Slovak {n(C['SK'])}, Spanish {n(C['ES'])}, Faroese {n(C['FO'])}.
 
 **No hymn texts are included**: only first lines, authors, translators and sources, as in Julian's *Dictionary of Hymnology*."""
-cite = f"Hutchins, John (comp.). *{TITLE}*, release {VER} ({DATE}). https://doi.org/{DOI}"
+cite = f"Hutchins, John (comp.). *{TITLE}*, release {VER} ({RDATE}). https://doi.org/{DOI}"
 folders = sec('Folders')
 new = f"""# {TITLE}
 
-Release {VER}, {DATE}. DOI: [{DOI}](https://doi.org/{DOI}). Compiled by John Hutchins.
+Release {VER}, {RDATE}{', with later additions (data updated ' + DATE + ')' if DV != RDV else ''}. DOI: [{DOI}](https://doi.org/{DOI}). Compiled by John Hutchins.
 
 Built {DATE} from the working database DATA v{DV}, Zahn master v{MV} and Zahn texts and links v{TV}. Links marked *probable* or *check* may still change in later releases; the changes are listed in `CHANGELOG.md`.
 
@@ -77,14 +78,15 @@ Built {DATE} from the working database DATA v{DV}, Zahn master v{MV} and Zahn te
 {sec('Corrections')}
 """
 put('README.md', new)
+since = '## Since release ' + VER + '\n' + '\n'.join(f'- **{a} (DATA v{b}):** {t}' for a, b, t in SINCE) + '\n\n' if SINCE else ''
 c = get('CHANGELOG.md'); body = c.split('# Changelog (DATA versions)', 1)[1].strip()
 put('CHANGELOG.md', f"""# Changelog
 
 ## Releases
-- **{VER} ({DATE}, DATA v{DV}):** first release with a DOI ({DOI}). Since 0.9: the Danish, Norwegian and Swedish texts grew from 1,106 to {n(len(sc))} and the other languages to {n(len(ol))}; the hymnals of Thomissøn 1569, Kingo 1699, Pontoppidan 1740, Guldberg 1778 and Landstad 1869 were worked through hymn by hymn; a Nordic tune index of {n(nt)} melodies; links to scanned pages; English translations shown on the pages of Danish and Norwegian hymns; a last accuracy check over the whole data.
+- **{VER} ({RDATE}, DATA v{RDV}):** first release with a DOI ({DOI}). Since 0.9: the Danish, Norwegian and Swedish texts grew from 1,106 to 3,206 and the other languages to 3,225; the hymnals of Thomissøn 1569, Kingo 1699, Pontoppidan 1740, Guldberg 1778 and Landstad 1869 were worked through hymn by hymn; a Nordic tune index of {n(nt)} melodies; links to scanned pages; English translations shown on the pages of Danish and Norwegian hymns; a last accuracy check over the whole data.
 - **0.9 (2026-11-20, provisional):** sent out for review.
 
-## From 0.9 to {VER}
+{since}## From 0.9 to {VER}
 {recent}
 
 ## Versions of the working database
@@ -92,7 +94,7 @@ put('CHANGELOG.md', f"""# Changelog
 """)
 d = get('DATA_DICTIONARY.md')
 d = d.replace('release 0.9 (provisional, under review)', f'release {VER}')
-d = re.sub(r'Generated \S+ from the 0\.9 CSV export \(DATA v\d+, Zahn tune master v\d+, Zahn texts and links v\d+;', f'Generated from the CSV files of release {VER} (DATA v{DV}, Zahn tune master v{MV}, Zahn texts and links v{TV};', d)
+d = re.sub(r'Generated \S+ from the 0\.9 CSV export \(DATA v\d+, Zahn tune master v\d+, Zahn texts and links v\d+;', f'Generated from the CSV files of release {VER}{' with later additions' if DV != RDV else ''} (DATA v{DV}, Zahn tune master v{MV}, Zahn texts and links v{TV};', d)
 d = d.replace('higher DE numbers added by us — provisional unless a source is given', 'higher DE numbers added by this project')
 put('DATA_DICTIONARY.md', d)
 q = get('SOURCES.md').replace('**Provisional (0.9).** The actions', '**Audit.** The actions')
@@ -102,7 +104,7 @@ message: "If you use this dataset, please cite it with its release number and DO
 title: "{TITLE}"
 version: "{VER}"
 doi: {DOI}
-date-released: {DATE}
+date-released: {RDATE}
 type: dataset
 authors:
   - family-names: Hutchins

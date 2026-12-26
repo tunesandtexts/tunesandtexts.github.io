@@ -81,7 +81,7 @@ csvs.sort(key=lambda p: (order.get(os.path.basename(os.path.dirname(p)), 9), os.
 readme_ws = wb.create_sheet('README')
 readme_ws.append(['Tunes and Texts: Lutheran Hymns in German, Scandinavian and English — release 1.0'])
 _b = re.search(r'[Bb]uilt (\d{4}-\d\d-\d\d) from the working database (DATA v\d+), (Zahn master v\d+) and (Zahn texts and links v\d+)', readme)   # 2026-12-22: version line taken from the README
-readme_ws.append([f'Built from {_b.group(2)}, {_b.group(3)}, {_b.group(4)} (release 1.0, {_b.group(1)}; https://doi.org/10.5281/zenodo.25663175). One sheet per CSV file in data/; columns are explained in DATA_DICTIONARY.md.'])
+readme_ws.append([f'Built from {_b.group(2)}, {_b.group(3)}, {_b.group(4)} (release 1.0 and later additions, {_b.group(1)}; https://doi.org/10.5281/zenodo.25663175). One sheet per CSV file in data/; columns are explained in DATA_DICTIONARY.md.'])
 readme_ws.append(['CC0 1.0 for the project\'s own contributions; values drawn from sources remain subject to their terms (SOURCES.md).'])
 readme_ws.append([])
 readme_ws.append(['Sheet', 'File', 'Rows', 'Columns'])
@@ -117,7 +117,7 @@ for p in csvs:
     readme_ws.append([sheet, rel, max(0, len(rows) - 1), len(rows[0]) if rows else 0])
 readme_ws.column_dimensions['A'].width = 34
 readme_ws.column_dimensions['B'].width = 52
-xlsx = os.path.join(REPO, 'downloads', 'Tunes_and_Texts_1.0.xlsx')
+xlsx = os.path.join(REPO, 'downloads', 'Tunes_and_Texts.xlsx')
 wb.save(xlsx)
 
 # 5. file list for the site's data page

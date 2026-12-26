@@ -1247,7 +1247,7 @@
     var m = S.meta, L = m.langs || {};
     view('<div class="prose"><h1>About Tunes and Texts</h1>' +
       '<p><b>Tunes and Texts: Lutheran Hymns in German, Scandinavian and English</b> is a linked index of Lutheran hymn tunes and texts. It answers one question: which tune goes with this text, where does the text come from, and is there already a translation?</p>' +
-      '<p>This is <b>release 1.0</b>. Its data are archived under the DOI <a href="https://doi.org/10.5281/zenodo.25663175">10.5281/zenodo.25663175</a>. Corrections are welcome and go into later releases.</p>' +
+      '<p>This is <b>release 1.0</b>. Its data are archived under the DOI <a href="https://doi.org/10.5281/zenodo.25663175">10.5281/zenodo.25663175</a>.' + (/v266\b/.test(m.base) ? '' : ' Hymns added since then are included here (data updated ' + esc(m.built) + ').') + ' Corrections are welcome and go into later releases.</p>' +
       '<h2>What is in it</h2><ul>' +
       '<li><b>' + fmt(m.tunes) + ' tunes</b>: every melody in Johannes Zahn, <i>Die Melodien der deutschen evangelischen Kirchenlieder</i> (6 vols., 1889–1893), with its source, meter and opening notes, and a link to the scan.</li>' +
       '<li><b>' + fmt(L.de || 0) + ' German texts</b>: Zahn\'s text register, and texts added by this project from Julian, hymnary.org, Carver\'s Hymnoglypt and the Kirchen-Gesangbuch of 1862.</li>' +
@@ -1287,7 +1287,7 @@
       files.forEach(function (f) { var g = f.path.split('/').slice(0, -1).join('/') || 'docs'; (groups[g] = groups[g] || []).push(f); });
       $('#dl', v).innerHTML = '<h1>Download the data</h1><p>All files are UTF-8 CSV, CC0 for the project\'s own work (see <a href="#sources">Sources</a> for the terms of the values drawn from sources). Columns are explained in <a href="DATA_DICTIONARY.md">DATA_DICTIONARY.md</a>.</p>' +
         (/github\.io$|localhost|127\.0\.0\.1/.test(location.hostname) ? '' : '<p class="notice amber">This is the private preview: the files below download from the GitHub site once it is live, not from here.</p>') +
-        '<p><a class="btn primary" href="downloads/Tunes_and_Texts_1.0.xlsx">Excel workbook, all tables (.xlsx)</a></p>' +
+        '<p><a class="btn primary" href="downloads/Tunes_and_Texts.xlsx">Excel workbook, all tables (.xlsx)</a></p>' +
         '<h2>Data feed</h2><p>Every text, tune, Nordic tune and Zahn source is also a small JSON file of its own, with links to the records it points to: <span class="mono">api/text/DE-03931.json</span>, <span class="mono">api/tune/5142.json</span>, <span class="mono">api/nordic/DK-T0004.json</span>, <span class="mono">api/source/21.json</span>. <a href="api/index.json">api/index.json</a> lists what is there.</p>' +
         Object.keys(groups).sort().map(function (g) {
           return '<h2 class="mono" style="font-size:1rem">' + esc(g) + '</h2><div class="tablewrap"><table><thead><tr><th>File</th><th class="num">Rows</th><th class="num">Size</th></tr></thead><tbody>' +

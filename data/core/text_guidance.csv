@@ -381,7 +381,7 @@ DA-0144,da,Alleneste Gud y himmerig / wære loff,translation,DE-00295,4457,,,pub
 DA-0145,da,Alleluia thet bør oss altyd siunge,translation,DE-01676,1625a 1626 1627 1628,,,public domain,known by 1569
 DA-0146,da,O Wor fader wy bede teg,translation,DE-05103,7747,,,public domain,known by 1569
 DA-0147,da,Till teg rober ieg aff hiertens grund,translation,DE-00513,4437 4438a 4438b,,,public domain,known by 1575
-DA-0148,da,Loffuer Gud y fromme Christne,translation,DE-03511,5357,,,public domain,known by 1569
+DA-0148,da,Loffuer Gud y fromme Christne,translation,DE-03511,5357,5359,,public domain,known by 1569
 DA-0149,da,Jesus Christ wor frelsermand / then ther,translation,DE-03148,1976 1977 1978,,,public domain,known by 1569
 DA-0150,da,O Christe hwor wor thyn kundskab,translation,DE-08052,,,,public domain,known by 1569
 DA-0151,da,O Herre Gud aff himmerig,translation,DE-00063,4431 4432a,,7246,public domain,known by 1569
@@ -395,11 +395,11 @@ DA-0158,da,Gvd lod røst aff skyen lyde,translation,DE-01163,,,,public domain,kn
 DA-0159,da,Ver glad oc fro alle christenhed,translation,DE-03941,4427 4428 4429a,4429b,,public domain,known by 1575
 DA-0160,da,Forlæ oss met fred nadelige,translation,DE-05126,1945a,,,public domain,known by 1569
 DA-0161,da,Vi tro paa almectigste Gud / som skapt,translation,DE-05685,36,,,public domain,known by 1575
-DA-0162,da,Wi tro alsammen paa en Gud som hiemmel oc,translation,DE-05682,7971,,,public domain,known by 1569
+DA-0162,da,Wi tro alsammen paa en Gud som hiemmel oc,translation,DE-05682,7971,,3615,public domain,known by 1569
 DA-0163,da,Nv bede wi den Helligand vdi en ret tro,translation,DE-03927,2029a 2029b,2029c 2029d,,public domain,known by 1575
 DA-0164,da,Jesus Christus er vor frelsermand /,translation,DE-03148,,1576,,public domain,known by 1575
 DA-0165,da,Wor Gud han er saa sterck en borg,translation,DE-01327,7377a 7377b 7377c 7378 7379,7377d,,public domain,first printed 1533
-DA-0166,da,Kyrieleyson Gud Fader forbarme dig,translation,DE-02257,8613 8614,,8607a,public domain,known by 1529
+DA-0166,da,Kyrieleyson Gud Fader forbarme dig,original,DA-0166,,,8607a,public domain,known by 1529
 DA-0167,da,Gvd fader i hiemmelen skaber min /... /... /,translation,DE-00617,8133 8450,,,public domain,known by 1569
 DA-0168,da,O Herre Gud / det kommer nw vd,translation,DE-04263,5690,,,public domain,known by 1569
 DA-0169,da,O Gud forbarme dig offuer mig,translation,DE-01414,5851 5852,,,public domain,known by 1575
@@ -412,7 +412,7 @@ DA-0175,da,O Herre frels mig oc døm min sag,translation,DE-08065,,,,public doma
 DA-0176,da,Verdens veide met sit Belde,original,DA-0176,,,,public domain,known by 1569
 DA-0177,da,Det hende sig Esaie Prophet,translation,DE-03001,8534,,,public domain,known by 1575
 DA-0178,da,Benaade oss o Herre Gud,translation,DE-05126,1945a,,,public domain,known by 1569
-DA-0179,da,leg raaber til dig o Herre Christ,translation,DE-02725,7400,,,public domain,known by 1569
+DA-0179,da,leg raaber til dig o Herre Christ,translation,DE-02725,,7400,,public domain,known by 1569
 DA-0180,da,Dig lacker ieg kære Herre,translation,DE-02603,5354b,5354a,,public domain,known by 1569
 DA-0181,da,O Gud din godhed tacke wi,translation,DE-04198,4493b 4494,,,public domain,known by 1569
 DA-0182,da,Vden Herren opholder vort huss och gaard,translation,DE-05727,4474,,,public domain,known by 1553
@@ -485,7 +485,7 @@ DA-0248,da,Herre Gud hielp mig / ieg raaber til dig,translation,DE-08055,,,,publ
 DA-0249,da,Huad min Gud vil det skee alle tid,translation,DE-05313,7568 7569 7570,,,public domain,known by 1569
 DA-0250,da,Sancte Pouels ord oss følge bør,translation,DE-03377,4497a,4497b,,public domain,known by 1569
 DA-0251,da,Aff muld oc lord Gud Adam skabte,translation,DE-01840,417b 503,,,public domain,known by 1569
-DA-0252,da,Vaager op i Christen alle / vaager,translation,DE-05222,5372b 5372d,5372c,,public domain,known by 1569
+DA-0252,da,Vaager op i Christen alle / vaager,translation,DE-05222,5372b 5372d,5372c,5359,public domain,known by 1569
 DA-0253,da,I Fromme Christen værer kiøn,translation,DE-02866,364,,,public domain,known by 1569
 DA-0254,da,Sancte Pouel sine Corinther / vnderuiste,translation,DE-04613,366,,,public domain,known by 1569
 DA-0255,da,Om Himmerigs Rige saa ville wi tale,original,DA-0255,,,,public domain,known by 1569
@@ -530,7 +530,7 @@ DA-0293,da,Nu bede vi den Helligånd,translation,DE-03927,2029a 2029b,2029c 2029
 DA-0294,da,"Kom, Helligånd, Gud Herre from",translation,DE-03252,7445a 7445b 7445c,,,public domain,first printed 1529
 DA-0295,da,"Helligånd, vor sorg du slukke",translation,DE-04100,6588 6589 6590 6591 6592 6593,,,public domain,first printed 1837
 DA-0296,da,Sandheds tolk og taler,translation,DE-07939,,,,public domain,first printed 1861
-DA-0297,da,"Kom, regn af det høje! lad jorden oplives",translation,DE-03259,6962 6963 6964 6965 6966,,,public domain,first printed 1734
+DA-0297,da,"Kom, regn af det høje! lad jorden oplives",translation,DE-03259,6963 6964 6965 6966,6962,,public domain,first printed 1734
 DA-0298,da,"Kom, store Gud, o Helligånd",translation,DE-02144,7388 7389,,7377d,not known,
 DA-0299,da,Vor Gud han er så fast en borg,translation,DE-01327,,,,public domain,first printed 1533
 DA-0300,da,Var Gud ej med os denne stund,translation,DE-05241,4434 4435,,4430,public domain,first printed 1810
@@ -565,7 +565,7 @@ DA-0328,da,Den snævre vej er bred nok til Guds rige,translation,DE-00993,1827 1
 DA-0329,da,"Det koster mer, end man fra først betænker",translation,DE-08006,,,,public domain,first printed 1735
 DA-0330,da,Så tag mig da ved hånden,translation,DE-04875,5234 5235,,,public domain,first printed 1874
 DA-0331,da,Vægter! vil det mørke rige,translation,DE-02538,3542,,,public domain,first printed 1734
-DA-0332,da,O du store sejervinder,translation,DE-04119,6709 6710 6711,6699,,public domain,first printed 1740
+DA-0332,da,O du store sejervinder,translation,DE-04119,6710 6711,6699 6709,,public domain,first printed 1740
 DA-0333,da,"O Jesus, som er kommet at",translation,DE-07994,,,,public domain,first printed 1739
 DA-0334,da,"O, kommer hid dog til Guds Søn",translation,DE-03295,2496a 2496b 2496c,,,public domain,first printed 1569
 DA-0335,da,Stille er min sjæl til Gud,translation,DE-03753,,,3432b,public domain,first printed 1734
@@ -589,10 +589,10 @@ DA-0352,da,Sig månen langsomt hæver,translation,DE-00983,2322 2323 2324,,,publ
 DA-0353,da,Jeg er træt og går til ro,translation,DE-03856,1245 1246 1248,,,public domain,first printed 1846
 DA-0354,da,"Fryd dig, du Christi bruud",original,DA-0354,,,,public domain,known by 1699
 DA-0355,da,"Vær glad, du hellige christenhed",original,DA-0355,,,,public domain,known by 1533
-DA-0356,da,O! stierners Skaber i himmelske huus,original,DA-0356,,,,public domain,known by 1553
+DA-0356,da,O! stierners Skaber i himmelske huus,translation,DE-00700,,,346,public domain,known by 1553
 DA-0357,da,Store Gud og Frelsermand,original,DA-0357,,,,public domain,first printed 1689
-DA-0358,da,Al den gandske christenhed,original,DA-0358,,,,public domain,known by 1569
-DA-0359,da,Nu er født os Jesus Christ,translation,DE-04582,8573,,,public domain,known by 1529
+DA-0358,da,Al den gandske christenhed,original,DA-0358,,8573,4816c,public domain,known by 1569
+DA-0359,da,Nu er født os Jesus Christ,original,DA-0359,,,,public domain,known by 1529
 DA-0360,da,"Op, glædes alle, glædes nu",original,DA-0360,,,,public domain,first printed 1689
 DA-0361,da,Den signede dag er os beteed,original,DA-0361,,,,public domain,known by 1569
 DA-0362,da,"Søde Jesu, festens Fyrste",original,DA-0362,,,,public domain,first printed 1689
@@ -620,13 +620,13 @@ DA-0383,da,Gud skee lof! Jesus renser mig,translation,DE-05907,,,,public domain,
 DA-0384,da,Maria hun er en jomfru reen,original,DA-0384,,,,public domain,first printed 1569
 DA-0385,da,Nu kom her bud fra Engle-chor,original,DA-0385,,,,public domain,first printed 1689
 DA-0386,da,"Op, hierte, hu, op, siel og sind",original,DA-0386,,,,public domain,known by 1699
-DA-0387,da,"Jesu Christ, dig takke vi",translation,DE-05669,,,6364,public domain,known by 1569
+DA-0387,da,"Jesu Christ, dig takke vi",original,DA-0387,,,,public domain,known by 1569
 DA-0388,da,"See, hvor nu Jesus træder Hen til den",original,DA-0388,,,,public domain,first printed 1689
 DA-0389,da,O! Gud vor Fader i evighed,original,DA-0389,,,,public domain,known by 1569
 DA-0390,da,"Det hellige kors, vor Herre",original,DA-0390,,,,public domain,first printed 1553
 DA-0391,da,O! hierte kiere Jesu Christ,original,DA-0391,,,,public domain,known by 1640
 DA-0392,da,"Trods kors og død, Trods satans helved-hær!",original,DA-0392,,,,public domain,known by 1699
-DA-0393,da,"Jesu, sielens lyse dag",original,DA-0393,,,,public domain,known by 1740
+DA-0393,da,"Jesu, sielens lyse dag",translation,DE-03090,,,6283a,public domain,known by 1740
 DA-0394,da,Naar jeg min Jesu piinsels-færd,original,DA-0394,,,,public domain,known by 1740
 DA-0395,da,"O! verden, kom at skue",translation,DE-04492,,,2293a,public domain,known by 1740
 DA-0396,da,O! ansigt høyt forhaanet,original,DA-0396,,,,public domain,known by 1740
@@ -663,7 +663,7 @@ DA-0426,da,"O! kiereste siel, op at vaage",original,DA-0426,,,,public domain,fir
 DA-0427,da,Fra døde opstod den Herre Christ,translation,DE-01466,,,192a 192b,public domain,known by 1699
 DA-0428,da,Som den gyldne soel frembryder,original,DA-0428,,,,public domain,first printed 1689
 DA-0429,da,Saa har al verden da den trøst,original,DA-0429,,,,public domain,known by 1699
-DA-0430,da,Opstanden er Christus vor Herre,original,DA-0430,,,,public domain,known by 1699
+DA-0430,da,Opstanden er Christus vor Herre,translation,DE-01466,,,,public domain,known by 1699
 DA-0431,da,Hvad er dog paaske sød og bliid,original,DA-0431,,,,public domain,first printed 1734
 DA-0432,da,"Hører, I som græde",original,DA-0432,,,,public domain,first printed 1734
 DA-0433,da,"I christne, reiser eder snart",translation,DE-07226,,,,public domain,known by 1740
@@ -717,7 +717,7 @@ DA-0480,da,O! viin-gaards-mand,original,DA-0480,,,,public domain,known by 1699
 DA-0481,da,Saa from og god Min Hyrde Jesus er,original,DA-0481,,,,public domain,known by 1699
 DA-0482,da,Ach! himmel-søde ord af Jesu læber flyde,original,DA-0482,,,,public domain,known by 1740
 DA-0483,da,"Staa, Ephraim, betænk dog dig",translation,DE-04938,,,5658 5659,public domain,known by 1740
-DA-0484,da,"Nu Gud være lovet, som",translation,DE-07199,,,,public domain,known by 1740
+DA-0484,da,"Nu Gud være lovet, som",translation,DE-03952,,3504,,public domain,known by 1740
 DA-0485,da,"Enhver, som troer, og bliver døbt",original,DA-0485,,,,public domain,first printed 1689
 DA-0486,da,"Vor Herre Jesus Christ, Guds Søn",original,DA-0486,,,,public domain,known by 1575
 DA-0487,da,Christus vor Herre og Skaber kier,original,DA-0487,,,,public domain,known by 1575
@@ -760,8 +760,8 @@ DA-0523,da,"O! Jesu, see min skam og vee",original,DA-0523,,,,public domain,know
 DA-0524,da,Ach! hvor er synden slem og leed!,original,DA-0524,,,,public domain,known by 1740
 DA-0525,da,Hvo kand ey glædes hiertelig,original,DA-0525,,,,public domain,known by 1699
 DA-0526,da,Hvo kand betale syndsens sold,original,DA-0526,,,,public domain,known by 1699
-DA-0527,da,Gud Fader og Søn og Hellig Aand,original,DA-0527,,,,public domain,first printed 1569
-DA-0528,da,Guds Søn hand sagde self disse ord:,translation,DE-03295,,,4430,public domain,known by 1575
+DA-0527,da,Gud Fader og Søn og Hellig Aand,original,DA-0527,,4427,,public domain,first printed 1569
+DA-0528,da,Guds Søn hand sagde self disse ord:,original,DA-0528,,,,public domain,known by 1575
 DA-0529,da,"O! kiere siel, fald ydmyg ned",original,DA-0529,,,,public domain,known by 1699
 DA-0530,da,Saa skal dog satans rige,original,DA-0530,,,,public domain,first printed 1689
 DA-0531,da,Den dumme aand og dievel,original,DA-0531,,,,public domain,known by 1699
@@ -802,7 +802,7 @@ DA-0565,da,Dine vunders huler,translation,DE-03073,,,8032,public domain,known by
 DA-0566,da,Du bliver altid dog,translation,DE-07476,,,,public domain,known by 1740
 DA-0567,da,Hvorfor skulde jeg forsage,translation,DE-05250,6469a,,,public domain,known by 1740
 DA-0568,da,Mit barn frygt Den sande Gud,original,DA-0568,,,,public domain,known by 1699
-DA-0569,da,Hvo som vil leve christe-lig,translation,DE-03788,1956,,,public domain,known by 1569
+DA-0569,da,Hvo som vil leve christe-lig,translation,DE-03788,1956,,8573,public domain,known by 1569
 DA-0570,da,"Jeg beder dig, Fader i himmerig",original,DA-0570,,,,public domain,known by 1699
 DA-0571,da,Hiertelig kier haver jeg dig Herr',translation,DE-02398,8326,,8303,public domain,known by 1699
 DA-0572,da,Hvo som Christi kors vil pryde,original,DA-0572,,,,public domain,known by 1569
@@ -826,17 +826,17 @@ DA-0589,da,"Opløs du dog, min Gud! de baand",translation,DE-01395,3216,,,public
 DA-0590,da,"O! Frelser, som er lys og livet",translation,DE-06161,,,,public domain,known by 1740
 DA-0591,da,Herre Gud du som min Fader est,translation,DE-02220,,,350a,public domain,first printed 1634
 DA-0592,da,"Gak sorg og klag, Fryd dig, hver Christi lem",original,DA-0592,,,,public domain,known by 1699
-DA-0593,da,"O! Herre Gud, hvor gaaer det til",original,DA-0593,,,,public domain,known by 1699
+DA-0593,da,"O! Herre Gud, hvor gaaer det til",translation,DE-00081,,,2561,public domain,known by 1699
 DA-0594,da,"Op, vaag og beed",original,DA-0594,,,,public domain,first printed 1735
 DA-0595,da,Hvad fattes mig? hvi er jeg dog,original,DA-0595,,,,public domain,first printed 1735
-DA-0596,da,"Giør dig dog, min aand, bereed",translation,DE-03545,6277 6278,,,public domain,known by 1740
+DA-0596,da,"Giør dig dog, min aand, bereed",translation,DE-03545,6277 6278,,6274a,public domain,known by 1740
 DA-0597,da,Guds naade jeg altid prise vil,original,DA-0597,,,,public domain,first printed 1586
 DA-0598,da,"Bevar mig, Herr', og hos mig vær",translation,DE-00582,,,7549,public domain,first printed 1634
 DA-0599,da,Som en hiort tørstig og bange Søger fast Det ferske vand,original,DA-0599,,,,public domain,known by 1699
 DA-0600,da,"O! JEsu, hør mig for din død",original,DA-0600,,,,public domain,first printed 1496
 DA-0601,da,O! høye Herre Gud! af dig,translation,DE-02142,,,2204 5138,public domain,known by 1740
 DA-0602,da,Hvo vil mig anklage,original,DA-0602,,,,public domain,first printed 1735
-DA-0603,da,Immanuel hvis godhed ey har maade,translation,DE-02887,,,,public domain,known by 1740
+DA-0603,da,Immanuel hvis godhed ey har maade,translation,DE-02887,7039b,,,public domain,known by 1740
 DA-0604,da,Jeg slipper Jesum ey,translation,DE-07214,,,,public domain,known by 1740
 DA-0605,da,Fromme Gud for dig jeg klage Maae min siels elendighed,original,DA-0605,,,,public domain,known by 1740
 DA-0606,da,"Kæmp alvorlig, nu Guds naade søger at for-bedre",translation,DE-04593,,,1290a,public domain,known by 1740
@@ -850,18 +850,18 @@ DA-0613,da,O! den alting kunde dræbe Med sig selv,translation,DE-04095,1290a,,,
 DA-0614,da,Høyste Præst du som selv dig Gud opofret har for mig,translation,DE-02501,,,1174,public domain,known by 1740
 DA-0615,da,Forfæng'ligt er alt,original,DA-0615,,,,public domain,known by 1740
 DA-0616,da,Min Jesus eene er mit nøye,original,DA-0616,,,,public domain,known by 1740
-DA-0617,da,"O! Gud, efter dig mig forlænger",original,DA-0617,,,,public domain,first printed 1589
+DA-0617,da,"O! Gud, efter dig mig forlænger",original,DA-0617,,2293a,2293b,public domain,first printed 1589
 DA-0618,da,Som hiorten med tørst befangen,translation,DE-05602,6543,,,public domain,known by 1699
-DA-0619,da,"Et trofast hierte, o! Herre min",original,DA-0619,,,,public domain,first printed 1586
+DA-0619,da,"Et trofast hierte, o! Herre min",original,DA-0619,,4529b,4552a,public domain,first printed 1586
 DA-0620,da,Jeg vil mig Herren love,original,DA-0620,,,,public domain,first printed 1569
 DA-0621,da,Jesu søde hukommelse Gior glæde,original,DA-0621,,,,public domain,first printed 1625
 DA-0622,da,Min Jesus hand er min begyndelse og ende I al Den Deel jeg gior,translation,DE-07215,,,,public domain,first printed 1734
-DA-0623,da,"Vil du have roe, min siel",translation,DE-03764,,,,public domain,first printed 1734
-DA-0624,da,Ach maatte hun sin Jesum skue,translation,DE-00182,,,,public domain,known by 1740
+DA-0623,da,"Vil du have roe, min siel",translation,DE-03764,3398a,,,public domain,first printed 1734
+DA-0624,da,Ach maatte hun sin Jesum skue,translation,DE-00182,,,5958a,public domain,known by 1740
 DA-0625,da,Min Jesu søde siele-lyst,translation,DE-03669,,,8359,public domain,known by 1740
 DA-0626,da,Ach kunde jeg mig ned i Jesu sødhed senke,translation,DE-07216,,,,public domain,known by 1740
 DA-0627,da,Skynd fra Libanon dig ned,translation,DE-07217,,,,public domain,known by 1740
-DA-0628,da,Mit hierte hvor vanker Du stedse omkring,translation,DE-03651,,,,public domain,known by 1740
+DA-0628,da,Mit hierte hvor vanker Du stedse omkring,translation,DE-03651,,,6956b,public domain,known by 1740
 DA-0629,da,Alt prægtige himle og jorden tillige,translation,DE-00012,1478,,,public domain,known by 1740
 DA-0630,da,I Jesu søger jeg min fred,original,DA-0630,,,,public domain,known by 1740
 DA-0631,da,Hvor Deylig skal Guds kirke staae,original,DA-0631,,,,public domain,first printed 1699
@@ -880,7 +880,7 @@ DA-0643,da,"O! JEsu, livsens HErre",original,DA-0643,,,,public domain,first prin
 DA-0644,da,O høyeste Gud og Fader god,translation,DE-07985,,,,public domain,first printed 1634
 DA-0645,da,En liden stund Vil Jesus kun bortgaae,original,DA-0645,,,,public domain,known by 1699
 DA-0646,da,Min Jesu du min siæles trøst,original,DA-0646,,,,public domain,known by 1699
-DA-0647,da,Udi min angest og nod Søger jeg dig,original,DA-0647,,,,public domain,known by 1699
+DA-0647,da,Udi min angest og nod Søger jeg dig,translation,DE-00467,2164,,,public domain,known by 1699
 DA-0648,da,"O! Gud, hvor længe glemmer du",original,DA-0648,,,,public domain,known by 1569
 DA-0649,da,"O! Gud, hvor megen sorg og striid",translation,DE-00081,,,2561,public domain,known by 1740
 DA-0650,da,Jeg oste haver grundet paa,translation,DE-02669,,,2561,public domain,known by 1740
@@ -889,7 +889,7 @@ DA-0652,da,"Hvad min Gud vil, det skee altiid",original,DA-0652,,,,public domain
 DA-0653,da,"Hil, Jesu! dig, Est du her",original,DA-0653,,,,public domain,known by 1699
 DA-0654,da,"I alskens fare, jammer og nød",translation,DE-08024,,,,public domain,first printed 1634
 DA-0655,da,Herre mit haab det er til dig,original,DA-0655,,,,public domain,known by 1569
-DA-0656,da,Vær trøstig mit hierte,translation,DE-03644,,,,public domain,first printed 1734
+DA-0656,da,Vær trøstig mit hierte,translation,DE-03644,,6940b,,public domain,first printed 1734
 DA-0657,da,Taalmodighed behoves,translation,DE-01736,,,,public domain,first printed 1734
 DA-0658,da,Hav god taalmodighed,original,DA-0658,,,,public domain,known by 1740
 DA-0659,da,Sving dig op,translation,DE-04660,,,6283a,public domain,known by 1740
@@ -901,7 +901,7 @@ DA-0664,da,Hvo paa Gud troer,translation,DE-05464,,,,public domain,known by 1717
 DA-0665,da,Hvo Jesum hos sig har,translation,DE-05483,,,5142,public domain,known by 1740
 DA-0666,da,Du skenker mig dig selv,original,DA-0666,,,,public domain,known by 1740
 DA-0667,da,"Hvor vel er mig, saa tit jeg paa dig tænker",translation,DE-05643,,,,public domain,known by 1740
-DA-0668,da,"Jesum, Jesum, Jesum sigter",translation,DE-03173,,,,public domain,first printed 1734
+DA-0668,da,"Jesum, Jesum, Jesum sigter",translation,DE-03173,,,3615,public domain,first printed 1734
 DA-0669,da,Sode Jesu glædens kilde,original,DA-0669,,,,public domain,known by 1740
 DA-0670,da,"O! JEsu, du er min",translation,DE-04314,5124 5125 5126 5127,,,public domain,known by 1740
 DA-0671,da,"Frisk op, min siel, forsage ey",translation,DE-01665,7578 7579 7580 7581,,,public domain,known by 1699
@@ -919,7 +919,7 @@ DA-0682,da,Ære lof og priis i høyeste throne Være Gud over al maade,original,
 DA-0683,da,Nu takker alle Gud med hierte,translation,DE-03931,,,,public domain,known by 1740
 DA-0684,da,"Op, alle, som paa jorden boer",translation,DE-03930,,,,public domain,known by 1740
 DA-0685,da,Herre jeg hiertelig Ønsker at fremme din ære,original,DA-0685,,,,public domain,known by 1740
-DA-0686,da,Hvad lof skal man dig,translation,DE-06847,,,,public domain,known by 1740
+DA-0686,da,Hvad lof skal man dig,original,DA-0686,,,,public domain,known by 1740
 DA-0687,da,"O! JEsu, Frelser kiere",original,DA-0687,,,,public domain,known by 1740
 DA-0688,da,Er skibet nu Og folk i fare sted,original,DA-0688,,,,public domain,known by 1699
 DA-0689,da,"O! Gud, af himmelen see hertil",translation,DE-00063,,,,public domain,known by 1740
@@ -928,7 +928,7 @@ DA-0691,da,Den christelige kirkes skiønne navn Vil hver paa jorden bære,origin
 DA-0692,da,Hvor stor er dog den glæde,original,DA-0692,,,,public domain,first printed 1689
 DA-0693,da,Lad andre hen i trældom gaae,original,DA-0693,,,,public domain,known by 1699
 DA-0694,da,"Kom, Jesu, nu, Herodes hand er død",original,DA-0694,,,,public domain,known by 1699
-DA-0695,da,Min skiønne Den lifligste,original,DA-0695,,,,public domain,known by 1740
+DA-0695,da,Min skiønne Den lifligste,translation,DE-03706,,,1459a,public domain,known by 1740
 DA-0696,da,I Zion har Gud sat sin boe,original,DA-0696,,,,public domain,known by 1740
 DA-0697,da,Herre Jesu Christ,translation,DE-02309,,,,public domain,known by 1740
 DA-0698,da,Hiertelig mig nu lenges Efter en salig end',translation,DE-02400,5385a,,,public domain,known by 1699
@@ -947,7 +947,7 @@ DA-0710,da,Alle mennisker i live,translation,DE-00291,,,,public domain,known by 
 DA-0711,da,Hvor salig er dog her den mand,translation,DE-07223,,,,public domain,known by 1717
 DA-0712,da,Tænk menniske,translation,DE-04392,,,2561,public domain,known by 1740
 DA-0713,da,Min Hyrde god! hvor kommer jeg hen over,translation,DE-07224,,,,public domain,known by 1740
-DA-0714,da,"Jeg er jo, Herre! i din magt",translation,DE-02570,,,,public domain,known by 1740
+DA-0714,da,"Jeg er jo, Herre! i din magt",translation,DE-02570,5870,,,public domain,known by 1740
 DA-0715,da,"Løft op dit hoved, al christendom",original,DA-0715,,,,public domain,known by 1569
 DA-0716,da,"Luk øyne op, o! christenhed",original,DA-0716,,,,public domain,first printed 1689
 DA-0717,da,Det er forvist paa tiden snart,translation,DE-01522,,,4482a,public domain,known by 1699
@@ -965,7 +965,7 @@ DA-0728,da,"Op, Zions vægter', sover ey",original,DA-0728,,,,public domain,know
 DA-0729,da,Ret salig forvist er Den mand,original,DA-0729,,,,public domain,known by 1575
 DA-0730,da,Hvo som vil salig udi verden leve,original,DA-0730,,,,public domain,known by 1569
 DA-0731,da,"O! ægte-stand, Du høylyksalig est",original,DA-0731,,,,public domain,known by 1699
-DA-0732,da,Jeg takker dig Ret hiertelig,translation,DE-02604,247b,,,public domain,known by 1699
+DA-0732,da,Jeg takker dig Ret hiertelig,translation,DE-02604,,247b,,public domain,known by 1699
 DA-0733,da,Jeg vil Din priis udsiunge I Denne morgen-stund,translation,DE-00509,5269f,,,public domain,first printed 1600
 DA-0734,da,O Gud skee lof til evig tiid For sin godhed og naade,original,DA-0734,,,,public domain,first printed 1589
 DA-0735,da,"O! Gud, jeg vil dig prise",translation,DE-07984,,,,public domain,known by 1699
@@ -976,13 +976,13 @@ DA-0739,da,Rind nu op i Jesu navn,original,DA-0739,,,,public domain,first printe
 DA-0740,da,Nu rinder solen op Af Øster-lide,original,DA-0740,,,,public domain,first printed 1674
 DA-0741,da,"Nu hielp Gud, som hielpe kand",original,DA-0741,,,,public domain,known by 1740
 DA-0742,da,Vaag op min siel og psalter,translation,DE-05218,,,,public domain,known by 1740
-DA-0743,da,Himlens Gud Og jordens Herre,translation,DE-01869,,,,public domain,known by 1740
+DA-0743,da,Himlens Gud Og jordens Herre,translation,DE-01869,3615,,,public domain,known by 1740
 DA-0744,da,Christe Du est baade lys og dag,translation,DE-00638,343,,,public domain,known by 1569
 DA-0745,da,Nu vel an,translation,DE-05523,,,,public domain,first printed 1663
 DA-0746,da,Min Gud jeg prise vil med fliid,original,DA-0746,,,,public domain,known by 1699
 DA-0747,da,Vore trætte øyen-laage Lukkes søvne-fulde til,translation,DE-05062,,,6543,public domain,known by 1740
 DA-0748,da,See solens skiønne lys og pragt Har nu sit løb fuldendet,original,DA-0748,,,,public domain,known by 1740
-DA-0749,da,Bort er Den dag,translation,DE-01011,,,1915,public domain,known by 1740
+DA-0749,da,Bort er Den dag,translation,DE-01010,,,1915,public domain,known by 1740
 DA-0750,da,"Kom, o! sielens soel og glæde",translation,DE-07225,,,,public domain,known by 1717
 DA-0751,da,Tak skee dig,original,DA-0751,,,,public domain,known by 1740
 DA-0752,da,Et trin jeg atter har i dag Mod evigheden vandret,translation,DE-06247,,,,public domain,known by 1740
@@ -1665,7 +1665,7 @@ DA-1428,da,"Du, Frelser, fandt din Hjord udi",translation,DA-0457,,,,public doma
 DA-1429,da,Helgen her og Helgen hisset,original,DA-1429,,,,public domain,first printed 1837
 DA-1430,da,"Kristne, som har Frelse funden",original,DA-1430,,,,public domain,first printed 1866
 DA-1431,da,"Herre Jesus, som du bød",translation,DE-07480,,,,public domain,known by 1897
-DA-1432,da,"Dig takke vi, o Herre Krist",original,DA-1432,,,,public domain,first printed 1586
+DA-1432,da,"Dig takke vi, o Herre Krist",translation,DE-05670,,,8573,public domain,first printed 1586
 DA-1433,da,"Led os, Herre, ved din Haand",translation,DE-02567,,2836,,public domain,known by 1897
 DA-1434,da,Hvo staar for Paradiset der,original,DA-1434,,,,public domain,known by 1897
 DA-1435,da,"O Frelser, til dit Naadebord",original,DA-1435,,,,public domain,known by 1897
@@ -1961,7 +1961,7 @@ DA-1724,da,Solen er saa sort som Jorden,original,DA-1724,,,,public domain,known 
 DA-1725,da,"Luk Øyne op, o Verdens Barn!",original,DA-1725,,,,public domain,known by 1740
 DA-1726,da,"Herre Jesu Christ, al verdens trøst",original,DA-1726,,,,public domain,known by 1699
 DA-1727,da,Bevar os altid O Jesu Christ,original,DA-1727,,,,public domain,first printed 1617
-DA-1728,da,"O Gud, Riig af Barmhiertighed",original,DA-1728,,,,public domain,known by 1699
+DA-1728,da,"O Gud, Riig af Barmhiertighed",translation,DE-08026,,,,public domain,known by 1699
 DA-1729,da,Christe som est Hofding i Engleskare,translation,DE-08066,,,,public domain,known by 1699
 DA-1730,da,Jeg har af Hjertens Grund afsagt,translation,DE-08020,,,,public domain,known by 1869
 DA-1731,da,"Lad os drage, bange Hjerte",original,DA-1731,,,,public domain,known by 1869
@@ -1971,6 +1971,7 @@ DA-1734,da,Paa Jorden er en liden Hjord,translation,DA-0517,,,,public domain,kno
 DA-1735,da,"Hjælp mig, o sødeste Jesu, at vinde!",translation,DE-04327,6180,6179,,public domain,first printed 1742
 DA-1736,da,Vaager op i Christen alle / tager eder til met flid,original,DA-1736,,,,public domain,known by 1569
 DA-1737,da,Gud Herren er min Hyrde god,original,DA-1737,,,,public domain,known by 1778
+DA-1739,da,"Kyrie eleison! Gud Fader, forbarme dig (Litaniet)",translation,DE-03225,,,,public domain,known by 1533
 DE-00001,de,"Abba, lieber Vater, höre",original,DE-00001,3670,,,public domain,known by 1720
 DE-00002,de,"Abend, heller als der Morgen",original,DE-00002,6737,,,public domain,known by 1706
 DE-00003,de,"Abermal der Tag (die Nacht —, ein Jahr) verflossen",original,DE-00003,6612 6613,,,public domain,known by 1680
@@ -4227,7 +4228,7 @@ DE-02253,de,"Herr Gott, nach deiner großen Gütigkeit",original,DE-02253,6151,,
 DE-02254,de,"Herr Gott, nun sei gepreiset",original,DE-02254,4300 4301,,,public domain,known by 1569
 DE-02255,de,"Herr Gott, nun schleuß den Himmel",original,DE-02255,7641a 7641b 7642,7643,,public domain,known by 1620
 DE-02256,de,Herr Gott und Schöpfer aller Ding,original,DE-02256,514 515,,,public domain,known by 1592
-DE-02257,de,"Herr Gott Vater, erbarme dich unser",original,DE-02257,8613 8614,,,public domain,known by 1529
+DE-02257,de,"Herr Gott Vater, erbarme dich unser",original,DE-02257,8613 8614,,,public domain,known by 1863
 DE-02258,de,"Herr Gott Vater im Himmelreich, der du regierest",original,DE-02258,2511,,,public domain,known by 1609
 DE-02259,de,"Herr Gott Vater im Himmelreich, wir deine Kinder",original,DE-02259,518 523b,,,public domain,known by 1544
 DE-02260,de,Herr Gott Vater im höchsten Thron,original,DE-02260,8460,8459b,,public domain,known by 1602
@@ -5195,7 +5196,7 @@ DE-03221,de,Keinen hat Gott verlassen,original,DE-03221,5395 5396 5397 5398,,536
 DE-03222,de,Kinder Gottes haben Freude,original,DE-03222,,6693,,public domain,known by 1728
 DE-03223,de,"Kinder, liebet und betrübet",original,DE-03223,,1290b,,public domain,known by 1779
 DE-03224,de,"Kyrie, ach Vater allerhöchster",original,DE-03224,8600a 8601,8600b 8600c 8600d,,public domain,known by 1525
-DE-03225,de,"Kyrie eleison, Christe etc",original,DE-03225,8608a 8610 8651,,8603a 8609,public domain,known by 1545
+DE-03225,de,"Kyrie eleison, Christe etc",original,DE-03225,8608a 8610 8651,,8603a 8609,public domain,known by 1533
 DE-03226,de,Kyrie eleison! Gott und Vater,original,DE-03226,6423 8615,,,public domain,known by 1873
 DE-03227,de,"Kyrie eleyson! Herr, erbarme dich",original,DE-03227,8617,,,public domain,known by 1525
 DE-03228,de,"Kyrie Gott, aller Welt Schöpfer",original,DE-03228,8607b,,,public domain,known by 1545
@@ -6552,7 +6553,7 @@ DE-04578,de,"Reißt, ihr Felsen, Erde bebe",original,DE-04578,6732,,6722,public 
 DE-04579,de,Reißt mich der Tod schon grimmiglich,original,DE-04579,2397,,,public domain,known by 1664
 DE-04580,de,Religion von Gott gegeben,original,DE-04580,2918,,2781,public domain,known by 1842
 DE-04581,de,Rendez à Dieu louange et gloire,original,DE-04581,,6002,,public domain,known by 1562
-DE-04582,de,Resonet in laudibus,original,DE-04582,8573,8574 8575,1572 20,public domain,known by 1529
+DE-04582,de,Resonet in laudibus,original,DE-04582,8573,8574 8575,1572 20,public domain,known by 1543
 DE-04583,de,"Resurrexit dominus, qui pro nobis",original,DE-04583,,25a 25b,,public domain,known by 1625
 DE-04584,de,Rett mich aus meiner Feinde Händen,original,DE-04584,,6119,,public domain,in Zahn's register (1892)
 DE-04585,de,Reveillez vous chacun fidele,original,DE-04585,,7990,,public domain,known by 1562
@@ -7639,8 +7640,8 @@ DE-05665,de,Wir danken alle Gott,original,DE-05665,5195b,,,public domain,known b
 DE-05666,de,Wir danken dir für deinen Tod,original,DE-05666,2559,,,public domain,known by 1587
 DE-05667,de,"Wir danken dir, Gott, für und für",original,DE-05667,8091,,2609 8090a 8090b 8090c,public domain,known by 1631
 DE-05668,de,"Wir danken dir, Herr Jesu Christ, daß du das Lämmlein",original,DE-05668,479 480,,,public domain,known by 1592
-DE-05669,de,"Wir danken dir, Herr Jesu Christ, daß du für uns",original,DE-05669,642 643,,340c 366 423,public domain,known by 1569
-DE-05670,de,"Wir danken dir, Herr Jesu Christ, daß du gen Himmel",original,DE-05670,370c,,,public domain,known by 1592
+DE-05669,de,"Wir danken dir, Herr Jesu Christ, daß du für uns",original,DE-05669,642 643,,340c 366 423,public domain,known by 1597
+DE-05670,de,"Wir danken dir, Herr Jesu Christ, daß du gen Himmel",original,DE-05670,370c,,,public domain,known by 1586
 DE-05671,de,"Wir danken dir, Herr Jesu Christ, daß du unser",original,DE-05671,1754,,,public domain,known by 1592
 DE-05672,de,"Wir danken dir, Herr Jesu Christ, daß du vom Himmel",original,DE-05672,599,,,public domain,known by 1646
 DE-05673,de,"Wir danken dir, o frommer Gott",original,DE-05673,,439,,public domain,known by 1643
@@ -20076,13 +20077,13 @@ NO-0068,no,"Herre Jesus Krist, sand Gud og Mand",translation,DE-02309,,,,public 
 NO-0069,no,"Hjælp Gud, at jeg nu kunde",translation,DE-02450,4329a 4329b 4329c 4329d 4329e 4329f 4329g 4330a 4330b 4331 4332,,,public domain,known by 1869
 NO-0070,no,"Hjælp Gud, at vi den Naade faa",translation,DE-08058,,,,public domain,known by 1869
 NO-0072,no,"Hold oppe, Gud, hos os dit Ord",translation,DE-01429,350a 350b,,,public domain,known by 1869
-NO-0075,no,Hvad kan os komme til for Nød,translation,DE-05352,,4429a,4429b,public domain,known by 1740
+NO-0075,no,Hvad kan os komme til for Nød,translation,DE-05352,,,4429b,public domain,known by 1740
 NO-0078,no,"Hvo Øren har, han høre til",translation,DE-06156,,,,public domain,known by 1869
 NO-0082,no,Hvorhen skal jeg dog fly,translation,DE-05745,,,2164,public domain,known by 1840
 NO-0087,no,I Fred er jeg nu faret hen,translation,DE-02915,3,,2561,public domain,known by 1869
 NO-0091,no,Igjennem Tidens Plager,translation,DE-01300,,,5385a,public domain,known by 1869
 NO-0096,no,Jeg gaar til fjerne Lande,translation,DE-02893,,,2293b,public domain,first printed 1863
-NO-0097,no,Jeg har min Sag til Gud hjemstilit,translation,DE-02664,1679,,,public domain,printed in Pontoppidan 1740 (1740)
+NO-0097,no,Jeg har min Sag til Gud hjemstilit,translation,DE-02664,1679,,,public domain,known by 1869
 NO-0099,no,"Jeg raaber, Herre Jesu Krist",translation,DE-02725,7400,,,public domain,known by 1869
 NO-0102,no,Jesu giv Seier! Livs-Fyrste og Kilde!,translation,DE-03052,3953a 3953b 3954 3955 3956 3957 3958 3959,,3949a 3950,public domain,known by 1740
 NO-0103,no,"Jesu, kom dog selv til mig",translation,DE-03064,1187 1188 1189 1190 1191 1192 1193 1194 1195 1196 1197 1198,,1174,public domain,known by 1740
@@ -20100,7 +20101,7 @@ NO-0123,no,"Kom, Hellige Aand, Herre Gud!",translation,DE-03252,7445a,,8593,publ
 NO-0124,no,"Kom hid, og hør de ti Bud-Ord",translation,DE-01163,1951,,350a,public domain,known by 1869
 NO-0125,no,Kom hid til mig enhver især,translation,DE-03295,2496c,,,public domain,known by 1869
 NO-0126,no,"Kom, Menneske, at skue mig!",translation,DE-04628,6336,,4437,public domain,known by 1869
-NO-0127,no,"Kom, o kom, du Aand, som giver",translation,DE-03275,3665,3735b,,public domain,known by 1740
+NO-0127,no,"Kom, o kom, du Aand, som giver",translation,DE-03275,3665,3735b,3615,public domain,known by 1740
 NO-0129,nn,Kor godt det er i Jesu Armar,translation,DE-07197,,,,public domain,known by 1897
 NO-0130,nn,Korleides skal eg møta,translation,DE-05624,5438 5439 5440,,,public domain,known by 1897
 NO-0131,no,Kristus kom selv til Jordans Flod,translation,DE-00635,,7246,,public domain,printed in Thomissøn 1569 (1569)
@@ -20116,7 +20117,7 @@ NO-0144,no,Midt i Livet ere vi,translation,DE-03843,8502,,,public domain,known b
 NO-0146,no,"Naar, søde Jesus, komme dine Tider",original,NO-0146,,,,public domain,known by 1919
 NO-0148,no,Naar vi i største Nøden staa,translation,DE-05236,393 395,394,,public domain,known by 1740
 NO-0149,nn,"No møte aalmennt, Kristenfolk",translation,DE-03941,4427 4428 4429a,4429b,,public domain,known by 1897
-NO-0150,no,Nu bede vi den Helligaand,translation,DE-03927,2029a 2029b,2029c 2029d,,public domain,printed in Pontoppidan 1740 (1740)
+NO-0150,no,Nu bede vi den Helligaand,translation,DE-03927,2029a 2029b,2029c 2029d,,public domain,known by 1869
 NO-0151,no,Nu er os Gud miskundelig,translation,DE-01578,7246 7247 7248 7249,,,public domain,printed in Thomissøn 1569 (1569)
 NO-0154,no,Nu hviler Mark og Enge,translation,DE-04023,2308 2309 2310 2311,2293b,2293a,public domain,printed in Pontoppidan 1740 (1740)
 NO-0155,no,Nu kjære menige Kristenhed,translation,DE-03941,4427 4428 4429a,4429b,4430,public domain,known by 1869
@@ -20132,7 +20133,7 @@ NO-0173,no,O Herre Gud! din Sol saa skjøn,translation,DE-02005,,,346,public dom
 NO-0174,no,O Hjertens Ve,translation,DE-04456,1915,1916,,public domain,known by 1869
 NO-0176,no,"O, hvor salig er I dog, I Fromme",translation,DE-04503,1583 1584a 1584b 1585 1586 1587 1588 1589 1590 1591 1592,,,public domain,known by 1869
 NO-0178,no,"O Jesu, du er min",translation,DE-04314,5124 5125 5126 5127,,,public domain,known by 1733
-NO-0184,no,"O Jesus Krist, som Manddom tog",translation,DE-02148,,,4432a 4437,public domain,printed in Thomissøn 1569 (1569)
+NO-0184,no,"O Jesus Krist, som Manddom tog",translation,DE-02148,,,4427 4432a 4437,public domain,printed in Thomissøn 1569 (1569)
 NO-0187,no,"O kom dog hver, som Synd har gjort",translation,DE-03625,7774a 7774b 7774c 7774d 7774e 7774f 7774g 7774h 7774i 7775 7776 7777 7778 7779 7780 7781 7782 7783 7784 7785 7786,,,public domain,known by 1869
 NO-0188,no,"O Krist, du sande Lys og Vei",translation,DE-05915,,,,public domain,known by 1869
 NO-0191,no,O Naadens Sol og Glæde,translation,DE-02318,4325,,,public domain,known by 1919
@@ -20159,7 +20160,7 @@ NO-0231,nn,Vaar Gud han er so fast ei Borg,translation,DE-01327,7377a 7377b 7377
 NO-0234,no,Velt alle dine Veie,translation,DE-00541,,,5385a,public domain,known by 1869
 NO-0235,no,Vi tro og trøste paa een Gud,translation,DE-05682,7971 7972 7973 7974 7975 7976 7977 7978 7979 7980 7981 7982 7983 7984 7985,,,public domain,known by 1869
 NO-0236,no,Vil du i denne Verdens Stund,translation,DE-03788,1956,,295,public domain,known by 1869
-NO-0237,no,Vor Gud han er saa fast en Borg,translation,DE-01327,7377a,7377d,,public domain,known by 1897
+NO-0237,no,Vor Gud han er saa fast en Borg,translation,DE-01327,,7377d,,public domain,known by 1869
 NO-0238,no,Vor Herre Gud og Skabermand,translation,DE-06009,,,,public domain,known by 1869
 NO-0243,no,"Vorder Lys, I Hedninglande!",translation,DE-05521,3700a 3700b 3701 3702,,3695,public domain,known by 1869
 NO-0244,no,"Glade jul, heilage jul!",translation,DE-07775,,,,public domain,known by 1919
@@ -20409,7 +20410,7 @@ NO-0487,no,Jesus i det Høie throner,translation,DE-01609,4229a 4229b,4229c 4229
 NO-0488,no,"Guddomsstraale, Himmellue",translation,DE-04949,,,3695,public domain,known by 1869
 NO-0489,no,I denne Verdens Sorger sænkt,original,NO-0489,,,,public domain,known by 1869
 NO-0490,no,Hvi skulde nogen være,translation,DE-07980,,,,public domain,known by 1869
-NO-0491,no,"Det Faar, som forvildet er og mist",translation,DE-03295,,,4427,public domain,known by 1869
+NO-0491,no,"Det Faar, som forvildet er og mist",translation,DA-0528,,,,public domain,known by 1869
 NO-0492,no,"Hjem jeg længes! Ak, i Verden",translation,DE-07992,,,,public domain,known by 1869
 NO-0493,no,Dig bede Børnen' dine,translation,DE-01050,,,4297a,public domain,known by 1869
 NO-0494,no,Hvi kvider Kjød og Blod sig saa,original,NO-0494,,,,public domain,known by 1869

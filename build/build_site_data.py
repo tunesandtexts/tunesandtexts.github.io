@@ -247,6 +247,9 @@ for r in rd('scandinavian_texts.csv'):
     wname, wkind = writers.writer(r)   # 2026-12-23: the writer of an original, or of the older text behind a reworking
     if wname:
         flags.append('wr:' + wkind)
+    ot = clean(r.get('Original title (as named in the source)')); om = re.match(r'translation of (\w+)', clean(r['Relation']))   # 2026-12-24: original not in the lists
+    if ot and om and not parent:
+        flags.append('orig:' + om.group(1) + '|' + ot)
     put(tid, lang, r['First line'], wname or r['Translator(s)'], r['Meter (normalized)'], parent, pb if parent else '', flags,
         '', ' | '.join(x for x in [clean(r['Relation']), clean(r['Link status']), clean(r['Source'])] if x))
     add_detail(tid, 'Scandinavian text (scandinavian_texts.csv)', row_fields(r))

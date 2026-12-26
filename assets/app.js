@@ -1241,7 +1241,7 @@
       '<li><b>' + fmt(L.en || 0) + ' English texts</b>, most linked to the German (or Latin) text they translate.</li>' +
       '<li><b>' + fmt((L.da || 0) + (L.no || 0) + (L.nn || 0) + (L.sv || 0)) + ' Danish, Norwegian and Swedish texts</b>, including the whole of Pontoppidan\'s <i>Den nye Psalme-Bog</i> (1740) checked against Breitendich\'s melody book (1764).</li>' +
       '<li><b>' + fmt((L.fi || 0) + (L.is || 0) + (L.fo || 0) + (L.cs || 0) + (L.sk || 0) + (L.pl || 0) + (L.lt || 0) + (L.kl || 0) + (L.es || 0)) + ' Finnish, Icelandic, Faroese, Czech, Slovak, Polish, Lithuanian, Greenlandic and Spanish texts.</b></li></ul>' +
-      '<h2>Scope</h2><p>Release 1.0 aims to cover <b>Lutheran hymns written up to 1900</b>, with the same cut-off for every language: the German hymns with Zahn\'s melodies, their translations, and the hymns first written in Danish, Norwegian, Swedish, Finnish, Icelandic and the other languages of the Lutheran north and east. A few later texts stay where a hymnal of the period prints them or they carry an older tune. Folk melodies come in only with a trustworthy source. Beside Zahn\'s ' + fmt(m.tunes) + ' melodies stands a <a href="#tunes-nordic">Nordic tune index</a> of ' + fmt(S.nordic.list.length) + ' melodies of the Nordic traditions that are not in Zahn.</p>' +
+      '<h2>Scope</h2><p>Release 1.0 aims to cover <b>Lutheran hymns written up to 1900</b>, with the same cut-off for every language: the German hymns with Zahn\'s melodies, their translations, and the hymns first written in Danish, Norwegian, Swedish, Finnish, Icelandic and the other languages of the Lutheran north and east. A few later texts stay where a hymnal of the period prints them or they carry an older tune. Folk melodies come in only with a trustworthy source. Beside Zahn\'s ' + fmt(m.tunes) + ' melodies stands a <a href="#tunes-nordic">Nordic tune index</a> of ' + fmt(S.nordic.list.length) + ' melodies of the Nordic traditions; a few of them have since turned out to be Zahn\'s and say so.</p>' +
       (function () { var oc = originalsCount(), ks = LORDER.filter(function (l) { return oc.yes[l] || oc.unsure[l] || oc.tr[l]; });
         return '<p><b>Originals</b> are the texts at the top of a family: not translations of anything earlier in the index. Counted from the current data:</p><div class="tablewrap"><table><thead><tr><th>Language</th><th class="num">Originals</th><th class="num">Original or translation? (not confirmed)</th><th class="num">Translations, original not identified</th></tr></thead><tbody>' +
           ks.map(function (l) { return '<tr><td>' + esc(LANGS[l] || l) + '</td><td class="num">' + fmt(oc.yes[l] || 0) + '</td><td class="num">' + fmt(oc.unsure[l] || 0) + '</td><td class="num">' + fmt(oc.tr[l] || 0) + '</td></tr>'; }).join('') +
@@ -1344,7 +1344,7 @@
     var all = S.nordic.list, list = letter ? all.filter(function (n) { return (n.n[0] || '#') === letter; }) : all;
     var trad = {}; all.forEach(function (n) { trad[n[3]] = (trad[n[3]] || 0) + 1; });
     view('<h1>Tunes</h1>' + tunesTabs('tunes-nordic') +
-      '<p class="lede">The Nordic tune index: ' + fmt(all.length) + ' melodies of the Danish, Norwegian, Swedish, Finnish and Faroese traditions that are not in Zahn (' +
+      '<p class="lede">The Nordic tune index: ' + fmt(all.length) + ' melodies of the Danish, Norwegian, Swedish, Finnish and Faroese traditions that were not listed under Zahn when the index was made; those since found to be Zahn melodies say so (' +
       Object.keys(trad).sort(function (a, b) { return trad[b] - trad[a]; }).map(function (k) { return fmt(trad[k]) + ' ' + esc(k); }).join(', ') +
       '), each with a permanent ID (DK-T, NO-T, SV-T, FI-T). A melody gets an ID only from a tune book that prints its notes or from a hymnal\'s composer credit; a Nordic melody that is really a German one is listed under its Zahn number instead.</p>' +
       '<p class="muted">Most of these melodies have not yet been compared note by note with Zahn\'s: some will turn out to be German melodies under a Nordic name. Names are as the earliest source prints them.</p>' +
@@ -1366,9 +1366,9 @@
       '<div class="record-head"><div>' + tradChip(n[3]) + ' <span class="muted">' + esc(n[3]) + ' melody</span></div><h1>' + esc(n[1]) + '</h1>' +
       '<div class="meta"><span class="id">' + esc(id) + '</span></div></div>' +
       '<div class="two"><div class="section">' +
-      (notes ? '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening notes as read from ' + esc((n[9] || '').split(':')[0]) + ' (pitches only).</p></div>' : '') +
+      (notes ? '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening notes as read from ' + esc((n[9] || '').split(':')[0]) + (/without accidentals/.test(n[9]) ? ' (pitches only, as they stand on the staff: sharps and flats are not shown).' : ' (pitches only).') + '</p></div>' : '') +
       '<div class="card facts">' + fact('Earliest source', esc(n[4])) + fact('All sources', esc(n[5])) + fact('Origin / composer', esc(n[6])) +
-      fact('Other names', n[2].map(esc).join('; ')) + fact('Compared with Zahn', esc(n[7])) + fact('Possible Zahn tune', poss + (poss ? ' <span class="badge c">unconfirmed</span>' : '')) + '</div>' +
+      fact('Other names', n[2].map(esc).join('; ')) + fact('Compared with Zahn', esc(n[7]).replace(/^is Zahn (\d+[a-z]?)/, 'is <a href="#tune-$1">Zahn $1</a>')) + fact('Possible Zahn tune', poss + (poss ? ' <span class="badge c">unconfirmed</span>' : '')) + '</div>' +
       (/^not compared/.test(n[7] || '') ? '<p class="muted">“Not compared with Zahn” means only that nobody has compared the notes yet: the melody may still turn out to be a German one.</p>' : '') + '</div>' +
       '<div class="section"><h2>Texts sung to this tune <span class="count">' + texts.length + '</span></h2>' +
       (texts.length ? '<ul class="rows">' + texts.map(function (x) {

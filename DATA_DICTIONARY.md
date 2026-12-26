@@ -12,7 +12,7 @@ Generated 2026-12-22 from the 0.9 CSV export (DATA v223, Zahn tune master v19, Z
 
 ### en_texts.csv (7,388 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'EN Texts'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'EN Texts'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -75,7 +75,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'EN Texts'.
 
 ### en_tune_links.csv (4,083 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'EN-Tune links'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'EN-Tune links'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -95,35 +95,35 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'EN-Tune links'.
 | View tune: Variant family (chosen by incipit) | 45 | ▶ 624 (I, p. 172) | Link to that variant's scan. |
 | View tune: Variant family (chosen by incipit) URL | 45 | https://archive.org/details/1508283124bsb11304498/page/172/m | Link carried by 'View tune: Variant family (chosen by incipit)' (as a URL). |
 
-### scandinavian_texts.csv (3,205 rows)
+### scandinavian_texts.csv (3,206 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Scandinavian texts'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Scandinavian texts'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
-| Text ID | 3,205 | DA-0001 | Project text ID: DE-xxxxx German, DA-/NO-/SV-xxxx Scandinavian. |
-| Language | 3,205 | Danish | Danish / Norwegian (Bokmål, Nynorsk) / Swedish. |
-| First line | 3,205 | Ak, himmelsøde Ord | First line as printed. |
+| Text ID | 3,206 | DA-0001 | Project text ID: DE-xxxxx German, DA-/NO-/SV-xxxx Scandinavian. |
+| Language | 3,206 | Danish | Danish / Norwegian (Bokmål, Nynorsk) / Swedish. |
+| First line | 3,206 | Ak, himmelsøde Ord | First line as printed. |
 | Danish first line (GGG, modern spelling) | 111 | Bort, verden, af mit sind og øje | Danish first line from Gesangbuch-GGG lists, modern spelling. |
 | Owner's decision | 0 |  | The owner's decision on this row in the 2026-11-10 review (sheet column was 'Your decision'). |
-| Translated from | 1,228 | DE-07979 | DE ID of the German original. |
-| Relation | 3,185 | translation of German | Kind of link (printed with this tune in a hymnal / melody listed under the source text / named as Mel. …). |
-| Translator(s) | 1,175 | H. A. Brorson | Translator(s). |
+| Translated from | 1,232 | DE-07979 | DE ID of the German original. |
+| Relation | 3,196 | translation of German | Kind of link (printed with this tune in a hymnal / melody listed under the source text / named as Mel. …). |
+| Translator(s) | 1,305 | H. A. Brorson | Translator(s). |
 | Nynorsk version of | 14 | NO-0001 | Text ID of the Bokmål/Danish text this Nynorsk text renders. |
-| German author(s) | 667 | L. Laurenti | Author of the German original. |
-| Link status | 3,205 | confirmed: Brorson, Troens rare Klenodie, ed. L. J. Koch (19 | How sure the link to the German original is, and how it was made (older status kept after "was:"). |
+| German author(s) | 699 | L. Laurenti | Author of the German original. |
+| Link status | 3,206 | confirmed: Brorson, Troens rare Klenodie, ed. L. J. Koch (19 | How sure the link to the German original is, and how it was made (older status kept after "was:"). |
 | Candidates | 506 | DE-05206: Wach auf, mein Herz, die Nacht (0.33) / DE-03979:  | Possible German originals (ID: first line (score)) when the link is not settled. |
 | Credits (hymnary) | 508 | SLKA1919: Lau. Laurenti; Brorson | Credits as hymnary gives them. |
-| Hymnals | 3,015 | PSNE1890 302, SLKA1919 636; Guldberg 1778 no. 127; Pontoppid | Hymnals (hymnary codes) or source posts the text appears in. |
+| Hymnals | 3,016 | PSNE1890 302, SLKA1919 636; Guldberg 1778 no. 127; Pontoppid | Hymnals (hymnary codes) or source posts the text appears in. |
 | Tune(s) | 1,061 | O! Gud, du fromme Gud! | Tunes named for this text in our sources. |
 | Spelling variants | 347 | Ach! himmel-søde ord af Jesu læber flyde | Other spellings/forms of the first line seen in sources. |
 | Old ID(s) | 352 | NO-0003 | Earlier IDs of this text (see ID changes sheets). |
-| Note | 2,988 | printed unrevised in Norwegian books; NO-0003 retired → DA-0 | Notes. |
+| Note | 2,989 | printed unrevised in Norwegian books; NO-0003 retired → DA-0 | Notes. |
 | Attribution (HM register, as printed) | 229 | Nikolaus Herman 1560 ; Hans Thomissøn 1569 | Attribution printed in the HM 2004 register. |
-| Source | 2,737 | Pontoppidan 1740 no. 190, p. 199 (project data) | Where the row comes from. |
+| Source | 2,738 | Pontoppidan 1740 no. 190, p. 199 (project data) | Where the row comes from. |
 | Den Danske Salmebog 2002 | 590 | no. 508: Bryd frem, mit hjertes trang at lindre | Number and first line in Den Danske Salmebog 2002. |
 | First line printed in | 1,931 | Norwegian book | Which book the first line is taken from. |
-| Match key (DA/NO spelling-normalized) | 2,207 | ak himelsøde ord | Normalized first line used for matching. |
+| Match key (DA/NO spelling-normalized) | 2,208 | ak himelsøde ord | Normalized first line used for matching. |
 | Meter (normalized) | 228 | 7.6.7.6.7.6.7.6 | Syllables per line, dot-separated; L.M./C.M./S.M. and D written out. |
 | Meter source | 228 | Norsk salmebok 2013 meter register (Norwegian form, N13 338) | Where the meter came from (register, tunes, hymnary, inherited). |
 | N13 no. (Norsk salmebok 2013) | 173 | 338 | Number in Norsk salmebok 2013. |
@@ -141,14 +141,14 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Scandinavian texts'.
 | QC2 round 1 (2026-11-14) | 3 | German link DE-00882 removed (wrong author guess) | Note from that quality-control round (what was checked or changed). |
 | First line before spell check (2026-11-23) | 61 | Dit Navn, o Jesu, loker mig | — |
 | Owner review (2026-12-01) | 3 | Scanning junk '(lOstr)' removed. Was: Christ laa y dødzens b | What the owner's reviews of 2026-12-01 changed on this row (short-title check; notes in brackets moved out of the first line, e.g. Zahn's 'weltl.' = secular song), and the line as it was. |
-| Author (Danish originals recheck 2026-12-08) | 1,464 | Laurentius Laurenti; tr. Brorson | Author after the 2026-12-08 recheck of the "Danish original" rows. |
+| Author (Danish originals recheck 2026-12-08) | 1,451 | Laurentius Laurenti; tr. Brorson | Author after the 2026-12-08 recheck of the "Danish original" rows. |
 | Origin evidence (Danish originals recheck 2026-12-08) | 1,448 | Malling: German original 'O süßes Gnaden-Wort, das Jesu Mund | What that recheck rests on (hymnal registers, salmehistorie, web sources). |
 | DDS 2002: author, year (2026-12-09) | 451 | Thomas Kingo, 1689 | Author and year as Den Danske Salmebog (2002) credits them. |
 | Högmarck 1736 (2026-12-09) | 272 | 1695 no. 229: original DE-00015 (Selnecker); Swedish by Swed | What Högmarck, Psalmopoeographia (1736), says of the Swedish hymn and its author. |
-| Nordic tune(s) (index v2, 2026-12-09) | 603 | DK-T0335 H.O.C. Zinck 1801 — "Bryd frem, mit hjertes trang a | The hymn's melody or melodies in the Nordic tune index (v2): Zahn number or Nordic tune ID. |
-| Year (2026-12-09) | 3,205 | 1740 | Earliest known year of the text (2026-12-09 dating pass; later passes v186–v190 filled the last gaps). |
-| Year kind (2026-12-09) | 3,205 | printed by | What that year is: printed in (a dated book), written, author's death year (latest possible), mentioned in (a source), printed by, etc. |
-| Year source (2026-12-09) | 3,205 | Pontoppidan 1740 | The book, register or page the year comes from. |
+| Nordic tune(s) (index v2, 2026-12-09) | 611 | DK-T0335 H.O.C. Zinck 1801 — "Bryd frem, mit hjertes trang a | The hymn's melody or melodies in the Nordic tune index (v2): Zahn number or Nordic tune ID. |
+| Year (2026-12-09) | 3,206 | 1740 | Earliest known year of the text (2026-12-09 dating pass; later passes v186–v190 filled the last gaps). |
+| Year kind (2026-12-09) | 3,206 | printed by | What that year is: printed in (a dated book), written, author's death year (latest possible), mentioned in (a source), printed by, etc. |
+| Year source (2026-12-09) | 3,206 | Pontoppidan 1740 | The book, register or page the year comes from. |
 | 1695 / 1819 pair (2026-12-09) | 335 | 1695 form SV-0476 (1695 no. 99) links the same DE-00513 | The same hymn in the Swedish 1695 and 1819 hymnals (our IDs). |
 | Malling, Dansk Salmehistorie (2026-12-09) | 502 | «Ak, Himmelsøde Ord» — German original «O susses gnaden-wort | What Malling, Dansk Salmehistorie, says of the hymn (author, source, year). |
 | Skaar, Norsk Salmehistorie (2026-12-09) | 659 | Skaar no. 546 «Al Lov og Pris og Ære bør» — German original  | What Skaar, Norsk Salmehistorie (1879–80), says of the hymn. |
@@ -172,48 +172,50 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Scandinavian texts'.
 | Koralpsalmboken 1697, scan page (link, 2026-12-16) URL | 383 | https://archive.org/details/koralpsalmboken-1697-swedish-gup | Link carried by 'Koralpsalmboken 1697, scan page (link, 2026-12-16)' (as a URL). |
 | German original in Schrader 1731, scan page (link, 2026-12-22) | 108 | ▶ archive.org, scan page 310 | Link to the page of Schrader's hymnal of 1731 that prints the German original of this text (archive.org; label = scan page). Brorson used this hymnal. |
 | German original in Schrader 1731, scan page (link, 2026-12-22) URL | 108 | https://archive.org/details/schrader-vollstaendiges-gesang-b | Link carried by 'German original in Schrader 1731, scan page (link, 2026-12-22)' (as a URL). |
+| Pontoppidan 1740: writer or translator of the text there (2026-12-24) | 548 | no. 190: Hans Adolph Brorson (confirmed) | Who wrote or translated the hymn as it stands in Pontoppidan's hymnal of 1740, with the hymn number; where nobody is named, the first known printing. For a text whose newer form is Landstad's, this is the older writer. |
+| Original title (as named in the source) | 11 | Resonet in laudibus | The German original as the source names it (virsikirja.fi for Finnish). |
 
-### scandinavian_tune_links.csv (1,802 rows)
+### scandinavian_tune_links.csv (1,845 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Scandinavian–Tune links'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Scandinavian–Tune links'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
-| Text ID | 1,802 | DA-0020 | Project text ID: DE-xxxxx German, DA-/NO-/SV-xxxx Scandinavian. |
-| First line | 1,802 | Far dog fort [as printed in Norwegian book] | First line as printed. |
-| Zahn no. | 1,802 | 4791 4792 4793 | Zahn melody number as used for joins (variants may be written 25.1; see Zahn no._Original). |
-| View tune: Zahn no. | 1,723 | ▶ 4791 (III, p. 191) +2 | Link to the Zahn scan (archive.org) at the tune's page; "+n" = more numbers in the cell. |
-| View tune: Zahn no. URL | 1,723 | https://archive.org/details/1508285990bsb11304501/page/191/m | Link carried by 'View tune: Zahn no.' (as a URL). |
-| Relation | 1,802 | Zahn: melody listed under the source text | Kind of link (printed with this tune in a hymnal / melody listed under the source text / named as Mel. …). |
+| Text ID | 1,845 | DA-0020 | Project text ID: DE-xxxxx German, DA-/NO-/SV-xxxx Scandinavian. |
+| First line | 1,845 | Far dog fort [as printed in Norwegian book] | First line as printed. |
+| Zahn no. | 1,845 | 4791 4792 4793 | Zahn melody number as used for joins (variants may be written 25.1; see Zahn no._Original). |
+| View tune: Zahn no. | 1,766 | ▶ 4791 (III, p. 191) +2 | Link to the Zahn scan (archive.org) at the tune's page; "+n" = more numbers in the cell. |
+| View tune: Zahn no. URL | 1,766 | https://archive.org/details/1508285990bsb11304501/page/191/m | Link carried by 'View tune: Zahn no.' (as a URL). |
+| Relation | 1,845 | Zahn: melody listed under the source text | Kind of link (printed with this tune in a hymnal / melody listed under the source text / named as Mel. …). |
 | Via DE ID | 1,092 | DE-01597 | German text through which the tune link was inherited. |
-| Evidence | 1,802 | Zahn register via Texts sheet | What the link rests on. |
-| Status | 1,802 | structural (like EN) | how sure the row is: confirmed / probable / check (see README) |
+| Evidence | 1,845 | Zahn register via Texts sheet | What the link rests on. |
+| Status | 1,845 | structural (like EN) | how sure the row is: confirmed / probable / check (see README) |
 | Variant family (chosen by incipit) | 0 |  | The variant (a/b/c) of the Zahn melody whose opening matches the printed tune. |
 | Owner's review 2026-11-10 | 81 | yes — accepted: 346 (owner 2026-11-10) | The owner's decision on this row in the 2026-11-10 review. |
 | Owner's review 2026-11-12 | 59 | Q11: owner — Breitendich p. 71 = Zahn 350a (more ornamented, | The owner's decisions from 2026-11-12 on (decision pages), or a change made on the owner's instructions; dated entries separated by ' | '. |
 
-### scandinavian_english_links.csv (277 rows)
+### scandinavian_english_links.csv (309 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Scandinavian–English links'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Scandinavian–English links'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
-| Danish text ID | 277 | DA-0402 | DA- text ID. |
-| Danish first line | 277 | Over Kedron JEsus træder Med frivillig | First line as printed in Pontoppidan 1740. |
-| Where | 277 | Pontoppidan 1740 no. 76 | Source of the Danish text. |
-| EN ID (if in our English list) | 28 | EN-00545 | EN ID when the English text is already in EN Texts. |
-| English first line | 277 | Over Kidron Jesus treadeth | English first line. |
-| hymnary | 39 | ▶ hymnary search | Link to the text on hymnary.org (or a hymnary search on the first line). |
-| hymnary URL | 38 | https://hymnary.org/search?qu=Over%20Kidron%20Jesus%20treade | Link carried by 'hymnary' (as a URL). |
-| Authors / translator (hymnary) | 276 | T. H. Kingo, 1634-1703 ; J. Jeffrey; M. DeGarmeaux, b. 1958 | Credits on hymnary.org. |
+| Danish text ID | 309 | DA-0402 | DA- text ID. |
+| Danish first line | 309 | Over Kedron JEsus træder Med frivillig | First line as printed in Pontoppidan 1740. |
+| Where | 309 | Pontoppidan 1740 no. 76 | Source of the Danish text. |
+| EN ID (if in our English list) | 30 | EN-00545 | EN ID when the English text is already in EN Texts. |
+| English first line | 309 | Over Kidron Jesus treadeth | English first line. |
+| hymnary | 71 | ▶ hymnary search | Link to the text on hymnary.org (or a hymnary search on the first line). |
+| hymnary URL | 70 | https://hymnary.org/search?qu=Over%20Kidron%20Jesus%20treade | Link carried by 'hymnary' (as a URL). |
+| Authors / translator (hymnary) | 307 | T. H. Kingo, 1634-1703 ; J. Jeffrey; M. DeGarmeaux, b. 1958 | Credits on hymnary.org. |
 | Earliest year in our hymnals | 276 | 1901 | Earliest hymnal year among our hymnary exports (the public-domain date check). |
-| Hymnals | 277 | ELH1996, HCH11927, HFCH1928, HOoS1901, HOoS1926, LHPN1913 | Hymnals (hymnary codes) or source posts the text appears in. |
+| Hymnals | 298 | ELH1996, HCH11927, HFCH1928, HOoS1901, HOoS1926, LHPN1913 | Hymnals (hymnary codes) or source posts the text appears in. |
 | hymnary text | 39 | https://hymnary.org/text/over_kedron_jesus_treadeth | hymnary.org text page. |
-| Status | 277 | confirmed (Claude 2026-11-10: matched by first-line meaning  | how sure the row is: confirmed / probable / check (see README) |
+| Status | 309 | confirmed (Claude 2026-11-10: matched by first-line meaning  | how sure the row is: confirmed / probable / check (see README) |
 
 ### de_texts_added.csv (2,173 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'New DE texts'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'New DE texts'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -263,7 +265,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'New DE texts'.
 
 ### becker_psalter_schuetz.csv (159 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Becker Psalter (Schütz)'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Becker Psalter (Schütz)'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -285,7 +287,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Becker Psalter (Schütz)
 
 ### translators.csv (29 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Translators'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Translators'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -296,7 +298,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Translators'.
 
 ### hymnal_appearances.csv (7,906 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Hymnal appearances'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Hymnal appearances'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -321,7 +323,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Hymnal appearances'.
 
 ### scandinavian_appearances.csv (3,829 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Scandinavian appearances'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Scandinavian appearances'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -338,7 +340,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Scandinavian appearances
 
 ### other_language_texts.csv (3,225 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Other-language texts'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Other-language texts'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -385,7 +387,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Other-language texts'.
 
 ### other_language_tune_links.csv (1,088 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Other-language–Tune links'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Other-language–Tune links'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -402,7 +404,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Other-language–Tune li
 
 ### other_language_appearances.csv (2,107 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Other-language appearances'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Other-language appearances'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -417,7 +419,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Other-language appearanc
 
 ### tune_names_to_zahn.csv (1,783 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Tune names → Zahn'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Tune names → Zahn'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -439,7 +441,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Tune names → Zahn'.
 
 ### tune_evidence.csv (531 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Tune evidence'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Tune evidence'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -464,7 +466,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Tune evidence'.
 
 ### zahn_tunes.csv (9,538 rows)
 
-From: Master_File_linked_v20.xlsx, sheet 'Sheet1'.
+From: Master_File_linked_v21.xlsx, sheet 'Sheet1'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -482,9 +484,9 @@ From: Master_File_linked_v20.xlsx, sheet 'Sheet1'.
 | Source year | 9,468 | 1430 | Year of the first source (as printed). |
 | Key signature | 9,537 | 1b | e.g. 2b, 1#, 0. |
 | Time signature | 9,304 | C | As printed. |
-| First note | 9,505 | D4 | First note of the melody. |
+| First note | 9,507 | D4 | First note of the melody. |
 | Final note | 9,297 | D4 | Last note (usually the tonic). |
-| Melodic incipit | 9,505 | D4 G4 F4 D4 C4 C4 F4 G4 A4 F4 A4 F4 C5 A4 G4 | Opening notes, scientific pitch (C4 = middle C). |
+| Melodic incipit | 9,507 | D4 G4 F4 D4 C4 C4 F4 G4 A4 F4 A4 F4 C5 A4 G4 | Opening notes, scientific pitch (C4 = middle C). |
 | Later sources | 5,430 | Wackernagel 1860; Hille 1886 | Later sources Zahn cites. |
 | Notes | 9,147 | Manuscript burned 1870; melody after Arnold's transcription. | Extraction notes. |
 | Confidence | 9,538 | low | Extraction confidence (high / medium / low). |
@@ -503,8 +505,8 @@ From: Master_File_linked_v20.xlsx, sheet 'Sheet1'.
 | Correction basis | 355 | earlier source — see Zahn corrections column | What the corrected columns rest on. |
 | Composer fill source (Zahn vol. V list, 2026-11-07) | 650 | Zahn V Erfinder no. 302 (p. 464), exact no.; Zahn V Erfinder | Entry in Zahn's composer list that names this tune. |
 | Composer fill check | 650 | two composers cite it; entry hedges: zugeschrieben | Caveats on that composer entry. |
-| Intervals (semitones) | 9,505 | +5 -2 -3 -2 0 +5 +2 +2 -4 +4 -4 +7 -3 -2 | Key-independent incipit: steps between notes (+2 = up a whole tone). |
-| Contour (U/D/R) | 9,505 | UDDDRUUUDUDUDD | Up / down / repeat shape of the incipit. |
+| Intervals (semitones) | 9,507 | +5 -2 -3 -2 0 +5 +2 +2 -4 +4 -4 +7 -3 -2 | Key-independent incipit: steps between notes (+2 = up a whole tone). |
+| Contour (U/D/R) | 9,507 | UDDDRUUUDUDUDD | Up / down / repeat shape of the incipit. |
 | Same opening as (melodic search) | 437 | 3125 | Other Zahn nos. whose first 10+ intervals are the same (or differ by one note). |
 | Same tune in another key? (melodic search) | 129 | 3335 | Other Zahn nos. with the same notes relative to the final note. |
 | Incipit correction (2026-11-10) | 7 | 2026-11-13 Final note was: E4 — Zahn vol. I p. 6 (BSB scan 1 | Old incipit and the scan it was corrected from. |
@@ -515,7 +517,7 @@ From: Master_File_linked_v20.xlsx, sheet 'Sheet1'.
 | Incipit correction (QC2 r4 owner 2026-11-16) | 20 | was: A4 A4 A4 B4 A4 A4 G#4 A4 A4 B4 C5 B4 — Zahn vol. 1 p. 9 | Correction to the opening notes, checked by the owner on the scan. |
 | Incipit correction (QC2 r5 owner 2026-11-16) | 3 | was: F4 D5 Bb4 Eb5 Bb4 G4 A4 Bb4 D5 C5 A4 Bb4 C5 F4 Bb4 A4 G | Correction to the opening notes, checked by the owner on the scan. |
 | Incipit correction (QC2 r6 owner 2026-11-16) | 5 | was: C5 B4 E5 D#5 C5 E5 C5 A4 G4 F#4 E4 G4 A4 B4 B4 C#5 — Za | Correction to the opening notes, checked by the owner on the scan. |
-| Incipit check (tune checker, owner) | 100 | corrected; owner played the opening from the scan, 2026-12-1 | The opening notes checked by the owner, who played them from the Zahn scan on a keyboard: verified, corrected or completed; with the date, the earlier confidence and the notes as they were before. |
+| Incipit check (tune checker, owner) | 390 | completed: the stored notes were right but stopped short; ow | The opening notes checked by the owner, who played them from the Zahn scan on a keyboard: verified, corrected or completed; with the date, the earlier confidence and the notes as they were before. |
 
 ### zahn_texts.csv (5,897 rows)
 
@@ -591,7 +593,7 @@ From: Zahn_texts_and_links_v30.xlsx, sheet 'Text-Tune'.
 
 ### nordic_tunes.csv (623 rows)
 
-From: Nordic_tune_index_v5.xlsx, sheet 'Tunes'.
+From: Nordic_tune_index_v6.xlsx, sheet 'Tunes'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -602,25 +604,25 @@ From: Nordic_tune_index_v5.xlsx, sheet 'Tunes'.
 | Earliest source in our files | 623 | Breitendich 1764 p. 6 | The earliest tune book or hymnal in our files that has the melody, with page or number. |
 | All sources | 623 | Breitendich 1764 p. 6; Foltmar 1785 (MS) no. 8 | Every tune book or melody list in our files that has the melody. |
 | Origin / composer (as the sources say) | 489 | composed 1852 by N. W. Gade | Composer or origin, as the sources give it. |
-| Opening notes read | 60 | Lindeman 1873 no. 115: C5 B4 A4 G#4 E4 A4 B4 C5 D5 E5 B4 C5  | Opening notes read from a tune book page, with the book and number (pitches only). |
-| Compared with Zahn | 623 | not compared with Zahn (notes not read) | Whether the melody has been compared with Zahn's melodies: "not compared with Zahn (notes not read)" means only that nobody has compared the notes yet. |
-| Possible Zahn tune (unconfirmed) | 8 | 8593 (Foltmar 1785 (MS) no. 78, probable (melody name; notes | A Zahn melody it may be, not confirmed. |
+| Opening notes read | 110 | Breitendich 1764 p. 6: C5 B4 F4 G4 C5 D5 C5 C5 B4 F4 G4 C5 D | Opening notes read from a tune book page, with the book and number (pitches only). |
+| Compared with Zahn | 623 | is Zahn 8573 (confirmed; notes compared, Claude 2026-12-24) | Whether the melody has been compared with Zahn's melodies: "not compared with Zahn (notes not read)" means only that nobody has compared the notes yet. |
+| Possible Zahn tune (unconfirmed) | 14 | 8593 (Foltmar 1785 (MS) no. 78, probable (melody name; notes | A Zahn melody it may be, not confirmed. |
 | Same name elsewhere (not merged) | 17 | DK-T0021 | Other melodies with the same name that were not merged with this one (a shared name alone is not a merge). |
 | Status | 623 | seed v1 (2026-12-09): from Breitendich 1764; merged on cross | How and when the entry was made (seed round and source). |
 
-### nordic_names_for_zahn_tunes.csv (398 rows)
+### nordic_names_for_zahn_tunes.csv (431 rows)
 
-From: Nordic_tune_index_v5.xlsx, sheet 'Nordic names for Zahn tunes'.
+From: Nordic_tune_index_v6.xlsx, sheet 'Nordic names for Zahn tunes'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
-| Zahn no. | 398 | 1174 | The Zahn melody. |
-| Nordic name (as printed) | 398 | Kom, Hedningers Frelser sand | The name a Nordic tune book or hymnal gives this Zahn melody. |
-| Source | 398 | Breitendich 1764 p. 1 | The tune book or hymnal, with page or number. |
-| Status of the Zahn link | 398 | confirmed | confirmed (opening notes compared, or a source that names the German melody) / probable, with how it was found. |
-| Link stated by | 398 | Breitendich 1764 p. 1 | The source that ties the Nordic name to the Zahn melody. |
-| Tradition | 398 | DK | DK, NO, SV, FI. |
-| Note | 222 | German heading: Nun komm der Heiden Heiland. Status: German  | Note on the link. |
+| Zahn no. | 431 | 1174 | The Zahn melody. |
+| Nordic name (as printed) | 431 | Kom, Hedningers Frelser sand | The name a Nordic tune book or hymnal gives this Zahn melody. |
+| Source | 431 | Breitendich 1764 p. 1 | The tune book or hymnal, with page or number. |
+| Status of the Zahn link | 431 | confirmed | confirmed (opening notes compared, or a source that names the German melody) / probable, with how it was found. |
+| Link stated by | 431 | Breitendich 1764 p. 1 | The source that ties the Nordic name to the Zahn melody. |
+| Tradition | 431 | DK | DK, NO, SV, FI. |
+| Note | 255 | German heading: Nun komm der Heiden Heiland. Status: German  | Note on the link. |
 
 ### zahn_sources.csv (1,585 rows)
 
@@ -677,7 +679,7 @@ From: zahn_tunes.csv + digitized copies (2026-12-17) + mdz_page_labels_2026-12-1
 
 ### breitendich_1764_melodies.csv (194 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Breitendich 1764 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Breitendich 1764 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -711,7 +713,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Breitendich 1764 melodie
 
 ### breitendich_cross_references.csv (280 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Breitendich cross-references'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Breitendich cross-references'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -725,7 +727,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Breitendich cross-refere
 
 ### foltmar_1785_melodies.csv (93 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Foltmar 1785 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Foltmar 1785 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -752,7 +754,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Foltmar 1785 melodies'.
 
 ### foltmar_1785_register.csv (301 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Foltmar 1785 register'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Foltmar 1785 register'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -778,7 +780,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Foltmar 1785 register'.
 
 ### lindeman_1873_older_melodies.csv (77 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Lindeman 1873 older melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Lindeman 1873 older melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -808,7 +810,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Lindeman 1873 older melo
 
 ### belsheim_1876.csv (156 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Belsheim 1876'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Belsheim 1876'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -845,7 +847,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Belsheim 1876'.
 
 ### belsheim_1876_tunes.csv (94 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Belsheim 1876 – tunes'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Belsheim 1876 – tunes'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -875,7 +877,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Belsheim 1876 – tunes'
 
 ### berggreen_origins.csv (143 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Berggreen origins'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Berggreen origins'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -896,7 +898,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Berggreen origins'.
 
 ### kingo_hymnal_melody_lines.csv (59 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Kingo hymnal melody lines'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Kingo hymnal melody lines'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -928,7 +930,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Kingo hymnal melody line
 
 ### guldberg_1779_melody_lines.csv (159 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Guldberg 1779 melody lines'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Guldberg 1779 melody lines'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -960,7 +962,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Guldberg 1779 melody lin
 
 ### pontoppidan_1740_check.csv (550 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Pontoppidan 1740 check'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Pontoppidan 1740 check'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1014,7 +1016,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Pontoppidan 1740 check'.
 
 ### pontoppidan_1740_breitendich.csv (189 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Pontoppidan – Breitendich'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Pontoppidan – Breitendich'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1034,7 +1036,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Pontoppidan – Breitend
 
 ### neuendorf_translations.csv (70 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Neuendorf translations'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Neuendorf translations'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1060,7 +1062,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Neuendorf translations'.
 
 ### hm_2004_register.csv (432 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'HM 2004 register'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'HM 2004 register'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1080,7 +1082,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'HM 2004 register'.
 
 ### chorale_book_1863.csv (190 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Chorale Book 1863'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Chorale Book 1863'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1102,7 +1104,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Chorale Book 1863'.
 
 ### elh_handbook.csv (646 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'ELH Handbook'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'ELH Handbook'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1124,7 +1126,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'ELH Handbook'.
 
 ### elh_handbook_tunes.csv (413 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'ELH Handbook tunes'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'ELH Handbook tunes'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1134,7 +1136,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'ELH Handbook tunes'.
 
 ### elhb_1911_tunes.csv (601 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'ELHB 1911 tunes'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'ELHB 1911 tunes'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1148,7 +1150,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'ELHB 1911 tunes'.
 
 ### julian_article_rows.csv (2,936 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Julian article rows'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Julian article rows'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1173,7 +1175,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Julian article rows'.
 
 ### hymnoglypt_left_out.csv (72 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Hymnoglypt left out'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Hymnoglypt left out'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1184,7 +1186,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Hymnoglypt left out'.
 
 ### norsk_salmebok_1985.csv (106 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Norsk salmebok 1985'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Norsk salmebok 1985'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1202,7 +1204,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Norsk salmebok 1985'.
 
 ### n13_versemaal_haavik.csv (190 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'N13 versemål (Haavik)'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'N13 versemål (Haavik)'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1214,7 +1216,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'N13 versemål (Haavik)'.
 
 ### n13_german_authors_km_2012.csv (83 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'N13 German authors (KM 2012)'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'N13 German authors (KM 2012)'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1235,7 +1237,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'N13 German authors (KM 2
 
 ### troens_rare_klenodie_1894.csv (355 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Troens rare Klenodie 1894'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Troens rare Klenodie 1894'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1255,7 +1257,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Troens rare Klenodie 189
 
 ### songbook_links.csv (87 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Songbook links'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Songbook links'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1282,7 +1284,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Songbook links'.
 
 ### bielefeldt_1900_melodies.csv (272 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Bielefeldt 1900 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Bielefeldt 1900 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1298,7 +1300,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Bielefeldt 1900 melodies
 
 ### haeffner_1820_melodies.csv (296 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Haeffner 1820 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Haeffner 1820 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1312,7 +1314,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Haeffner 1820 melodies'.
 
 ### kingo_graduale_1699_melodies.csv (47 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Kingo Graduale 1699 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Kingo Graduale 1699 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1326,7 +1328,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Kingo Graduale 1699 melo
 
 ### koralpsalmboken_1697_melodies.csv (29 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Koralpsalmboken 1697 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Koralpsalmboken 1697 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1341,7 +1343,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Koralpsalmboken 1697 mel
 
 ### lindeman_1875_melodies.csv (180 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Lindeman 1875 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Lindeman 1875 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1359,7 +1361,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Lindeman 1875 melodies'.
 
 ### layriz_1849_55_melodies.csv (610 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Layriz 1849-55 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Layriz 1849-55 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1378,7 +1380,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Layriz 1849-55 melodies'
 
 ### eisenach_1854_melodies.csv (98 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Eisenach 1854 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Eisenach 1854 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1394,7 +1396,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Eisenach 1854 melodies'.
 
 ### tucher_1848_melodies.csv (471 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Tucher 1848 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Tucher 1848 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1411,7 +1413,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Tucher 1848 melodies'.
 
 ### schrader_1731_register.csv (1,158 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Schrader 1731 register'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Schrader 1731 register'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1428,7 +1430,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Schrader 1731 register'.
 
 ### koenig_1738_melodies.csv (723 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'König 1738 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'König 1738 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1440,9 +1442,37 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'König 1738 melodies'.
 | Zahn tune for the settings link (2026-12-22) | 723 | 706 (cited by Zahn, Claude 2026-12-22) | The Zahn tune this melody is, with how sure and why (first line and the source the book names, opening notes where read); used for the settings links on tune pages. *check* = not used as a link yet. Empty = not tied. |
 | Note | 362 | note match 0.85 | Notes. |
 
+### pontoppidan_1740_hymns.csv (549 rows)
+
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Pontoppidan 1740 hymns'.
+
+| Column | Filled | Example | Meaning |
+|---|---|---|---|
+| No. | 549 | 1 | Melody number in Foltmar. |
+| First line (1740) | 549 | Kom, hedningers Frelser sand | First line as in Pontoppidan's hymnal (1740). |
+| Printed page | 549 | 1 | Page of the hymn according to the register. |
+| Scan page (link, 2026-12-14) | 549 | ▶ archive.org, scan page 19 | Link to this row's page in a public-domain scan of the book (archive.org, nb.no or Google Books; label = scan page or printed page). Page rules in songbook_links.csv. |
+| Scan page (link, 2026-12-14) URL | 549 | https://archive.org/details/pont_1740/page/n18/mode/1up | Link carried by 'Scan page (link, 2026-12-14)' (as a URL). |
+| Original or translation | 549 | translation | original = written in Danish; translation = from another language. |
+| Translated from (language) | 334 | German | Language of the original. |
+| First line of the original | 331 | Nun komm der Heiden Heiland | First line of the text the hymn was translated from. |
+| Origin: how sure | 549 | confirmed | confirmed / probable: how sure it is that the hymn is original or translated, and from what. |
+| Author | 546 | Luther | Writer of the original; for a Danish original the Danish writer. |
+| Danish translator | 334 | Hans Thomissøn | Who put the hymn into Danish; where unknown, the first known printing. |
+| Name: how sure | 549 | confirmed | confirmed / probable / check / unknown, for the Danish writer or translator. |
+| Melody heading | 447 | (continues tune of Hymn 1/2) | Melody the hymnal names for the hymn ('Mel.'), given with the full first line of the melody; empty = no melody named, so the hymn has its own. |
+| Tune (name) | 546 | Kom, Hedningers Frelser sand | Name of the melody. |
+| Tune (Zahn or Nordic no.) | 546 | Zahn 1174 | The tune the melody name stands for, by Zahn number or Nordic tune ID; by name only, the notes are not printed in the hymnal. |
+| Tune: how sure | 549 | confirmed | How sure the tune is; open = not settled. |
+| Notes compared | 546 | in Zahn | Whether the melody is one of Zahn's, or its opening was compared with Zahn's without a match. |
+| Text ID | 549 | DA-0205 | Project text ID: DE-xxxxx German, DA-/NO-/SV-xxxx Scandinavian. |
+| First line in our data | 549 | Kom Hedningers Frelser sand | First line of the German text the line was matched to. |
+| Note | 106 | DATA called it a Danish original | Notes. |
+| Origin named by (2026-12-26) | 276 | HM 2004 register; Malling VI–VII | The books that name the same origin for this hymn. |
+
 ### guldberg_1778_hymns.csv (438 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Guldberg 1778 hymns'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Guldberg 1778 hymns'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1463,7 +1493,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Guldberg 1778 hymns'.
 
 ### kingo_1699_hymns.csv (303 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Kingo 1699 hymns'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Kingo 1699 hymns'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1477,16 +1507,28 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Kingo 1699 hymns'.
 | Scan page, 1833 reprint (link, 2026-12-22) URL | 303 | https://archive.org/details/kingo-kirke-psalme-bog-1833-repr | Link carried by 'Scan page, 1833 reprint (link, 2026-12-22)' (as a URL). |
 | Melody heading | 162 | Jesu søde Hukommelse | Melody the hymnal names for the hymn ('Mel.'), given with the full first line of the melody; empty = no melody named, so the hymn has its own. |
 | Second melody named | 7 | Den Jesus havde sin | A second melody the heading offers ('eller'). |
-| Tune (Zahn or Nordic no.) | 272 | DK-T0109 | The tune the melody name stands for, by Zahn number or Nordic tune ID; by name only, the notes are not printed in the hymnal. |
-| Basis of the tune | 272 | Breitendich 1764 p. 218: «O Gud! vi love dig» | The melody book (or hymnal) whose name for the tune was used. |
-| Text ID | 301 | DA-1555 | Project text ID: DE-xxxxx German, DA-/NO-/SV-xxxx Scandinavian. |
-| First line in our data | 301 | O Gud wi loffue dig | First line of the German text the line was matched to. |
+| Tune (Zahn or Nordic no.) | 301 | DK-T0109 | The tune the melody name stands for, by Zahn number or Nordic tune ID; by name only, the notes are not printed in the hymnal. |
+| Basis of the tune | 301 | Breitendich 1764 p. 218: «O Gud! vi love dig» | The melody book (or hymnal) whose name for the tune was used. |
+| Text ID | 302 | DA-1555 | Project text ID: DE-xxxxx German, DA-/NO-/SV-xxxx Scandinavian. |
+| First line in our data | 302 | O Gud wi loffue dig | First line of the German text the line was matched to. |
 | Match | 303 | first line agrees | How the printed number matched the master (exact / letter added …). |
 | Note | 4 | in the later editions, not in the register of the 1699 Gradu | Notes. |
+| Original or translation | 302 | translation | original = written in Danish or Norwegian; translation = from another language. |
+| Translated from (language) | 151 | Latin | Language of the original. |
+| First line of the original | 144 | Herr Gott dich loben wir, Herr Gott | First line of the text the hymn was translated from. |
+| Origin: how sure | 302 | probable | confirmed / probable: how sure it is that the hymn is original or translated, and from what. |
+| Author | 302 | unknown | Writer of the original; for a Danish original the Danish writer. |
+| Danish translator | 151 | unknown; first in Thomissøn’s hymnal of 1569 | Who put the hymn into Danish; where unknown, the first known printing. |
+| Name: how sure | 302 | unknown | confirmed / probable / check / unknown, for the Danish writer or translator. |
+| Origin and name: who says so | 300 | 1740 no. 443; Malling VI–VII | The books that name the origin and the writer or translator. |
+| Tune (name) | 301 | O Gud! vi love dig | Name of the melody. |
+| Tune: how sure | 302 | confirmed | How sure the tune is; open = not settled. |
+| English translations of this text | 24 | Jesus, Savior, of Virgin born; Jesus Christ of a virgin born | First lines of the English translations made from this very text, as far as they are in the data. |
+| Other number | 302 | not in Pontoppidan 1740 | Number or page of the same hymn in Kingo 1699 or Pontoppidan 1740. |
 
 ### landstad_1869_hymns.csv (634 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Landstad 1869 hymns'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Landstad 1869 hymns'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1500,14 +1542,28 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Landstad 1869 hymns'.
 | Page (1893 edition) | 634 | 5 | Printed page in the edition with music of 1893, which keeps the hymn numbers of 1869. |
 | Scan page, 1893 edition (link, 2026-12-22) | 634 | ▶ archive.org, scan page 26 | Link to that page on archive.org (scan of the Royal Danish Library). |
 | Scan page, 1893 edition (link, 2026-12-22) URL | 634 | https://archive.org/details/landstads-kirkesalmebog-blix/pag | Link carried by 'Scan page, 1893 edition (link, 2026-12-22)' (as a URL). |
-| Text ID | 633 | DA-0373 | Project text ID: DE-xxxxx German, DA-/NO-/SV-xxxx Scandinavian. |
-| First line in our data | 633 | I Jesu navn Skal al vor | First line of the German text the line was matched to. |
+| Text ID | 634 | DA-0373 | Project text ID: DE-xxxxx German, DA-/NO-/SV-xxxx Scandinavian. |
+| First line in our data | 634 | I Jesu navn Skal al vor | First line of the German text the line was matched to. |
 | Match | 634 | first line agrees | How the printed number matched the master (exact / letter added …). |
 | Note | 4 | page corrected (Claude 2026-12-23) | Notes. |
+| Original or translation | 634 | original | original = written in Danish or Norwegian; translation = from another language. |
+| Translated from (language) | 634 | Danish | Language of the original. |
+| First line of the original | 265 | Nun bitten wir den heiligen Geist | First line of the text the hymn was translated from. |
+| Origin: how sure | 634 | confirmed | confirmed / probable: how sure it is that the hymn is original or translated, and from what. |
+| Author | 634 | Johan Friderichsen | Writer of the original; for a Danish original the Danish writer. |
+| Danish translator | 259 | unknown | Who put the hymn into Danish; where unknown, the first known printing. |
+| Reworked by | 58 | Magnus Brostrup Landstad | Who made the wording Landstad prints, where an older Danish or Norwegian text was changed. |
+| Name: how sure | 634 | confirmed | confirmed / probable / check / unknown, for the Danish writer or translator. |
+| Origin and name: who says so | 626 | register of poets 1893; Malling; Skaar; 1740 no. 30 | The books that name the origin and the writer or translator. |
+| Tune (Zahn or Nordic no.) | 587 | DK-T0004 | The tune the melody name stands for, by Zahn number or Nordic tune ID; by name only, the notes are not printed in the hymnal. |
+| Tune (name) | 634 | I Jesu Navn skal al vor Gierning skee | Name of the melody. |
+| Tune: how sure | 634 | probable | How sure the tune is; open = not settled. |
+| English translations of this text | 110 | In Jesus' name | First lines of the English translations made from this very text, as far as they are in the data. |
+| Other number | 218 | Kingo 1699 p. 85; Pontoppidan 1740 no. 30 | Number or page of the same hymn in Kingo 1699 or Pontoppidan 1740. |
 
 ### thomisson_1569_hymns.csv (268 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Thomissøn 1569 hymns'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Thomissøn 1569 hymns'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1531,7 +1587,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Thomissøn 1569 hymns'.
 
 ### landstad_1893_melodies.csv (190 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Landstad 1893 melodies'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Landstad 1893 melodies'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1552,7 +1608,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Landstad 1893 melodies'.
 
 ### julian_ocr_check_2026_11_11.csv (1,688 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Julian OCR check 2026-11-11'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Julian OCR check 2026-11-11'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1577,7 +1633,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Julian OCR check 2026-11
 
 ### meter_check_2026_11_12.csv (332 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Meter check 2026-11-12'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Meter check 2026-11-12'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1596,7 +1652,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Meter check 2026-11-12'.
 
 ### data_issues.csv (17 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Data issues'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Data issues'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1604,19 +1660,19 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Data issues'.
 | Issue | 17 | ELHB nos. 230 and 286 appear swapped: ELHB index says 230 =  | A problem found in a source or in our data. |
 | Action | 13 | Check the 1918 book; fix the comparison index | What to do about it, or what was done. |
 
-### scandinavian_id_changes.csv (174 rows)
+### scandinavian_id_changes.csv (175 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'Scandinavian ID changes'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'Scandinavian ID changes'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
-| Old ID (v2) | 174 | NO-0003 | ID before the change. |
-| New ID (v3) | 174 | DA-0001 | ID now. |
-| Why | 174 | Danish translation printed unrevised in Norwegian books | Reason for the suggestion. |
+| Old ID (v2) | 175 | NO-0003 | ID before the change. |
+| New ID (v3) | 175 | DA-0001 | ID now. |
+| Why | 175 | Danish translation printed unrevised in Norwegian books | Reason for the suggestion. |
 
 ### en_id_changes.csv (26 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'EN ID changes'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'EN ID changes'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|
@@ -1626,7 +1682,7 @@ From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'EN ID changes'.
 
 ### de_id_changes.csv (5 rows)
 
-From: Tunes_and_Texts_DATA_2026-12-24_v261.xlsx, sheet 'DE ID changes'.
+From: Tunes_and_Texts_DATA_2026-12-26_v263.xlsx, sheet 'DE ID changes'.
 
 | Column | Filled | Example | Meaning |
 |---|---|---|---|

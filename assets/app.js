@@ -24,7 +24,7 @@
   var S = {
     texts: {}, tlist: [], tunes: {}, tlistTunes: [], links: [], ev: [], byText: {}, byTune: {}, kids: {},
     appear: [], apByText: {}, apByHym: {}, hymnals: [], hymBySlug: {}, hymByCode: {}, people: [], pBySlug: {},
-    pByText: {}, tunenames: {}, meta: {}, details: {}, scholar: false, state: {}
+    pByText: {}, pByTune: {}, tunenames: {}, meta: {}, details: {}, scholar: false, state: {}
   };
 
   // ------------------------------------------------------------------ helpers
@@ -36,6 +36,12 @@
   }
   function stripDates(s) {
     return String(s || '').replace(/\s*\(?\b(?:d\.|b\.|fl\.|c\.|ca\.)?\s*1[2-9]\d\d(?:\s*[-–]\s*\d{2,4})?\)?\.?/g, '').replace(/,\s*(?=,|;|$)/g, '').replace(/\s{2,}/g, ' ').trim();
+  }
+  // the writer in lists: the full name from the author index when the credit names just that one person, otherwise as printed
+  function who(t) {
+    var ps = S.pByText[t[0]] || [];
+    if (ps.length === 1 && t[3] && !/;|\/|\?|\bod(?:er|\.)|\bor\b|\band\b|\bund\b|&|nach |after |alt|\(/i.test(t[3]) && !flagVal(t, 'wr:')) return ps[0].name;
+    return stripDates(t[3]);
   }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
   function norm(s) {
@@ -199,6 +205,7 @@
         (p.was || []).forEach(function (w) { if (!S.pBySlug[w]) S.pBySlug[w] = p; });
         p.n = norm(p.name + ' ' + (p.variants || []).join(' '));
         p.t.forEach(function (id) { (S.pByText[id] = S.pByText[id] || []).push(p); });
+        (p.m || []).forEach(function (n) { (S.pByTune[n] = S.pByTune[n] || []).push(p); });
       });
       var m = S.meta;
       $('#foot-meta').textContent = 'Release ' + m.release + ' · built ' + m.built + ' from ' + m.base + '.';
@@ -285,7 +292,7 @@
     if (hasFlag(t, 'nd')) extra.push('<span class="badge n">not a first line</span>');
     var h = '<li><div class="node' + (id === here ? ' here' : '') + '">' + langChip(t[1]) +
       '<span class="t">' + (id === here ? esc(t[2]) : textLink(id)) + badge(t[6]) + ' ' + extra.join(' ') + '</span>' +
-      '<span class="a">' + esc(stripDates(t[3])) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(id) + '</span></span>' +
+      '<span class="a">' + esc(who(t)) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(id) + '</span></span>' +
       (t[5] && t[9] ? '<span class="a evidence">' + esc(t[9]) + '</span>' : '') + '</div>';
     if (depth < 8) {
       var kids = kidsOf(id);
@@ -437,7 +444,7 @@
     var t = T(id);
     return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(id) + '</span>' + badge(t[6]) + originalChip(t) +
       (flagVal(t, 'dup:') ? ' <span class="badge n">duplicate</span>' : '') + '</div>' +
-      '<div class="sub">' + esc(stripDates(t[3])) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(id) + '</span>' +
+      '<div class="sub">' + esc(who(t)) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(id) + '</span>' +
       (t[5] && T(t[5]) ? ' · from ' + esc(LANGS[T(t[5])[1]] || '') + ' “' + esc(T(t[5])[2]) + '”' : '') + (typeof via === 'string' && via ? ' · also printed “' + esc(via) + '”' : '') + '</div></li>';
   }
   function tuneRow(no) {
@@ -847,12 +854,105 @@
     });
     return 'X:1\nM:none\nL:1/1\nK:' + key + ' clef=treble\n' + out.join(' ') + ' |]\n';
   }
-  function drawIncipit(el, notes, ks, small) {
-    if (!el || !window.ABCJS) return;
+  // opening with note lengths (2026-12-28). signs: B 1 2 4 8 16 32 = breve … 32nd, "." dotted, "t" of a triplet, r = rest, | = bar line, g = small ornament note, c = chant note without length
+  var QL = { B: 8, '1': 4, '2': 2, '4': 1, '8': 0.5, '16': 0.25, '32': 0.125 };
+  function readLengths(notes, lens) {
+    var ns = (notes || '').split(/\s+/).filter(Boolean), k = 0, bad = false;
+    var out = (lens || '').split(/\s+/).filter(Boolean).map(function (t) {
+      if (t === '|') return { bar: true };
+      var rest = t[0] === 'r', b = rest ? t.slice(1) : t, o = { rest: rest, base: b.replace(/[.t]$/, ''), dot: /\.$/.test(b), tri: /t$/.test(b), grace: b === 'g', chant: b === 'c' };
+      if (!rest) { var p = /^([A-G])(#{1,2}|b{1,2})?(\d)$/.exec(ns[k++] || ''); if (!p) { bad = true; return o; } o.L = p[1]; o.a = p[2] ? (p[2][0] === '#' ? p[2].length : -p[2].length) : 0; o.o = +p[3]; }
+      o.q = o.grace ? 0 : o.chant ? 1 : (QL[o.base] || 0) * (o.dot ? 1.5 : o.tri ? 2 / 3 : 1);
+      if (!o.grace && !o.chant && !QL[o.base]) bad = true;
+      return o;
+    });
+    return bad || k !== ns.length || !out.length ? null : out;
+  }
+  function lowTune(sq) {   // a melody printed for a low voice: show it in the bass clef
+    var m = sq.filter(function (x) { return x.L; }).map(function (x) { return midiOf(x.L + x.o); }).sort(function (a, b) { return a - b; });
+    return m.length > 0 && m[m.length >> 1] < 57;
+  }
+  function timeOf(ts) {   // only where one time holds for the whole line
+    ts = (ts || '').trim();
+    if (ts === 'C' || /^C \(/.test(ts)) return { abc: 'C', b: 4, t: 4, sym: 'common' };
+    if (ts === '¢' || /^¢ \(/.test(ts)) return { abc: 'C|', b: 2, t: 2, sym: 'cut' };
+    var m = /^(\d+)\/(\d+)$/.exec(ts);
+    return m ? { abc: ts, b: +m[1], t: +m[2] } : null;
+  }
+  function abcLengths(sq, ks, ts) {
+    var m = /^(\d[#b]|0)/.exec(ks || ''), key = m ? KEYS[m[1]] : 'C', ka = keyAlts(ks), state = {}, out = '', tm = timeOf(ts), beat = tm && tm.t === 8 ? 1.5 : 1, run = 0, tri = 0;
+    var F = { 8: '8', 4: '4', 2: '2', 1: '', 0.5: '/2', 0.25: '/4', 0.125: '/8', 12: '12', 6: '6', 3: '3', 1.5: '3/2', 0.75: '3/4', 0.375: '3/8', 0.1875: '3/16' };
+    sq.forEach(function (x, i) {
+      if (x.bar) { out += ' | '; state = {}; run = 0; tri = 0; return; }
+      var s = '';
+      if (x.rest) s = 'z';
+      else {
+        var sk = x.L + x.o, cur = sk in state ? state[sk] : (ka[x.L] || 0);
+        if (x.a !== cur) { s = x.a === 0 ? '=' : x.a > 0 ? new Array(x.a + 1).join('^') : new Array(-x.a + 1).join('_'); state[sk] = x.a; }
+        s += x.o >= 5 ? x.L.toLowerCase() + new Array(x.o - 4).join("'") : x.L + new Array(5 - x.o).join(',');
+      }
+      if (x.grace) { out += '{' + s + '}'; return; }
+      if (x.chant) { out += ' ' + s + '4'; return; }
+      var v = QL[x.base] * (x.dot ? 1.5 : 1);
+      if (x.tri) { if (!tri) { for (var n = 0; n < 3 && sq[i + n] && sq[i + n].tri; n++); s = '(3:2:' + n + s; tri = n; } tri--; }
+      var short = v < 1 && !x.rest;
+      // short notes hang together within one beat
+      out += (short && run > 0.001 && Math.abs(run / beat - Math.round(run / beat)) > 0.001 ? '' : ' ') + s + F[v];
+      run = short ? run + x.q : 0;
+    });
+    var end = sq[sq.length - 1].bar ? '' : ' ';
+    return 'X:1\nM:' + (tm ? tm.abc : 'none') + '\nL:1/4\nK:' + key + ' clef=' + (lowTune(sq) ? 'bass' : 'treble') + '\n' + out.trim() + end + '\n';
+  }
+  function drawIncipit(el, notes, ks, small, lens, ts) {
+    if (!el || !window.ABCJS) return false;
+    var sq = lens ? readLengths(notes, lens) : null;
     try {
-      window.ABCJS.renderAbc(el, toAbc(notes, ks), { responsive: 'resize', staffwidth: small ? 520 : 760, scale: small ? 0.8 : 1,
+      window.ABCJS.renderAbc(el, sq ? abcLengths(sq, ks, ts) : toAbc(notes, ks), { responsive: 'resize', staffwidth: small ? 520 : 760, scale: small ? 0.8 : 1,
         paddingtop: 0, paddingbottom: 0, paddingleft: 0, paddingright: 0, add_classes: true });
     } catch (e) { el.textContent = notes; }
+    return !!sq;
+  }
+  // the opening as a MusicXML file
+  function toMusicXml(no, u) {
+    var sq = readLengths(u[12], u[21]);
+    if (!sq) return '';
+    var NAME = { B: 'breve', '1': 'whole', '2': 'half', '4': 'quarter', '8': 'eighth', '16': '16th', '32': '32nd' }, D = 24, tm = timeOf(u[11]), low = lowTune(sq);
+    var km = /^(\d)([#b])/.exec(u[10] || ''), ka = keyAlts(u[10]), bars = [[]];
+    sq.forEach(function (x) { if (x.bar) bars.push([]); else bars[bars.length - 1].push(x); });
+    bars = bars.filter(function (b) { return b.length; });
+    var full = tm ? tm.b * 4 / tm.t : 0, sum = function (b) { return b.reduce(function (s, x) { return s + x.q; }, 0); };
+    var up = bars.length > 1 && sum(bars[0]) < (full || sum(bars[1])) - 0.01, no1 = up ? 0 : 1, X = '';
+    bars.forEach(function (b, i) {
+      var st = {}, even = full && Math.abs(sum(b) - full) < 0.01;
+      X += '    <measure number="' + (i + no1) + '"' + (i === 0 && up ? ' implicit="yes"' : '') + '>\n';
+      if (!i) X += '      <attributes><divisions>' + D + '</divisions><key><fifths>' + (km ? (km[2] === '#' ? +km[1] : -km[1]) : 0) + '</fifths></key>' +
+        (tm ? '<time' + (tm.sym ? ' symbol="' + tm.sym + '"' : '') + '><beats>' + tm.b + '</beats><beat-type>' + tm.t + '</beat-type></time>' : '<time print-object="no"><senza-misura/></time>') +
+        '<clef><sign>' + (low ? 'F' : 'G') + '</sign><line>' + (low ? 4 : 2) + '</line></clef></attributes>\n';
+      b.forEach(function (x, j) {
+        var s = '      <note>' + (x.grace ? '<grace/>' : ''), acc = '';
+        if (x.rest) s += '<rest/>';
+        else {
+          s += '<pitch><step>' + x.L + '</step>' + (x.a ? '<alter>' + x.a + '</alter>' : '') + '<octave>' + x.o + '</octave></pitch>';
+          var sk = x.L + x.o, cur = sk in st ? st[sk] : (ka[x.L] || 0);
+          if (cur !== x.a) { acc = '<accidental>' + ({ '0': 'natural', '1': 'sharp', '2': 'double-sharp', '-1': 'flat', '-2': 'flat-flat' })[x.a] + '</accidental>'; st[sk] = x.a; }
+        }
+        if (!x.grace) s += '<duration>' + Math.round(x.q * D) + '</duration>';
+        s += '<voice>1</voice><type>' + (x.grace ? 'eighth' : x.chant ? 'quarter' : NAME[x.base]) + '</type>' + (x.dot ? '<dot/>' : '') + acc;
+        if (x.tri) s += '<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>';
+        if (x.chant) s += '<stem>none</stem>';
+        X += s + '</note>\n';
+      });
+      X += '    </measure>\n';
+    });
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">\n<score-partwise version="4.0">\n' +
+      '  <work><work-title>' + esc('Zahn ' + no + ': ' + (u[5] || '')) + '</work-title></work>\n  <movement-title>' + esc('Zahn ' + no + ' (opening)') + '</movement-title>\n' +
+      '  <identification><rights>CC0 1.0</rights><encoding><software>Tunes and Texts</software></encoding><source>' + esc('Johannes Zahn, Die Melodien der deutschen evangelischen Kirchenlieder, vol. ' + u[1] + ', p. ' + u[2] + ', no. ' + no + '. Opening notes only.') + '</source></identification>\n' +
+      '  <part-list><score-part id="P1"><part-name>Melody</part-name></score-part></part-list>\n  <part id="P1">\n' + X + '  </part>\n</score-partwise>\n';
+  }
+  function saveText(name, text, type) {
+    var a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], { type: type }));
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
 
   function viewTune(no) {
@@ -875,7 +975,7 @@
         '<ul class="rows">' + g.slice(0, lim).map(function (l) {
           var t = T(l[0]);
           return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(l[0]) + '</span>' + badge(l[3]) + '</div>' +
-            '<div class="sub">' + esc(t[3] || '') + (t[3] ? ' · ' : '') + '<span class="id">' + esc(l[0]) + '</span> · ' + esc(REL[l[2]] || '') + '</div>' +
+            '<div class="sub">' + esc(who(t)) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(l[0]) + '</span> · ' + esc(REL[l[2]] || '') + '</div>' +
             (S.ev[l[4]] ? '<div class="sub evidence">' + esc(S.ev[l[4]]) + '</div>' : '') + '</li>';
         }).join('') + '</ul>' + (g.length > lim ? '<p class="muted">' + (g.length - lim) + ' more not shown.</p>' : '');
     }).join('');
@@ -893,9 +993,9 @@
       '<span><b>Vol.</b> ' + esc(u[1]) + ', p. ' + esc(u[2]) + '</span>' + '<span><a href="#convert-' + esc(no) + '">Numbers in other books</a></span>' + (u[4] ? '<span><b>Syllables:</b> ' + esc(u[4]) + '</span>' : '') + '</div>' +
       '<div class="extlinks">' + (u[16] ? '<a href="' + esc(u[16]) + '" rel="noopener">Scan: Zahn ' + esc(u[1]) + ', p. ' + esc(u[2]) + ' (archive.org)</a>' : '') + '</div></div>' +
       '<div class="two"><div class="section">' +
-      (u[12] ? '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening notes as read from Zahn (pitches only' + (u[10] ? ', key signature ' + esc(u[10]) : '') + '). Reading confidence: ' + esc(u[13] || 'not given') + '. Check the scan for the rhythm.</p></div>' : '<p class="muted">No opening notes recorded.</p>') +
+      (u[12] ? (u[21] ? '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening as printed in Zahn: notes, rests and bar lines; small ornaments are mostly left out.' + (/(^| )c( |$)/.test(u[21]) ? ' Chant notes have no fixed length; they are drawn as whole notes.' : '') + (/^h/.test(u[13] || '') && u[22] !== 'medium' ? '' : ' The reading is not certain: check the scan.') + ' <button type="button" class="linkish" id="mxl">Download as MusicXML</button></p></div>' : '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening notes as read from Zahn (pitches only' + (u[10] ? ', key signature ' + esc(u[10]) : '') + '). Reading confidence: ' + esc(u[13] || 'not given') + '. Check the scan for the rhythm.</p></div>') : '<p class="muted">No opening notes recorded.</p>') +
       '<div class="card facts">' + fact('Text in Zahn', esc(u[5]) + (de.length ? ' · ' + de.slice(0, 2).map(function (l) { return textLink(l[0]); }).join(', ') : '')) +
-      fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7])) + fact('First source', esc(u[8]) + (u[18] ? ' · ' + sourceLink(u[18]) + badge(BIBL[u[19]]) : '') + (u[20] ? ' · <a href="' + esc(u[20][0]) + '" rel="noopener" title="' + (/^later edition/.test(u[20][1]) ? 'No scan of the book Zahn cites is known; this is a later edition of the same piece' : 'Scan of the leaf or page Zahn cites, in a digitized copy') + '">▶ ' + (/^later edition/.test(u[20][1]) ? 'the tune in a ' : 'the page in the source (') + esc(u[20][1]) + (/^later edition/.test(u[20][1]) ? '' : ')') + '</a>' + (u[20][2] ? badge(u[20][2] === 2 ? 'p' : 'c') : '') : '')) + fact('Year', esc(u[9])) +
+      fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7]) + (S.pByTune[u[0]] ? (u[7] ? ' → ' : '') + S.pByTune[u[0]].map(function (p) { return '<a href="#person-' + p.slug + '">' + esc(p.name) + '</a>'; }).join('; ') : '')) + fact('First source', esc(u[8]) + (u[18] ? ' · ' + sourceLink(u[18]) + badge(BIBL[u[19]]) : '') + (u[20] ? ' · <a href="' + esc(u[20][0]) + '" rel="noopener" title="' + (/^later edition/.test(u[20][1]) ? 'No scan of the book Zahn cites is known; this is a later edition of the same piece' : 'Scan of the leaf or page Zahn cites, in a digitized copy') + '">▶ ' + (/^later edition/.test(u[20][1]) ? 'the tune in a ' : 'the page in the source (') + esc(u[20][1]) + (/^later edition/.test(u[20][1]) ? '' : ')') + '</a>' + (u[20][2] ? badge(u[20][2] === 2 ? 'p' : 'c') : '') : '')) + fact('Year', esc(u[9])) +
       fact('Meter type', esc(u[3])) + fact('Time', esc(u[11])) + fact('Same melody as', same.map(tuneLink).join(', ')) +
       fact('Duplicate of', esc(u[17] ? 'master row ' + u[17] : '')) + '</div>' +
       '<div id="tune-life"></div>' + settingsHtml(no, u) + nordicNamesForTune(no) +
@@ -903,7 +1003,8 @@
         listen.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p class="muted">No hymnary.org tune is matched to this Zahn number yet. The scan above shows the full melody.</p>') + '</div>' +
       '</div><div class="section"><h2>Texts sung to this tune <span class="count">' + ls.length + ' links</span></h2>' + (textsHtml || '<p class="muted">No text is linked to this tune.</p>') + '</div></div>' +
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
-    if (u[12]) drawIncipit($('#inc'), u[12], u[10]);
+    if (u[12]) drawIncipit($('#inc'), u[12], u[10], false, u[21], u[11]);
+    if ($('#mxl')) $('#mxl').addEventListener('click', function () { saveText('Zahn_' + no + '_opening.musicxml', toMusicXml(no, u), 'application/vnd.recordare.musicxml+xml'); });
     if (window.TTCharts) window.TTCharts.tuneLife(no, $('#tune-life'));
     if (S.scholar) renderDetails(no, $('#rec'));
   }
@@ -1184,7 +1285,7 @@
   }
   function viewMelody() {
     setTitle('Melody search');
-    var st = S.state.mel = S.state.mel || { notes: [67, 67, 69, 71, 67], mode: 'exact', where: 'start' };
+    var st = S.state.mel = S.state.mel || { notes: [], mode: 'exact', where: 'start' };
     var keys = '';
     var whites = [], blacks = [];
     for (var m = 60; m <= 84; m++) { var nm = NAMES[m % 12]; if (nm.length === 1) whites.push(m); else blacks.push(m); }
@@ -1221,7 +1322,7 @@
             '<div class="sub mini" id="mi' + i + '"></div></li>';
         }).join('') + '</ul>' + (r.length > lim ? '<p class="muted">First ' + lim + ' shown. Add a note to narrow the search.</p>' : '')
           : '<p class="muted">No Zahn tune opens with these steps. Try “Up/down only”, or “Anywhere in the opening”.</p>') + '</div>';
-      r.slice(0, lim).forEach(function (x, i) { var u = S.tunes[x[0]]; if (u[12]) drawIncipit($('#mi' + i), u[12], u[10], true); });
+      r.slice(0, lim).forEach(function (x, i) { var u = S.tunes[x[0]]; if (u[12]) drawIncipit($('#mi' + i), u[12], u[10], true, u[21], u[11]); });
     }
     $('#keys', v).addEventListener('click', function (e) {
       var b = e.target.closest('button[data-m]');
@@ -1387,7 +1488,7 @@
       '<div class="section"><h2>Texts sung to this tune <span class="count">' + texts.length + '</span></h2>' +
       (texts.length ? '<ul class="rows">' + texts.map(function (x) {
         var t = T(x[0]); if (!t) return '';
-        return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(x[0]) + '</span></div><div class="sub">' + esc(stripDates(t[3])) + (t[3] ? ' · ' : '') +
+        return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(x[0]) + '</span></div><div class="sub">' + esc(who(t)) + (t[3] ? ' · ' : '') +
           '<span class="id">' + esc(x[0]) + '</span> · ' + esc(x[1]) + '</div></li>'; }).join('') + '</ul>' : '<p class="muted">No text in the index is linked to this melody yet.</p>') + '</div></div>');
     if (notes) drawIncipit($('#inc'), notes[1].trim(), '');
   }
@@ -1624,7 +1725,7 @@
       $('#ut-out', v).innerHTML = '<div class="section"><h2>Found <span class="count">' + fmt(out.length) + '</span></h2>' +
         (out.length > lim ? '<p class="muted">The first ' + lim + ' are shown.</p>' : '') + '<ul class="rows">' + out.slice(0, lim).map(function (r) {
           var t = T(r[0]);
-          return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(r[0]) + '</span></div><div class="sub">' + esc(stripDates(t[3])) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(r[0]) + '</span>' +
+          return '<li>' + langChip(t[1]) + '<div class="main"><span class="first">' + textLink(r[0]) + '</span></div><div class="sub">' + esc(who(t)) + (t[3] ? ' · ' : '') + '<span class="id">' + esc(r[0]) + '</span>' +
             (t[8] ? ' · ' + (hasFlag(t, 'yb') ? 'by ' : '') + esc(t[8]) : '') + ' · in ' + r[1] + ' hymnal' + (r[1] === 1 ? '' : 's') + ' here' + (r[2].length ? ' · translated into ' + r[2].map(function (l) { return esc(LANGS[l] || l); }).join(', ') : '') + '</div></li>';
         }).join('') + '</ul><p class="muted">“In N hymnals” counts the hymnals indexed here that print this text itself. A translation may exist that this index does not hold.</p></div>';
     }
@@ -1758,7 +1859,7 @@
     $('#main').innerHTML = '<div class="loading"><p>The index could not be loaded.</p><p class="muted">' + esc(e.message) + '</p></div>';
   });
 
-  window.TT = { S: S, search: search, toAbc: toAbc, melodyMatch: melodyMatch, parseNotes: parseNotes,
+  window.TT = { S: S, search: search, toAbc: toAbc, toMusicXml: toMusicXml, readLengths: readLengths, abcLengths: abcLengths, melodyMatch: melodyMatch, parseNotes: parseNotes,
     T: T, kidsOf: kidsOf, rootOf: rootOf, view: view, setTitle: setTitle, esc: esc, fmt: fmt, LANGS: LANGS, LORDER: LORDER,
     hasFlag: hasFlag, flagVal: flagVal, meterKey: meterKey, getJSON: getJSON };
 })();

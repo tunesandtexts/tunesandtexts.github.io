@@ -196,6 +196,7 @@ td .first { font-family: var(--font-display); font-size: var(--t-base); }
 .incipit { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: var(--s3) var(--s3) 0; overflow-x: auto; }
 .incipit svg path, .incipit svg { fill: var(--ink); }
 .incipit .abcjs-staff, .incipit .abcjs-staff-extra { stroke: none; }
+.incipit-cap .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--link, var(--accent)); text-decoration: underline; cursor: pointer; }
 .incipit-cap { font-size: var(--t-sm); color: var(--muted); padding: var(--s1) 0 var(--s3); }
 .mini { min-height: 54px; }
 .mini svg { max-width: 100%; height: auto; }

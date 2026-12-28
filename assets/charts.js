@@ -241,26 +241,31 @@
       if (any) rows.push({ p: p, n: de.length, any: any, c: c });
     });
     var cols = TT.LORDER.map(L).filter(function (l, i, a) { return used[l] && a.indexOf(l) === i; });
-    var sorts = { any: function (a, b) { return b.any - a.any || b.n - a.n; }, n: function (a, b) { return b.n - a.n; }, gap: function (a, b) { return (b.n - b.any) - (a.n - a.any) || b.n - a.n; } };
-    el.innerHTML = '<p class="lede">German writers with at least three hymns in the index. Each cell counts how many of the writer\'s hymns reached that language, directly or through another translation; the shading is the share of all their hymns. Pale rows and empty cells are where translations are missing.</p>' +
-      '<div class="chart-opts"><label class="chart-opt">Order by <select id="gr-sort"><option value="any">hymns translated</option><option value="n">hymns written</option><option value="gap">hymns never translated</option></select></label>' +
+    var sorts = { any: function (a, b) { return b.any - a.any || b.n - a.n; }, n: function (a, b) { return b.n - a.n; }, share: function (a, b) { return b.any / b.n - a.any / a.n || b.n - a.n; }, gap: function (a, b) { return (b.n - b.any) - (a.n - a.any) || b.n - a.n; } };
+    el.innerHTML = '<p class="lede">German writers with at least three hymns in the index. Each cell shows how many of the writer\'s hymns reached that language, directly or through another translation, as a number or as a percentage of all their hymns in the index; the shading is the share of all their hymns. Pale rows and empty cells are where translations are missing.</p>' +
+      '<div class="chart-opts"><span class="chart-opt" role="radiogroup" aria-label="Show">Show <label class="chart-opt"><input type="radio" name="gr-show" value="n" checked> number of hymns</label>' +
+      '<label class="chart-opt"><input type="radio" name="gr-show" value="pct"> % of the writer\'s hymns</label></span>' +
+      '<label class="chart-opt">Order by <select id="gr-sort"><option value="any">hymns translated</option><option value="share">share translated</option><option value="n">hymns written</option><option value="gap">hymns never translated</option></select></label>' +
       '<label class="chart-opt">Rows <select id="gr-n"><option>30</option><option>60</option><option value="9999">all (' + rows.length + ')</option></select></label></div>' +
       '<div class="grid-wrap"><table class="cov"><thead></thead><tbody></tbody></table></div>' +
       '<p class="muted small">Counts only the hymns whose author is in the author index; a translation counts for the language whatever its status.</p>';
     function draw() {
+      var asPct = $('input[name="gr-show"][value="pct"]', el).checked;
+      function show(v, n) { if (!v) return ''; if (!asPct) return v; var q = 100 * v / n; return q < 1 ? '<1%'.replace('<', '&lt;') : (v < n && q > 99 ? 99 : Math.round(q)) + '%'; }
       var list = rows.slice().sort(sorts[$('#gr-sort').value]).slice(0, +$('#gr-n').value);
       $('table.cov thead', el).innerHTML = '<tr><th scope="col">Writer</th><th scope="col" class="num">Hymns</th><th scope="col" class="num">Translated</th>' +
         cols.map(function (l) { return '<th scope="col" class="num" title="' + esc(lname(l)) + '">' + esc(l) + '</th>'; }).join('') + '</tr>';
       $('table.cov tbody', el).innerHTML = list.map(function (r) {
-        return '<tr><th scope="row"><a href="#person-' + r.p.slug + '">' + esc(r.p.name) + '</a></th><td class="num">' + r.n + '</td><td class="num">' + r.any + '</td>' +
+        return '<tr><th scope="row"><a href="#person-' + r.p.slug + '">' + esc(r.p.name) + '</a></th><td class="num">' + r.n + '</td><td class="num">' + show(r.any, r.n) + '</td>' +
           cols.map(function (l) {
             var v = r.c[l] || 0, pct = Math.round(100 * v / r.n);
-            return '<td class="num cell" style="--pct:' + Math.min(100, Math.round(pct * 0.9)) + '%" title="' + esc(r.p.name + ' → ' + lname(l) + ': ' + v + ' of ' + r.n) + '">' + (v || '') + '</td>';
+            return '<td class="num cell" style="--pct:' + Math.min(100, Math.round(pct * 0.9)) + '%" title="' + esc(r.p.name + ' → ' + lname(l) + ': ' + v + ' of ' + r.n + ' (' + pct + '%)') + '">' + show(v, r.n) + '</td>';
           }).join('') + '</tr>';
       }).join('');
     }
     $('#gr-sort').addEventListener('change', draw);
     $('#gr-n').addEventListener('change', draw);
+    el.querySelectorAll('input[name="gr-show"]').forEach(function (x) { x.addEventListener('change', draw); });
     draw();
   }
 

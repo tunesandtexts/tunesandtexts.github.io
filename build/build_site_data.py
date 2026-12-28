@@ -214,7 +214,7 @@ for r in rd('en_texts.csv'):
     links += julian_links(r['Julian'])
     if links:
         flags.append({'links': links})
-    author = clean(r['Translator (standard)']) or clean(r['Translator'])
+    author = clean(r['Translator (standard)']) or ('' if clean(r['Translator standard basis (QC 2026-11-13)']).startswith('unreadable or not') else clean(r['Translator']))
     put(tid, 'en', r['English first line'], author, r['Meter (normalized)'], parent if parent else '', pb if parent else '', flags,
         '', basis + (' | re-check: ' + recheck if recheck else ''))
     add_detail(tid, 'English text (en_texts.csv)', row_fields(r))
@@ -313,7 +313,7 @@ for r in rd('zahn_tunes.csv'):
                   clean(r.get('Text incipit (corrected)')) or clean(r['Text incipit']), author, comp, src, yr, clean(r['Key signature']),
                   clean(r['Time signature']), clean(r['Melodic incipit']), clean(r['Confidence']),
                   clean(r['Intervals (semitones)']), clean(r['Same melody as (Zahn)']), scan,
-                  clean(r['Duplicate of row']), clean(r['Bibl. no.']), clean(r['Bibl. link']), TSP.get(r['Zahn no.'], '')])   # 20: scan of the cited page (2026-12-17)   # 18, 19: Zahn vol. 6 source no. and how it was tied (2026-12-16)
+                  clean(r['Duplicate of row']), clean(r['Bibl. no.']), clean(r['Bibl. link']), TSP.get(r['Zahn no.'], ''), clean(r.get('Opening: note lengths')), {'h': '', 'm': 'medium'}.get(clean(r.get('Lengths: confidence'))[:1], '')])   # 20: scan of the cited page (2026-12-17); 21, 22: note lengths of the opening and how sure (2026-12-28)   # 18, 19: Zahn vol. 6 source no. and how it was tied (2026-12-16)
     tune_ids.add(no)
     add_detail(no, 'Zahn tune (zahn_tunes.csv)', row_fields(r))
 
@@ -527,6 +527,9 @@ for p in sorted(plist, key=lambda p: -(len(p['t']) + len(p['m']))):
 import people_same                      # 2026-12-23: one person under several spellings
 plist, _n_same, _same_missing = people_same.apply(plist)
 print(f'people joined by hand: {_n_same}; addresses not found: {_same_missing}')
+import people_full                      # 2026-12-28: shortened names of German writers written out
+plist, _n_full, _n_join, _full_missing = people_full.apply(plist, slug)
+print(f'names in full: {_n_full}; entries joined: {_n_join}; addresses not found: {_full_missing}')
 plist.sort(key=lambda p: slug(p['sort']))
 with open(os.path.join(OUT, '..', 'build', 'people_rejected.tsv') if os.path.isdir(os.path.join(OUT, '..', 'build')) else os.devnull, 'w', encoding='utf-8') as f:
     f.write('credit as printed\tcount\n' + ''.join(f'{k}\t{v}\n' for k, v in rejected_credits.most_common()))

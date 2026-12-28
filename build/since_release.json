@@ -1,5 +1,30 @@
 [
  [
+  "2026-12-28",
+  "276",
+  "The opening notes of all of Zahn's melodies have now been compared with the printed pages. In this last part 804 openings are confirmed and 2,246 are corrected; the old notes are kept beside the new ones. 27 openings are still marked as uncertain or were not read (chant notation, or a sign that can be read two ways). 9 page numbers and 6 key signatures are put right too."
+ ],
+ [
+  "2026-12-27",
+  "275",
+  "The opening notes of Zahn's melodies were compared with the printed pages of all five volumes by a program that reads the notes. 4,530 openings are confirmed and 1,412 had wrong notes and are corrected; the old notes are kept beside the new ones. 3,017 openings are still to be read by eye. The lists of tunes with the same opening are brought up to date."
+ ],
+ [
+  "2026-12-27",
+  "274",
+  "The openings of the psalm tunes by Heinrich Schütz (Becker Psalter, 1628 and 1661) are checked: 96 tunes were compared with the music of 1661, and the 60 that differed were read again on Zahn's own pages. 43 openings had wrong notes and are corrected; the other 53 are confirmed. Becker's Psalm 96 has its own entry (DE-08176); it had been taken for another hymn with the same first words."
+ ],
+ [
+  "2026-12-27",
+  "273",
+  "The translators of the Evangelical Lutheran Hymn-Book (1912) and The Lutheran Hymnal (1941) are checked against the hymn tables in Daniel George Baker's thesis (University of Birmingham, 2024): for 470 entries of the two books the name he gives stands beside the number in the hymnal table (hymnal_appearances.csv). 21 English texts that had no translator have one, and 12 translators are corrected, among them Winkworth for O God, my days are dark indeed and Jane Borthwick for Jesus, still lead on. Three translations that had been mixed with another of the same first line have their own entry (EN-07673 to EN-07675)."
+ ],
+ [
+  "2026-12-27",
+  "272",
+  "Walther's Hymnal (2012), the English edition of the Missouri Synod's Kirchen-Gesangbuch by Matthew Carver, is in: 443 numbers and titles from Seth Kasten's KELG Hymn Index, with his permission. 162 English texts and 47 German hymns are new (EN-07511 to EN-07672, DE-08129 to DE-08175). Two older English texts are now tied to the right German hymn: Kelly's Behold, behold what wonders here (Gerhardt) and Massie's Lord God, Thy praise we sing (Luther)."
+ ],
+ [
   "2026-12-26",
   "271",
   "Two more Polish hymns have a probable German original; four lines in the English list that are not first lines of hymns are marked."

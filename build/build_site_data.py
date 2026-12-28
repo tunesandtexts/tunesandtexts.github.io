@@ -379,6 +379,8 @@ for name, idc, stc, label in [('en_tune_links.csv', 'EN ID', 'Source', 'Englishâ
             b = '' if rel.startswith('struct') else badge(st)
         if rel.startswith('struct') and b == '':
             pass
+        if clean(r['Relation']).startswith('REJECTED'):   # 2026-12-27: a link found wrong stays in the table, not on the pages
+            add_detail(r[idc], label, row_fields(r)); continue
         nos = tune_nos(r['Zahn no.'])
         vf = tune_nos(r.get('Variant family (chosen by incipit)', ''))
         e = ' | '.join(x for x in [clean(r['Relation']), clean(r.get('Source', '')), clean(r.get('Evidence', '')),
@@ -409,6 +411,7 @@ print('links from tune names in Nordic hymnals', _nadd)
 HYMNALS = {
     # code: (full title, year, place and publisher, language, kind). Titles and imprints of the hymnary.org hymnals
     # checked on their hymnary.org hymnal pages 2026-11-20 (hymnary codes in brackets where ours is shortened).
+    'WH': ("Walther's Hymnal", '2012', 'St. Louis: Concordia Publishing House (tr. and ed. Matthew Carver)', 'en', 'hymnal'),  # 2026-12-27, DATA v272
     'TLH': ('The Lutheran Hymnal', '1941', 'St. Louis: Concordia Publishing House [hymnary LH1941]', 'en', 'hymnal'),
     'LW': ('Lutheran Worship', '1982', 'St. Louis: Concordia Publishing House [hymnary LW1982]', 'en', 'hymnal'),
     'ELH': ('Evangelical Lutheran Hymnary', '1996', 'St. Louis: MorningStar Music Publishers [hymnary ELH1996]', 'en', 'hymnal'),

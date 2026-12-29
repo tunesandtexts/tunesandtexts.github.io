@@ -130,6 +130,56 @@
     m.innerHTML = '<div class="view">' + html + '</div>';
     return m.firstChild;
   }
+  // sortable columns (2026-12-28): every table in the page gets a sort button in each heading.
+  // A heading can offer more than one order (data-sorts="No.|A–Z"; the cells then carry data-k0, data-k1).
+  // data-sorted on a heading says how the table is ordered at the start; a table that is shown page by page
+  // (data-paged) is sorted by its own view, over all its rows, after the event "sortcol".
+  var COLL = window.Intl && Intl.Collator ? new Intl.Collator('en', { numeric: true, sensitivity: 'base' }) : { compare: natcmp };
+  function sortKey(x) { return String(x == null ? '' : x).replace(/^[^\p{L}\p{N}]+/u, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').trim(); }
+  function sortCmp(a, b, dir) { return !a || !b ? (a ? -1 : b ? 1 : 0) : dir * COLL.compare(a, b); }  // empty cells always last
+  function cellKey(td, k) {
+    if (!td) return '';
+    if (td.hasAttribute('data-k' + k)) return sortKey(td.getAttribute('data-k' + k));
+    if (!td.querySelector('.lang')) return sortKey(td.textContent);
+    var c = td.cloneNode(true);
+    c.querySelectorAll('.lang').forEach(function (e) { e.remove(); });
+    return sortKey(c.textContent);
+  }
+  function markSorted(btn, dir) {
+    btn.closest('tr').querySelectorAll('th').forEach(function (th) { th.removeAttribute('aria-sort'); });
+    btn.closest('tr').querySelectorAll('.sort').forEach(function (b) { b.removeAttribute('data-dir'); });
+    btn.setAttribute('data-dir', dir);
+    btn.closest('th').setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+  }
+  function makeSortable() {
+    document.querySelectorAll('#main table:not(.cov):not([data-sortable])').forEach(function (t) {
+      t.setAttribute('data-sortable', '1');
+      var head = t.tHead && t.tHead.rows.length === 1 && t.tHead.rows[0], body = t.tBodies[0];
+      if (!head || !body || (body.rows.length < 2 && !t.hasAttribute('data-paged')) || t.querySelector('[colspan], [rowspan]')) return;
+      Array.prototype.forEach.call(head.cells, function (th) {
+        var name = th.textContent.trim(), opts = th.getAttribute('data-sorts');
+        if (!name) return;
+        if (opts) {
+          th.innerHTML = esc(name) + ' <span class="sorts">' + opts.split('|').map(function (o, i) {
+            return '<button type="button" class="sort" data-k="' + i + '" aria-label="Sort by ' + esc(name) + ', ' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</span>';
+        } else th.innerHTML = '<button type="button" class="sort" data-k="0" title="Sort by this column">' + th.innerHTML + '</button>';
+        if (th.getAttribute('data-sorted')) markSorted(th.querySelector('.sort'), +th.getAttribute('data-sorted'));
+      });
+    });
+  }
+  new MutationObserver(makeSortable).observe($('#main'), { childList: true, subtree: true });
+  $('#main').addEventListener('click', function (e) {
+    var btn = e.target.closest('.sort');
+    if (!btn) return;
+    var t = btn.closest('table'), th = btn.closest('th'), k = btn.getAttribute('data-k'), dir = btn.getAttribute('data-dir') === '1' ? -1 : 1;
+    if (t.hasAttribute('data-paged')) { t.dispatchEvent(new CustomEvent('sortcol', { bubbles: true, detail: { col: th.cellIndex, dir: dir } })); return; }
+    var body = t.tBodies[0], rows = Array.prototype.map.call(body.rows, function (r, i) { return [cellKey(r.cells[th.cellIndex], k), i, r]; });
+    rows.sort(function (a, b) { return sortCmp(a[0], b[0], dir) || a[1] - b[1]; });
+    var f = document.createDocumentFragment();
+    rows.forEach(function (r) { f.appendChild(r[2]); });
+    body.appendChild(f);
+    markSorted(btn, dir);
+  });
   // wide tables and charts scroll sideways: let the keyboard reach the ones that do
   var SCROLLERS = '.tablewrap, .grid-wrap, .chart-frame, .strip';
   function markScrollers() {
@@ -1177,6 +1227,9 @@
     ls.forEach(function (l) { if (!seen[l[1]] && out.length < 3) { seen[l[1]] = 1; out.push(l[1]); } });
     return out;
   }
+  // books without hymn numbers: what stands in the number column, and why
+  var NUMWORD = { 'Kingo 1699': ['Page', 'The Gradual has no hymn numbers; the numbers are its pages, so a page is skipped where a longer hymn runs on.'] };
+  function numWord(code) { return (NUMWORD[code] || ['No.'])[0]; }
   function viewHymnal(slug) {
     var h = S.hymBySlug[slug];
     if (!h) return viewMissing('No such hymnal in the index.');
@@ -1184,9 +1237,9 @@
     S.current = { kind: 'hymnal', id: slug, label: h.name };
     var rows = (S.apByHym[h.code] || []).slice().sort(function (a, b) { return natcmp(a[2], b[2]) || natcmp(a[3], b[3]); });
     view('<div class="crumbs"><a href="#hymnals">Hymnals</a><span>›</span><span class="mono">' + esc(h.code) + '</span></div><h1>' + esc(h.name) + '</h1>' +
-      (h.pub ? '<p class="muted">' + esc(h.pub) + '</p>' : '') + '<p class="lede">' + fmt(rows.length) + ' entries in the index. Code in the data: <span class="mono">' + esc(h.code) + '</span>. ' +
-      '<a href="#compare-' + h.slug + '">Compare with another hymnal</a>.</p>' +
-      '<div class="tablewrap"><table><thead><tr><th class="num">No.</th><th>First line (as printed)</th><th>Text in the index</th><th>Tunes</th></tr></thead><tbody>' +
+      (h.pub ? '<p class="muted">' + esc(NUMWORD[h.code] ? h.pub.replace(/; the book has no hymn numbers.*$/, '') : h.pub) + '</p>' : '') + '<p class="lede">' + fmt(rows.length) + ' entries in the index. Code in the data: <span class="mono">' + esc(h.code) + '</span>. ' +
+      '<a href="#compare-' + h.slug + '">Compare with another hymnal</a>.</p>' + (NUMWORD[h.code] ? '<p>' + esc(NUMWORD[h.code][1]) + '</p>' : '') +
+      '<div class="tablewrap"><table><thead><tr><th class="num" data-sorted="1">' + numWord(h.code) + '</th><th>First line (as printed)</th><th>Text in the index</th><th>Tunes</th></tr></thead><tbody>' +
       rows.map(function (a) {
         var t = T(a[0]);
         return '<tr><td class="num mono">' + (a[7] ? '<a href="' + esc(a[7]) + '" rel="noopener">' + esc(a[2]) + '</a>' : esc(a[2])) + '</td><td><span class="first">' + esc(a[3] || t[2]) + '</span></td><td>' + langChip(t[1]) + ' ' + textLink(a[0]) + ' <span class="id">' + esc(a[0]) + '</span></td><td>' +
@@ -1224,6 +1277,7 @@
       var ha = S.hymBySlug[S.state.cmpA], hb = S.hymBySlug[S.state.cmpB];
       var a = hymnalSets(ha.code), b = hymnalSets(hb.code);
       var shared = Object.keys(a.roots).filter(function (r) { return b.roots[r]; });
+      shared.forEach(function (r) { [a, b].forEach(function (x) { x.roots[r].sort(function (p, q) { return natcmp(p[2], q[2]); }); }); });
       shared.sort(function (x, y) { return natcmp((a.roots[x][0] || [])[2], (a.roots[y][0] || [])[2]); });
       var usePrinted = a.hasPrinted && b.hasPrinted;
       var ta = usePrinted ? a.printed : a.linked, tb = usePrinted ? b.printed : b.linked;
@@ -1231,14 +1285,15 @@
       var tuneWord = usePrinted ? 'Zahn tunes printed in both' : 'Zahn melodies linked in both';
       var ca = Object.keys(a.roots).length, cb = Object.keys(b.roots).length;
       function cell(list) {
-        return list.map(function (e) { return '<span class="mono">' + esc(e[2]) + '</span> ' + textLink(e[0]); }).join('<br>');
+        return '<td data-k0="' + esc((list[0] || [])[2]) + '" data-k1="' + esc((T((list[0] || [])[0]) || [])[2]) + '">' +
+          list.map(function (e) { return '<span class="mono">' + esc(e[2]) + '</span> ' + textLink(e[0]); }).join('<br>') + '</td>';
       }
       $('#cmp').innerHTML = '<div class="summary-tiles"><div><b>' + fmt(shared.length) + '</b>hymn families in both</div><div><b>' + fmt(ca - shared.length) + '</b>only in ' + esc(ha.code) + '</div>' +
         '<div><b>' + fmt(cb - shared.length) + '</b>only in ' + esc(hb.code) + '</div><div><b>' + fmt(st.length) + '</b>' + tuneWord + '</div></div>' +
-        '<div class="section"><h2>Shared hymns <span class="count">' + shared.length + '</span></h2>' + (shared.length ? '<div class="tablewrap"><table><thead><tr><th>Original (family)</th><th>' + esc(ha.name) + '</th><th>' + esc(hb.name) + '</th></tr></thead><tbody>' +
+        '<div class="section"><h2>Shared hymns <span class="count">' + shared.length + '</span></h2>' + (shared.length ? '<div class="tablewrap"><table><thead><tr><th>Original (family)</th><th data-sorts="' + numWord(ha.code) + '|A–Z" data-sorted="1">' + esc(ha.name) + '</th><th data-sorts="' + numWord(hb.code) + '|A–Z">' + esc(hb.name) + '</th></tr></thead><tbody>' +
         shared.map(function (r) {
           var t = T(r);
-          return '<tr><td>' + langChip(t[1]) + ' ' + textLink(r) + '</td><td>' + cell(a.roots[r]) + '</td><td>' + cell(b.roots[r]) + '</td></tr>';
+          return '<tr><td>' + langChip(t[1]) + ' ' + textLink(r) + '</td>' + cell(a.roots[r]) + cell(b.roots[r]) + '</tr>';
         }).join('') + '</tbody></table></div>' : '<p class="muted">No hymn is shared.</p>') + '</div>' +
         '<div class="section"><h2>Shared tunes <span class="count">' + st.length + '</span></h2><p class="muted">' +
         (usePrinted ? 'Tunes identified in the music of both books (the Zahn variant printed with the hymn).' :
@@ -1544,9 +1599,17 @@
       function draw() {
         var q = norm(f.q), list = z.list.filter(function (s) {
           return (!f.type || s[8] === f.type || (f.type === '*scan' && (s[14] || []).length)) && (!q || norm([s[0], s[1], s[2], s[3], s[4], s[5], s[6]].join(' ')).indexOf(q) >= 0); });
+        var so = f.sort || { col: 0, dir: 1 };
+        if (f.sort) {
+          var val = [null, function (s) { return s[1]; }, function (s) { return s[2]; }, function (s) { return s[5]; }, function (s) { return s[8]; },
+            function (s) { return (z.tunes[s[0]] || []).length || ''; }, function (s) { return (s[14] || []).length ? 1 : ''; }][so.col];
+          list = list.map(function (s, i) { return [val ? sortKey(val(s)) : i, i, s]; }).sort(function (a, b) {
+            return (val ? sortCmp(a[0], b[0], so.dir) : so.dir * (a[1] - b[1])) || a[1] - b[1]; }).map(function (x) { return x[2]; });
+        }
+        var sd = function (i) { return so.col === i ? ' data-sorted="' + so.dir + '"' : ''; };
         var size = 200, p = Math.min(page || 0, Math.max(0, Math.ceil(list.length / size) - 1));
         $('#zs-list', v).innerHTML = '<div class="section"><h2>' + (f.q || f.type ? 'Found' : 'All sources') + ' <span class="count">' + fmt(list.length) + '</span></h2>' +
-          '<div class="tablewrap"><table><thead><tr><th>No.</th><th>Year</th><th>Source</th><th>Place</th><th>Kind</th><th class="num">Melodies</th><th>Scan</th></tr></thead><tbody>' +
+          '<div class="tablewrap"><table data-paged="1"><thead><tr><th' + sd(0) + '>No.</th><th' + sd(1) + '>Year</th><th' + sd(2) + '>Source</th><th' + sd(3) + '>Place</th><th' + sd(4) + '>Kind</th><th class="num"' + sd(5) + '>Melodies</th><th' + sd(6) + '>Scan</th></tr></thead><tbody>' +
           list.slice(p * size, p * size + size).map(function (s) {
             return '<tr><td><a href="#source-' + esc(s[0]) + '">' + esc(s[0]) + '</a></td><td>' + esc(s[1]) + '</td><td><a href="#source-' + esc(s[0]) + '">' + esc(s[2]) + '</a></td><td>' + esc(s[5]) + '</td><td>' + esc(s[8]) + '</td><td class="num">' + ((z.tunes[s[0]] || []).length || '') + '</td><td>' + ((s[14] || []).length ? '<a href="#source-' + esc(s[0]) + '" title="Digitized copy linked">●</a>' : '') + '</td></tr>'; }).join('') +
           '</tbody></table></div>' + pager(list.length, p, size, 'sources-zahn') + '</div>';
@@ -1554,6 +1617,10 @@
       var timer;
       $('#zs-q', v).addEventListener('input', function () { f.q = this.value; page = 0; clearTimeout(timer); timer = setTimeout(draw, 150); });
       $('#zs-type', v).addEventListener('change', function () { f.type = this.value; page = 0; draw(); });
+      $('#zs-list', v).addEventListener('sortcol', function (e) {
+        f.sort = e.detail; page = 0; draw(); makeSortable();
+        var b = $('#zs-list th:nth-child(' + (e.detail.col + 1) + ') .sort', v); if (b) b.focus();
+      });
       draw();
     }).catch(function (e) { $('#zs', v).innerHTML = '<p>Zahn\'s source list could not be loaded. <span class="muted">' + esc(e.message) + '</span></p>'; });
   }

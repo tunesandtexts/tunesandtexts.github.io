@@ -185,6 +185,15 @@ th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rul
 th { font-weight: 600; color: var(--muted); background: color-mix(in srgb, var(--chip) 50%, var(--card)); position: sticky; top: 0; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
+/* sort buttons in table headings */
+.sort { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+.sort::after { content: "\2195"; display: inline-block; width: 1em; margin-left: 3px; text-align: center; opacity: .45; }
+.sort[data-dir="1"]::after { content: "\2191"; opacity: 1; }
+.sort[data-dir="-1"]::after { content: "\2193"; opacity: 1; }
+.sort:hover, .sort[data-dir] { color: var(--ink); }
+.sorts { white-space: nowrap; margin-left: var(--s2); }
+.sorts .sort { font-weight: 500; padding: 2px 4px 2px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+.sorts .sort + .sort { margin-left: var(--s1); }
 td .first { font-family: var(--font-display); font-size: var(--t-base); }
 .kv { display: grid; grid-template-columns: minmax(120px, 34%) minmax(0, 1fr); font-size: var(--t-sm); border-top: 1px solid var(--rule); }
 .kv > div { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }

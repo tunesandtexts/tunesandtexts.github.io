@@ -6,6 +6,8 @@
 - **0.9 (2026-11-20, provisional):** sent out for review.
 
 ## Since release 1.1
+- **2026-12-29 (DATA v287):** The final notes of the melodies in Zahn's first volume are checked: the whole melodies were read from the scanned pages by program, and every ending that differed was looked at on the page. 195 final notes were wrong and are corrected, 50 that were missing are filled in; the old notes are kept beside the new ones.
+- **2026-12-28 (DATA v286):** Kingo's Gradual of 1699: the Litany (page 35, DA-1739) is now on the hymnal's page; until now it stood only in the table of the book's hymns.
 - **2026-12-28 (DATA v285):** The MIDI links on the tune pages work now: 333 files that the Cyber Hymnal marks as public domain are on this site (folder midi/), because browsers block downloads from its unencrypted address. The tunes and credits are those of the Cyber Hymnal (hymntime.com); 4 files without that mark are named only.
 - **2026-12-28 (DATA v284):** Two doubtful notes settled from Zahn's pages: 1176, note 14 is B flat; 8192, note 9 is G sharp. Three more tunes link to the Cyber Hymnal: 535 (Sedulius), 674 (Bavaria) and 8584 (Christ ist erstanden).
 - **2026-12-28 (DATA v283):** Seven openings corrected (Zahn 1626, 1954, 5169, 5438, 5844, 7173, 7775): a sharp, flat or natural had been carried forward to a later note where Zahn prints none. In Zahn a sign holds for its own note and for the same note repeated at once.
@@ -337,3 +339,5 @@ From the "Start here" sheet of the working database.
 - **v283 (2026-12-28)** — Seven openings corrected (Zahn 1626, 1954, 5169, 5438, 5844, 7173, 7775): a sharp, flat or natural had been carried forward to a later note where Zahn prints none. In Zahn a sign holds for its own note and for the same note repeated at once.
 - **v284 (2026-12-28)** — Two doubtful notes settled from Zahn's pages: 1176, note 14 is B flat; 8192, note 9 is G sharp. Three more tunes link to the Cyber Hymnal: 535 (Sedulius), 674 (Bavaria) and 8584 (Christ ist erstanden).
 - **v285 (2026-12-28)** — The MIDI links on the tune pages work now: 333 files that the Cyber Hymnal marks as public domain are on this site (folder midi/), because browsers block downloads from its unencrypted address. The tunes and credits are those of the Cyber Hymnal (hymntime.com); 4 files without that mark are named only.
+- **v286 (2026-12-28)** — Kingo's Gradual of 1699: the Litany (page 35, DA-1739) is now on the hymnal's page; until now it stood only in the table of the book's hymns.
+- **v287 (2026-12-29)** — The final notes of the melodies in Zahn's first volume are checked: the whole melodies were read from the scanned pages by program, and every ending that differed was looked at on the page. 195 final notes were wrong and are corrected, 50 that were missing are filled in; the old notes are kept beside the new ones.

@@ -4,9 +4,9 @@ Usage: python3 rel_whole_melodies_v1.py data <release dir> <melodies.csv>       
 import sys, csv, json, os, re, collections
 MODE, REL = sys.argv[1:3]; CSVF = os.path.join(REL, 'data', 'core', 'zahn_whole_melodies.csv')
 F = ['Zahn no.', 'Notes (whole melody)', 'Note lengths (whole melody)', 'How the melody was read']
-OUT = set('58 163 164 288 2460a 3241a 3566 5072'.split())   # far more notes than syllables: to be looked at first
+OUT = set()   # tunes to be left out by hand (v290: none; the eight of v289 were looked at)
 if MODE == 'data':
-    rows = [[r['Zahn no.'], r['Notes'], r['Lengths'], 'by program, not checked note by note; the opening and the final note are checked'] for r in csv.DictReader(open(sys.argv[3], encoding='utf-8-sig')) if r['Reading'] == 'no doubts' and r['Zahn no.'] not in OUT]
+    rows = [[r['Zahn no.'], r['Notes'], r['Lengths'], 'by program, not checked note by note; the opening and the final note are checked' + ('; its doubtful places were looked at on the page' if 'looked at on the page' in r['Remarks'] else '')] for r in csv.DictReader(open(sys.argv[3], encoding='utf-8-sig')) if r['Reading'] == 'no doubts' and r['Zahn no.'] not in OUT]
     w = csv.writer(open(CSVF, 'w', encoding='utf-8', newline='')); w.writerow(F); w.writerows(rows)
     MP = os.path.join(REL, 'manifest.json'); M = json.load(open(MP, encoding='utf-8')); L = M['files'] if isinstance(M, dict) else M
     L[:] = [x for x in L if x.get('file') != 'data/core/zahn_whole_melodies.csv']

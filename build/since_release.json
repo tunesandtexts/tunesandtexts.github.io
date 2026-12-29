@@ -1,6 +1,11 @@
 [
  [
   "2026-12-29",
+  "290",
+  "Whole melodies: the tune pages of about 8,700 of Zahn's melodies (until now 5,100) show the whole tune with note lengths. The doubtful places of 2,200 tunes were looked at on the scanned pages; all signs, rests, dots and bar lines that did not fit were looked at too, and about 200 of the melodies already shown were corrected in a rest, a length, a dot or a sharp or flat. The note lengths of 36 openings are corrected as well. About 700 melodies are still held back: a second voice, a torn page, old black notes, or fewer notes than syllables. The melodies are still read by program and not checked note by note."
+ ],
+ [
+  "2026-12-29",
   "289",
   "Whole melodies: the tune pages of about 5,100 of Zahn's melodies now show the whole tune with note lengths, rests, bar lines and repeat signs, with a MusicXML download. They were read by program from the scanned pages and are not checked note by note, except the opening and the final note; the pages say so. The table is data/core/zahn_whole_melodies.csv."
  ],

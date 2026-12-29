@@ -78,7 +78,7 @@ Built {DATE} from the working database DATA v{DV}, Zahn master v{MV} and Zahn te
 {sec('Corrections')}
 """
 _wm = len(rd('zahn_whole_melodies.csv'))
-new = new.replace("because a sign can be read two ways.\n", "because a sign can be read two ways.\n- The " + n(_wm) + " whole melodies in `zahn_whole_melodies.csv` were read by program and are not checked note by note; only the opening and the final note are. A random sample of 33 compared with the page showed no mistake, but single notes will be wrong.\n", 1)
+new = new.replace("because a sign can be read two ways.\n", "because a sign can be read two ways.\n- The " + n(_wm) + " whole melodies in `zahn_whole_melodies.csv` were read by program and are not checked note by note; only the opening and the final note are. The doubtful places of 2,200 of them were looked at on the page. A random sample of 48 compared with the page showed no mistake, but single notes will be wrong. The melodies not in the table are held back as unsure.\n", 1)
 assert 'whole melodies in `zahn_whole_melodies.csv`' in new
 put('README.md', new)
 _ln = lambda L: '\n'.join(f'- **{a} (DATA v{b}):** {t}' for a, b, t in L) + '\n\n'

@@ -2,7 +2,7 @@
 
 Release 1.1, 2026-12-26, with later additions (data updated 2026-12-28). DOI: [10.5281/zenodo.25663174](https://doi.org/10.5281/zenodo.25663174) (it always opens the newest release; every release also has its own DOI there). Compiled by John Hutchins.
 
-Built 2026-12-28 from the working database DATA v283, Zahn master v32 and Zahn texts and links v34. Links marked *probable* or *check* may still change in later releases; the changes are listed in `CHANGELOG.md`.
+Built 2026-12-28 from the working database DATA v285, Zahn master v33 and Zahn texts and links v34. Links marked *probable* or *check* may still change in later releases; the changes are listed in `CHANGELOG.md`.
 
 ## What this is
 A linked index of Lutheran hymn **tunes** and **texts**. The question it answers: *which tune goes with this text, where does the text come from, and is there already a translation?*
@@ -46,11 +46,11 @@ Evidence tags for links taken from Julian: **PR** printed page (certain), **SC/J
 - **QC #2** (2026-11-14 to 11-19): seeded random samples in 16 batches, one per way the data were made. A batch passed at no more than 1 serious error in 60 or more rows; every error found was fixed and looked for wherever else it could occur.
 - **QC #3** (2026-11-20): an automated check of every row, a full read of the latest changes, and a 500-row random sample with 1 serious error, so the serious-error rate is at most about 1 % at 95 % confidence. That error and 25 mislabelled rows found by the sweep were fixed.
 - **Last additions** (DATA v89): Finnish melodies re-read from the hymnal's printed music and Czech links checked against the Evangelický zpěvník 2021; 2 serious errors found and fixed in DATA v90.
-- **Since 2026-12-08** (DATA v99–v283): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
+- **Since 2026-12-08** (DATA v99–v285): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
 - **QC #4** (2026-12-26, DATA v265, before release 1.0): a random sample of 288 links of every kind, read one by one. Translation links: 202 read, 2 wrong (none of the 92 without a label, 2 of the 110 marked probable). Tune links: 45 read, English links to Danish and Norwegian hymns: 25, links to a scanned page: 16 opened; none wrong. At 95 % confidence at most about 2.5 % of all links are wrong. The writers of 1,501 German hymns were compared with hymnary.org; the differences that a second source confirmed are corrected in DATA v266.
 
 **Not checked, and known to be weaker:**
-- About 1,030 of the melody openings in `zahn_tunes.csv` (column 'Melodic incipit') were read with medium confidence and have not been checked by ear. Of 85 that were played, 35 had a wrong note (5.3 % of the notes), so do not rest a match on such an opening alone.
+- Every melody opening in `zahn_tunes.csv` (column 'Melodic incipit') has been compared with the printed page (2026-12-28), mostly by a program, with samples checked by eye. A few single notes may still be wrong, and 22 openings are marked medium in the column 'Confidence', because a sign can be read two ways.
 - Most tunes given for Landstad's hymnal of 1869 are marked probable: the hymnal prints no notes, and the tune is taken from the melody books made for it.
 - Texts in Finnish, Icelandic, Polish, Czech and Greenlandic have been matched from first lines, credits and hymnal handbooks, not by comparing whole texts.
 
@@ -140,7 +140,7 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/sources/landstad_1869_hymns.csv` | 634 | Landstad 1869 hymns |
 | `data/sources/thomisson_1569_hymns.csv` | 268 | Thomissøn 1569 hymns |
 | `data/sources/landstad_1893_melodies.csv` | 190 | Landstad 1893 melodies |
-| `data/sources/cyber_hymnal_tunes.csv` | 346 | Cyber Hymnal tunes |
+| `data/sources/cyber_hymnal_tunes.csv` | 349 | Cyber Hymnal tunes |
 | `data/work/julian_ocr_check_2026_11_11.csv` | 1,688 | Julian OCR check 2026-11-11 |
 | `data/work/meter_check_2026_11_12.csv` | 332 | Meter check 2026-11-12 |
 | `data/work/data_issues.csv` | 17 | Data issues |

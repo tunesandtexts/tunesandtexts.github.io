@@ -769,8 +769,8 @@ for no, pg in settings_pages.pages(REL, {tu[0] for tu in tunes}).items():
     tunelinks.setdefault(no, {})['pg'] = pg
 print('tunes with chorale-book pages:', sum(1 for v in tunelinks.values() if 'pg' in v))
 print('tunes with Bach settings:', sum(1 for v in tunelinks.values() if 'bwv' in v), '; tunes with Wikidata links:', sum(1 for v in tunelinks.values() if 'x' in v))
-for r in csv.DictReader(open(os.path.join(REL, 'data/sources/cyber_hymnal_tunes.csv'), encoding='utf-8-sig')) if os.path.exists(os.path.join(REL, 'data/sources/cyber_hymnal_tunes.csv')) else []:   # 2026-12-28: the same tune in the Cyber Hymnal, link to its MIDI file
-    tunelinks.setdefault(r['Zahn no.'], {}).setdefault('ch', []).append([r['Tune name (Cyber Hymnal)'], r['MIDI file (Cyber Hymnal) URL'], 1 if r['Match'] == 'other form' else 0])
+for r in csv.DictReader(open(os.path.join(REL, 'data/sources/cyber_hymnal_tunes.csv'), encoding='utf-8-sig')) if os.path.exists(os.path.join(REL, 'data/sources/cyber_hymnal_tunes.csv')) else []:   # 2026-12-28: the same tune in the Cyber Hymnal, with its MIDI file on this site (midi/) if marked public domain
+    tunelinks.setdefault(r['Zahn no.'], {}).setdefault('ch', []).append([r['Tune name (Cyber Hymnal)'], r.get('MIDI file on this site') or '', 1 if r['Match'] == 'other form' else 0])
 print('tunes with a Cyber Hymnal MIDI link:', sum(1 for v in tunelinks.values() if 'ch' in v))
 sizes = {}
 sizes['texts.json'] = dump('texts.json', sorted(texts.values()), True)

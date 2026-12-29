@@ -1,6 +1,16 @@
 [
  [
   "2026-12-28",
+  "285",
+  "The MIDI links on the tune pages work now: 333 files that the Cyber Hymnal marks as public domain are on this site (folder midi/), because browsers block downloads from its unencrypted address. The tunes and credits are those of the Cyber Hymnal (hymntime.com); 4 files without that mark are named only."
+ ],
+ [
+  "2026-12-28",
+  "284",
+  "Two doubtful notes settled from Zahn's pages: 1176, note 14 is B flat; 8192, note 9 is G sharp. Three more tunes link to the Cyber Hymnal: 535 (Sedulius), 674 (Bavaria) and 8584 (Christ ist erstanden)."
+ ],
+ [
+  "2026-12-28",
   "283",
   "Seven openings corrected (Zahn 1626, 1954, 5169, 5438, 5844, 7173, 7775): a sharp, flat or natural had been carried forward to a later note where Zahn prints none. In Zahn a sign holds for its own note and for the same note repeated at once."
  ],

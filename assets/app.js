@@ -670,6 +670,12 @@
       S.tunenames[no].forEach(function (nm) { var s = score(norm(nm[0])); if (s >= 0 && s < 4 && (best < 0 || s < best)) best = s; });
       if (best >= 0 && !out.tunes.some(function (x) { return x[1] === no; })) out.tunes.push([best + 1, no]);
     });
+    if (nq && !fon && !/^\d+$/.test(raw) && !idq) Object.keys(S.tunelinks).forEach(function (no) {
+      if (!S.tunes[no] || !S.tunelinks[no].ch) return;
+      var best = -1;
+      S.tunelinks[no].ch.forEach(function (c) { var s = score(norm(c[0])); if (s >= 0 && s < 4 && (best < 0 || s < best)) best = s; });
+      if (best >= 0 && !out.tunes.some(function (x) { return x[1] === no; })) out.tunes.push([best + 1, no]);
+    });
     if (nq && !fon && !idq) S.people.forEach(function (p) { var s = score(p.n); if (s < 0 && loose && nq.length >= 5 && foldSp(p.name, 'de').split(' ').indexOf(foldSp(raw, 'de')) >= 0) s = 6; if (s >= 0) out.people.push([s, p.slug, p.t.length + p.m.length]); });
     out.exact = out.texts.filter(function (x) { return x[0] < 20; }).length;
     out.texts.sort(function (a, b) { return a[0] - b[0] || T(a[1])[2].length - T(b[1])[2].length || natcmp(a[1], b[1]); });
@@ -984,6 +990,11 @@
       var url = 'https://hymnary.org/search?qu=' + encodeURIComponent('tuneTitle:"' + n[0] + '" in:tunes');
       return '<a href="' + esc(url) + '" rel="noopener">' + esc(n[0]) + ' on hymnary.org</a>' + (n[1] ? ' <span class="badge c">check</span>' : '');
     });
+    var chg = [], chi = {};   // files of the same tune name on one line
+    ((S.tunelinks[no] || {}).ch || []).forEach(function (c) { if (!chi[c[0]]) { chi[c[0]] = [c[0], c[2], []]; chg.push(chi[c[0]]); } chi[c[0]][1] = chi[c[0]][1] && c[2]; chi[c[0]][2].push(c[1]); });
+    var chm = chg.map(function (c) {
+      return esc(c[0]) + ' (Cyber Hymnal' + (c[1] ? ', another form' : '') + ') · ' + c[2].map(function (x, i) { return '<a href="' + esc(x) + '" rel="noopener" title="From the Cyber Hymnal">MIDI' + (c[2].length > 1 ? ' ' + (i + 1) : '') + '</a>'; }).join(' · ');
+    });
     var same = (u[15] || '').split(/[\s,;]+/).filter(function (x) { return S.tunes[x]; });
     var fact = function (k, v) { return v ? '<div><span class="k">' + k + '</span><span>' + v + '</span></div>' : ''; };
     var de = (S.byTune[no] || []).filter(function (l) { return (l[2] === 'own' || l[2] === 'supp') && T(l[0]) && T(l[0])[1] === 'de'; });
@@ -1000,7 +1011,7 @@
       fact('Duplicate of', esc(u[17] ? 'master row ' + u[17] : '')) + '</div>' +
       '<div id="tune-life"></div>' + settingsHtml(no, u) + nordicNamesForTune(no) +
       '<div class="section"><h2>Listen / scores</h2>' + (listen.length ? '<p class="muted">Settings of this tune or text on hymnary.org. A setting may follow a different variant than Zahn ' + esc(no) + '.</p><ul class="plain">' +
-        listen.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<p class="muted">No hymnary.org tune is matched to this Zahn number yet. The scan above shows the full melody.</p>') + '</div>' +
+        listen.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : chm.length ? '' : '<p class="muted">No hymnary.org tune is matched to this Zahn number yet. The scan above shows the full melody.</p>') + (chm.length ? '<ul class="plain">' + chm.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
       '</div><div class="section"><h2>Texts sung to this tune <span class="count">' + ls.length + ' links</span></h2>' + (textsHtml || '<p class="muted">No text is linked to this tune.</p>') + '</div></div>' +
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
     if (u[12]) drawIncipit($('#inc'), u[12], u[10], false, u[21], u[11]);

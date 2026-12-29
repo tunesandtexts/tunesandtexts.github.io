@@ -1,6 +1,16 @@
 [
  [
   "2026-12-29",
+  "289",
+  "Whole melodies: the tune pages of about 5,100 of Zahn's melodies now show the whole tune with note lengths, rests, bar lines and repeat signs, with a MusicXML download. They were read by program from the scanned pages and are not checked note by note, except the opening and the final note; the pages say so. The table is data/core/zahn_whole_melodies.csv."
+ ],
+ [
+  "2026-12-29",
+  "288",
+  "The final notes of the melodies in Zahn's volumes II to V are checked in the same way as those of volume I: 547 were wrong and are corrected, 187 that were missing are filled in. Every melody but two now has its final note."
+ ],
+ [
+  "2026-12-29",
   "287",
   "The final notes of the melodies in Zahn's first volume are checked: the whole melodies were read from the scanned pages by program, and every ending that differed was looked at on the page. 195 final notes were wrong and are corrected, 50 that were missing are filled in; the old notes are kept beside the new ones."
  ],

@@ -915,7 +915,7 @@
   function readLengths(notes, lens) {
     var ns = (notes || '').split(/\s+/).filter(Boolean), k = 0, bad = false;
     var out = (lens || '').split(/\s+/).filter(Boolean).map(function (t) {
-      if (t === '|') return { bar: true };
+      if (t.indexOf('|') >= 0) return { bar: true, rep: t.replace('|:|', '|') === '|' ? '' : t };
       var rest = t[0] === 'r', b = rest ? t.slice(1) : t, o = { rest: rest, base: b.replace(/[.t]$/, ''), dot: /\.$/.test(b), tri: /t$/.test(b), grace: b === 'g', chant: b === 'c' };
       if (!rest) { var p = /^([A-G])(#{1,2}|b{1,2})?(\d)$/.exec(ns[k++] || ''); if (!p) { bad = true; return o; } o.L = p[1]; o.a = p[2] ? (p[2][0] === '#' ? p[2].length : -p[2].length) : 0; o.o = +p[3]; }
       o.q = o.grace ? 0 : o.chant ? 1 : (QL[o.base] || 0) * (o.dot ? 1.5 : o.tri ? 2 / 3 : 1);
@@ -923,6 +923,19 @@
       return o;
     });
     return bad || k !== ns.length || !out.length ? null : out;
+  }
+  // whole melody (2026-12-29): start a new line where Zahn does; on a narrow screen after about ten notes
+  function lineBreaks(sq, ends, narrow) {
+    var n = 0, run = 0, total = sq.filter(function (x) { return x.L; }).length;
+    sq.forEach(function (x, i) {
+      if (!x.L) return;
+      n++; run++;
+      if (n < total && (narrow ? run >= 8 && total - n > 2 && (sq[i + 1].bar || run >= 11) : ends.indexOf(n) >= 0)) {
+        var j = i; while (sq[j + 1] && !sq[j + 1].L && (sq[j + 1].bar || narrow || sq[j + 1].rest)) j++;
+        sq[j].br = true; run = 0;
+      }
+    });
+    return sq;
   }
   function lowTune(sq) {   // a melody printed for a low voice: show it in the bass clef
     var m = sq.filter(function (x) { return x.L; }).map(function (x) { return midiOf(x.L + x.o); }).sort(function (a, b) { return a - b; });
@@ -939,7 +952,7 @@
     var m = /^(\d[#b]|0)/.exec(ks || ''), key = m ? KEYS[m[1]] : 'C', ka = keyAlts(ks), state = {}, out = '', tm = timeOf(ts), beat = tm && tm.t === 8 ? 1.5 : 1, run = 0, tri = 0;
     var F = { 8: '8', 4: '4', 2: '2', 1: '', 0.5: '/2', 0.25: '/4', 0.125: '/8', 12: '12', 6: '6', 3: '3', 1.5: '3/2', 0.75: '3/4', 0.375: '3/8', 0.1875: '3/16' };
     sq.forEach(function (x, i) {
-      if (x.bar) { out += ' | '; state = {}; run = 0; tri = 0; return; }
+      if (x.bar) { out += ' ' + ({ ':|': ':|', '|:': '|:', ':||:': '::' }[x.rep] || '|') + (x.br ? '\n' : ' '); state = {}; run = 0; tri = 0; return; }
       var s = '';
       if (x.rest) s = 'z';
       else {
@@ -953,7 +966,7 @@
       if (x.tri) { if (!tri) { for (var n = 0; n < 3 && sq[i + n] && sq[i + n].tri; n++); s = '(3:2:' + n + s; tri = n; } tri--; }
       var short = v < 1 && !x.rest;
       // short notes hang together within one beat
-      out += (short && run > 0.001 && Math.abs(run / beat - Math.round(run / beat)) > 0.001 ? '' : ' ') + s + F[v];
+      out += (short && run > 0.001 && Math.abs(run / beat - Math.round(run / beat)) > 0.001 ? '' : ' ') + s + F[v] + (x.br ? '\n' : '');
       run = short ? run + x.q : 0;
     });
     var end = sq[sq.length - 1].bar ? '' : ' ';
@@ -969,12 +982,18 @@
     return !!sq;
   }
   // the opening as a MusicXML file
-  function toMusicXml(no, u) {
-    var sq = readLengths(u[12], u[21]);
+  function toMusicXml(no, u, whole) {
+    var sq = whole ? readLengths(whole[0], whole[1]) : readLengths(u[12], u[21]);
     if (!sq) return '';
     var NAME = { B: 'breve', '1': 'whole', '2': 'half', '4': 'quarter', '8': 'eighth', '16': '16th', '32': '32nd' }, D = 24, tm = timeOf(u[11]), low = lowTune(sq);
     var km = /^(\d)([#b])/.exec(u[10] || ''), ka = keyAlts(u[10]), bars = [[]];
-    sq.forEach(function (x) { if (x.bar) bars.push([]); else bars[bars.length - 1].push(x); });
+    sq.forEach(function (x) {   // repeat signs belong to the bar before (:|) or after (|:)
+      if (!x.bar) { bars[bars.length - 1].push(x); return; }
+      var cur = bars[bars.length - 1];
+      if (/^:/.test(x.rep || '') && cur.length) cur.back = true;
+      if (cur.length) bars.push([]);
+      if (/:$/.test(x.rep || '')) bars[bars.length - 1].fwd = true;
+    });
     bars = bars.filter(function (b) { return b.length; });
     var full = tm ? tm.b * 4 / tm.t : 0, sum = function (b) { return b.reduce(function (s, x) { return s + x.q; }, 0); };
     var up = bars.length > 1 && sum(bars[0]) < (full || sum(bars[1])) - 0.01, no1 = up ? 0 : 1, X = '';
@@ -984,6 +1003,7 @@
       if (!i) X += '      <attributes><divisions>' + D + '</divisions><key><fifths>' + (km ? (km[2] === '#' ? +km[1] : -km[1]) : 0) + '</fifths></key>' +
         (tm ? '<time' + (tm.sym ? ' symbol="' + tm.sym + '"' : '') + '><beats>' + tm.b + '</beats><beat-type>' + tm.t + '</beat-type></time>' : '<time print-object="no"><senza-misura/></time>') +
         '<clef><sign>' + (low ? 'F' : 'G') + '</sign><line>' + (low ? 4 : 2) + '</line></clef></attributes>\n';
+      if (b.fwd) X += '      <barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>\n';
       b.forEach(function (x, j) {
         var s = '      <note>' + (x.grace ? '<grace/>' : ''), acc = '';
         if (x.rest) s += '<rest/>';
@@ -998,17 +1018,39 @@
         if (x.chant) s += '<stem>none</stem>';
         X += s + '</note>\n';
       });
+      if (b.back || (whole && i === bars.length - 1)) X += '      <barline location="right"><bar-style>light-heavy</bar-style>' + (b.back ? '<repeat direction="backward"/>' : '') + '</barline>\n';
       X += '    </measure>\n';
     });
     return '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">\n<score-partwise version="4.0">\n' +
-      '  <work><work-title>' + esc('Zahn ' + no + ': ' + (u[5] || '')) + '</work-title></work>\n  <movement-title>' + esc('Zahn ' + no + ' (opening)') + '</movement-title>\n' +
-      '  <identification><rights>CC0 1.0</rights><encoding><software>Tunes and Texts</software></encoding><source>' + esc('Johannes Zahn, Die Melodien der deutschen evangelischen Kirchenlieder, vol. ' + u[1] + ', p. ' + u[2] + ', no. ' + no + '. Opening notes only.') + '</source></identification>\n' +
+      '  <work><work-title>' + esc('Zahn ' + no + ': ' + (u[5] || '')) + '</work-title></work>\n  <movement-title>' + esc('Zahn ' + no + (whole ? '' : ' (opening)')) + '</movement-title>\n' +
+      '  <identification><rights>CC0 1.0</rights><encoding><software>Tunes and Texts</software></encoding><source>' + esc('Johannes Zahn, Die Melodien der deutschen evangelischen Kirchenlieder, vol. ' + u[1] + ', p. ' + u[2] + ', no. ' + no + (whole ? '. Whole melody, read by program from the scanned page; not checked note by note.' : '. Opening notes only.')) + '</source></identification>\n' +
       '  <part-list><score-part id="P1"><part-name>Melody</part-name></score-part></part-list>\n  <part id="P1">\n' + X + '  </part>\n</score-partwise>\n';
   }
   function saveText(name, text, type) {
     var a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], { type: type }));
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  // the whole melody, read by program (2026-12-29); site-data/melodies/<n>.json holds a hundred Zahn numbers
+  function wholeMelody(no, u, el) {
+    var b = Math.floor(parseInt(no, 10) / 100);
+    if (!el) return;
+    S.whole = S.whole || {};
+    if (!S.whole[b]) S.whole[b] = getJSON('melodies/' + b + '.json').catch(function () { delete S.whole[b]; return {}; });
+    S.whole[b].then(function (d) {
+      var w = d[no];
+      if (!w || !document.body.contains(el) || !window.ABCJS) return;
+      var draw = function () {
+        var narrow = $('#wmel').clientWidth < 520, sq = readLengths(w[0], w[1]);
+        if (!sq) return false;
+        window.ABCJS.renderAbc($('#wmel'), abcLengths(lineBreaks(sq, w[2], narrow), u[10], u[11]).replace(/\s*$/, '').replace(/([^:|])\s*\|?$/, '$1 |]') + '\n', { responsive: 'resize', staffwidth: narrow ? 400 : 760, paddingtop: 0, paddingbottom: 0, paddingleft: 0, paddingright: 0, add_classes: true });
+        return true;
+      };
+      el.innerHTML = '<h2 style="margin-bottom:var(--s2)">Whole melody</h2><div class="incipit"><div id="wmel"></div><p class="incipit-cap"><b>Read by program, not checked note by note.</b> The opening and the final note are checked; in between, a note may be wrong' + (u[16] ? ': compare the <a href="' + esc(u[16]) + '" rel="noopener">scan</a>' : '') + '. Slurs, fermatas and small ornaments are left out. <button type="button" class="linkish" id="wmxl">Download as MusicXML</button></p></div>';
+      try { if (!draw()) { el.innerHTML = ''; return; } } catch (e) { el.innerHTML = ''; return; }
+      $('#wmxl').addEventListener('click', function () { saveText('Zahn_' + no + '.musicxml', toMusicXml(no, u, w), 'application/vnd.recordare.musicxml+xml'); });
+    });
   }
 
   function viewTune(no) {
@@ -1055,6 +1097,7 @@
       '<div class="extlinks">' + (u[16] ? '<a href="' + esc(u[16]) + '" rel="noopener">Scan: Zahn ' + esc(u[1]) + ', p. ' + esc(u[2]) + ' (archive.org)</a>' : '') + '</div></div>' +
       '<div class="two"><div class="section">' +
       (u[12] ? (u[21] ? '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening as printed in Zahn: notes, rests and bar lines; small ornaments are mostly left out.' + (/(^| )c( |$)/.test(u[21]) ? ' Chant notes have no fixed length; they are drawn as whole notes.' : '') + (/^h/.test(u[13] || '') && u[22] !== 'medium' ? '' : ' The reading is not certain: check the scan.') + ' <button type="button" class="linkish" id="mxl">Download as MusicXML</button></p></div>' : '<div class="incipit"><div id="inc"></div><p class="incipit-cap">Opening notes as read from Zahn (pitches only' + (u[10] ? ', key signature ' + esc(u[10]) : '') + '). Reading confidence: ' + esc(u[13] || 'not given') + '. Check the scan for the rhythm.</p></div>') : '<p class="muted">No opening notes recorded.</p>') +
+      '<div id="whole"></div>' +
       '<div class="card facts">' + fact('Text in Zahn', esc(u[5]) + (de.length ? ' · ' + de.slice(0, 2).map(function (l) { return textLink(l[0]); }).join(', ') : '')) +
       fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7]) + (S.pByTune[u[0]] ? (u[7] ? ' → ' : '') + S.pByTune[u[0]].map(function (p) { return '<a href="#person-' + p.slug + '">' + esc(p.name) + '</a>'; }).join('; ') : '')) + fact('First source', esc(u[8]) + (u[18] ? ' · ' + sourceLink(u[18]) + badge(BIBL[u[19]]) : '') + (u[20] ? ' · <a href="' + esc(u[20][0]) + '" rel="noopener" title="' + (/^later edition/.test(u[20][1]) ? 'No scan of the book Zahn cites is known; this is a later edition of the same piece' : 'Scan of the leaf or page Zahn cites, in a digitized copy') + '">▶ ' + (/^later edition/.test(u[20][1]) ? 'the tune in a ' : 'the page in the source (') + esc(u[20][1]) + (/^later edition/.test(u[20][1]) ? '' : ')') + '</a>' + (u[20][2] ? badge(u[20][2] === 2 ? 'p' : 'c') : '') : '')) + fact('Year', esc(u[9])) +
       fact('Meter type', esc(u[3])) + fact('Time', esc(u[11])) + fact('Same melody as', same.map(tuneLink).join(', ')) +
@@ -1066,6 +1109,7 @@
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
     if (u[12]) drawIncipit($('#inc'), u[12], u[10], false, u[21], u[11]);
     if ($('#mxl')) $('#mxl').addEventListener('click', function () { saveText('Zahn_' + no + '_opening.musicxml', toMusicXml(no, u), 'application/vnd.recordare.musicxml+xml'); });
+    wholeMelody(no, u, $('#whole'));
     if (window.TTCharts) window.TTCharts.tuneLife(no, $('#tune-life'));
     if (S.scholar) renderDetails(no, $('#rec'));
   }
@@ -1433,7 +1477,7 @@
       '<p>Turn on <b>Scholar view</b> (top right) to see on every line the source, evidence tags (PR printed page; SC/JV Julian\'s scanned text; KN compiler\'s judgement) and the reasoning, and the full source record of each text and tune.</p>' +
       '<h2>Copyright status</h2><p>Each text carries a copyright label, worked out from dates; it is guidance, not legal advice. <b>Public domain</b>: printed in a book before 1931 (public domain in the United States), marked Public Domain on hymnary.org, or every credited author and translator died by 1930. <b>Likely public domain (life + 70)</b>: every credited person died 1931–1955 and no printing before 1931 was found; public domain where the term is life + 70 years, but check before using it in the United States. <b>Probably in copyright</b>: hymnary.org gives a copyright notice, or a credited person died in 1956 or later or is living. <b>Not known</b>: no print date or death date to go on. A revised wording can be in copyright even when the older version is free. Death dates come from the authority list (German National Library, GND). Melodies from Zahn (1889–1893) are all public domain; harmonizations in modern hymnals may not be.</p>' +
       '<h2>Method</h2><p>Data were extracted, read and matched with Claude (an AI model by Anthropic): OCR of registers and melody books, reading of opening notes on scanned pages, matching first lines across languages. Every value records its source; uncertain values are labelled; the compiler reviewed many of the open questions; the rest are marked probable or check. Quality control: seeded random samples in 16 batches (QC #2), an automated check of every row and a 500-row random sample (QC #3: serious-error rate at most about 1 % at 95 % confidence), a full read of the additions made then, and a last sample before release 1.0 (QC #4, 2026-12-26: 288 links of every kind read one by one, 2 wrong, both marked probable; at 95 % confidence at most about 2.5 % of all links are wrong).</p>' +
-      '<p><b>Known to be weaker:</b> every melody opening has been compared with Zahn\'s printed page, mostly by a program, with samples checked by eye. A few single notes may still be wrong, and 22 openings with a sign that can be read two ways are marked as uncertain. Most tunes given for Landstad\'s hymnal of 1869 are marked probable, because the hymnal prints no notes. Finnish, Icelandic, Polish, Czech and Greenlandic texts were matched from first lines, credits and hymnal handbooks, not by comparing whole texts.</p>' +
+      '<p><b>Known to be weaker:</b> every melody opening has been compared with Zahn\'s printed page, mostly by a program, with samples checked by eye. A few single notes may still be wrong, and 22 openings with a sign that can be read two ways are marked as uncertain. The whole melodies shown for about half of the tunes were read by program and are not checked note by note. Most tunes given for Landstad\'s hymnal of 1869 are marked probable, because the hymnal prints no notes. Finnish, Icelandic, Polish, Czech and Greenlandic texts were matched from first lines, credits and hymnal handbooks, not by comparing whole texts.</p>' +
       '<h2>Credit and license</h2><p>Compiled by John Hutchins. <b>CC0 1.0</b> for this project\'s own contributions: IDs, links, decisions, corrections and readings. Values drawn from the listed sources remain subject to those sources\' terms; see <a href="#sources">Sources</a>. Please credit the sources you use.</p>' +
       '<p>The MIDI files on the tune pages come from <a href="http://www.hymntime.com/tch/" target="_blank" rel="noopener">The Cyber Hymnal</a> (ed. Richard W. Adams), which has many thousands of hymns with words, tunes and histories.</p>' +
       '<h2>How to cite</h2><p>Hutchins, John (comp.). <i>Tunes and Texts: Lutheran Hymns in German, Scandinavian and English</i>, release 1.1 (2026-12-26). <a href="https://doi.org/10.5281/zenodo.25663174">https://doi.org/10.5281/zenodo.25663174</a></p>' +

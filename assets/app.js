@@ -24,7 +24,7 @@
   var S = {
     texts: {}, tlist: [], tunes: {}, tlistTunes: [], links: [], ev: [], byText: {}, byTune: {}, kids: {},
     appear: [], apByText: {}, apByHym: {}, hymnals: [], hymBySlug: {}, hymByCode: {}, people: [], pBySlug: {},
-    pByText: {}, pByTune: {}, tunenames: {}, meta: {}, details: {}, scholar: false, state: {}
+    pByText: {}, pByTune: {}, pFrom: {}, tunenames: {}, meta: {}, details: {}, scholar: false, state: {}
   };
 
   // ------------------------------------------------------------------ helpers
@@ -256,6 +256,7 @@
         p.n = norm(p.name + ' ' + (p.variants || []).join(' '));
         p.t.forEach(function (id) { (S.pByText[id] = S.pByText[id] || []).push(p); });
         (p.m || []).forEach(function (n) { (S.pByTune[n] = S.pByTune[n] || []).push(p); });
+        (p.d || []).forEach(function (x) { S.pFrom[x[0]] = p; });
       });
       var m = S.meta;
       $('#foot-meta').textContent = 'Release ' + m.release + ' · built ' + m.built + ' from ' + m.base + '.';
@@ -895,16 +896,26 @@
     for (var i = 0; i < +m[1]; i++) alt[order[i]] = m[2] === '#' ? 1 : -1;
     return alt;
   }
-  function toAbc(notes, ks) {
+  // sharps, flats and naturals as Zahn prints them (2026-12-31): a sign counts for its own note and for the same note repeated right after it, up to the bar line; then the key signature holds again.
+  // His pages were read for this: he prints an altered note's sign anew each time and hardly ever a sign that only takes back an earlier one. The few places where he does print one: KEEP (note numbers)
+  var KEEP = { '77': [30], '92': [29], '29': [27], '34': [40], '93': [25], '130': [19], '152': [24], '199': [25], '219': [21], '311': [14], '501': [21], '516': [4], '557': [10], '739': [24], '785': [19], '848': [37, 39], '981': [18], '1001': [26], '1108': [25], '1487': [40], '1534': [24], '1535': [35], '1760': [23], '1841a': [46], '1898': [20], '2003': [8], '2088': [24], '2261': [39], '2404': [20], '2456': [17], '2896': [29], '2950': [11], '3227': [25], '3361b': [17], '3517': [40], '3598': [36], '3649': [13], '3663': [18], '3921': [28], '3930': [22], '4067': [34], '4211': [21], '4238': [27], '4354': [9], '4394': [7], '4400': [28], '4505b': [28], '4547': [20], '4643': [25], '4648': [32], '4676': [24], '4728': [38], '4844': [22], '4850': [50], '4869': [48], '4881': [18, 24], '4903': [11], '4922': [37], '4983a': [28], '5147': [19], '5185': [39], '5489': [35], '5530': [38], '5534': [27], '5597': [30], '5702': [49], '5781': [9], '5804': [57], '5826a': [26], '5829': [34], '5876': [34], '6029': [22, 34, 39], '6066a': [46], '6089b': [43], '6098': [58], '6113': [32, 47], '6177': [30], '6219': [26], '6278': [34], '6328': [8], '6346a': [8], '6346b': [8], '6346c': [10], '6369a': [29], '6529': [40], '6558': [56], '6560': [23], '6573': [28], '6584': [39], '6812': [41], '6854': [60], '6878': [24], '6960': [15], '6962': [23, 46], '6971': [15], '7048': [15], '7111d': [50], '7143': [25], '7290': [51], '7298': [9], '7300b': [40], '7321': [27], '7408': [31], '7437': [34], '7478b': [52], '7488': [53, 61], '7583': [22], '7623': [39], '7644': [25], '7657b': [39], '7673': [50], '7712': [49], '7727b': [29], '7727c': [45], '7728': [9], '7754': [43], '7757': [45], '7768': [41], '7809': [37], '7840': [56], '7998': [14], '8006': [5], '8022': [26], '8028': [26], '8057': [39], '8084': [57], '8173': [34], '8264': [9], '8322': [84], '8398': [120], '8401': [41], '8418': [41], '8471': [62], '8496': [17], '8520': [82] };
+  function signs(ka, keep) {
+    var last = null, n = 0;
+    return { bar: function () { last = null; }, need: function (L, o, a) {   // does this note carry a sign?
+      var sk = L + o, cur = last && last[0] === sk ? last[1] : (ka[L] || 0); last = [sk, a]; n++;
+      return a !== cur || (keep || []).indexOf(n) >= 0;
+    } };
+  }
+  function toAbc(notes, ks, no) {
     var m = /^(\d[#b]|0)/.exec(ks || '');
     var key = m ? KEYS[m[1]] : 'C';
-    var ka = keyAlts(ks), state = {}, out = [];
+    var sg = signs(keyAlts(ks), KEEP[no]), out = [];
     (notes || '').split(/\s+/).forEach(function (n) {
       var p = /^([A-G])(#{1,2}|b{1,2})?(\d)$/.exec(n);
       if (!p) return;
       var L = p[1], a = p[2] ? (p[2][0] === '#' ? p[2].length : -p[2].length) : 0, o = +p[3];
-      var sk = L + o, cur = sk in state ? state[sk] : (ka[L] || 0), mark = '';
-      if (a !== cur) { mark = a === 0 ? '=' : a > 0 ? new Array(a + 1).join('^') : new Array(-a + 1).join('_'); state[sk] = a; }
+      var mark = '';
+      if (sg.need(L, o, a)) mark = a === 0 ? '=' : a > 0 ? new Array(a + 1).join('^') : new Array(-a + 1).join('_');
       var s = o >= 5 ? L.toLowerCase() + new Array(o - 4).join("'") : L + new Array(5 - o).join(',');
       out.push(mark + s);
     });
@@ -948,16 +959,15 @@
     var m = /^(\d+)\/(\d+)$/.exec(ts);
     return m ? { abc: ts, b: +m[1], t: +m[2] } : null;
   }
-  function abcLengths(sq, ks, ts) {
-    var m = /^(\d[#b]|0)/.exec(ks || ''), key = m ? KEYS[m[1]] : 'C', ka = keyAlts(ks), state = {}, out = '', tm = timeOf(ts), beat = tm && tm.t === 8 ? 1.5 : 1, run = 0, tri = 0;
+  function abcLengths(sq, ks, ts, no) {
+    var m = /^(\d[#b]|0)/.exec(ks || ''), key = m ? KEYS[m[1]] : 'C', sg = signs(keyAlts(ks), KEEP[no]), out = '', tm = timeOf(ts), beat = tm && tm.t === 8 ? 1.5 : 1, run = 0, tri = 0;
     var F = { 8: '8', 4: '4', 2: '2', 1: '', 0.5: '/2', 0.25: '/4', 0.125: '/8', 12: '12', 6: '6', 3: '3', 1.5: '3/2', 0.75: '3/4', 0.375: '3/8', 0.1875: '3/16' };
     sq.forEach(function (x, i) {
-      if (x.bar) { out += ' ' + ({ ':|': ':|', '|:': '|:', ':||:': '::' }[x.rep] || '|') + (x.br ? '\n' : ' '); state = {}; run = 0; tri = 0; return; }
+      if (x.bar) { out += ' ' + ({ ':|': ':|', '|:': '|:', ':||:': '::' }[x.rep] || '|') + (x.br ? '\n' : ' '); sg.bar(); run = 0; tri = 0; return; }
       var s = '';
       if (x.rest) s = 'z';
       else {
-        var sk = x.L + x.o, cur = sk in state ? state[sk] : (ka[x.L] || 0);
-        if (x.a !== cur) { s = x.a === 0 ? '=' : x.a > 0 ? new Array(x.a + 1).join('^') : new Array(-x.a + 1).join('_'); state[sk] = x.a; }
+        if (sg.need(x.L, x.o, x.a)) s = x.a === 0 ? '=' : x.a > 0 ? new Array(x.a + 1).join('^') : new Array(-x.a + 1).join('_');
         s += x.o >= 5 ? x.L.toLowerCase() + new Array(x.o - 4).join("'") : x.L + new Array(5 - x.o).join(',');
       }
       if (x.grace) { out += '{' + s + '}'; return; }
@@ -972,11 +982,11 @@
     var end = sq[sq.length - 1].bar ? '' : ' ';
     return 'X:1\nM:' + (tm ? tm.abc : 'none') + '\nL:1/4\nK:' + key + ' clef=' + (lowTune(sq) ? 'bass' : 'treble') + '\n' + out.trim() + end + '\n';
   }
-  function drawIncipit(el, notes, ks, small, lens, ts) {
+  function drawIncipit(el, notes, ks, small, lens, ts, no) {
     if (!el || !window.ABCJS) return false;
     var sq = lens ? readLengths(notes, lens) : null;
     try {
-      window.ABCJS.renderAbc(el, sq ? abcLengths(sq, ks, ts) : toAbc(notes, ks), { responsive: 'resize', staffwidth: small ? 520 : 760, scale: small ? 0.8 : 1,
+      window.ABCJS.renderAbc(el, sq ? abcLengths(sq, ks, ts, no) : toAbc(notes, ks, no), { responsive: 'resize', staffwidth: small ? 520 : 760, scale: small ? 0.8 : 1,
         paddingtop: 0, paddingbottom: 0, paddingleft: 0, paddingright: 0, add_classes: true });
     } catch (e) { el.textContent = notes; }
     return !!sq;
@@ -986,7 +996,7 @@
     var sq = whole ? readLengths(whole[0], whole[1]) : readLengths(u[12], u[21]);
     if (!sq) return '';
     var NAME = { B: 'breve', '1': 'whole', '2': 'half', '4': 'quarter', '8': 'eighth', '16': '16th', '32': '32nd' }, D = 24, tm = timeOf(u[11]), low = lowTune(sq);
-    var km = /^(\d)([#b])/.exec(u[10] || ''), ka = keyAlts(u[10]), bars = [[]];
+    var km = /^(\d)([#b])/.exec(u[10] || ''), sg = signs(keyAlts(u[10]), KEEP[no]), bars = [[]];
     sq.forEach(function (x) {   // repeat signs belong to the bar before (:|) or after (|:)
       if (!x.bar) { bars[bars.length - 1].push(x); return; }
       var cur = bars[bars.length - 1];
@@ -998,7 +1008,7 @@
     var full = tm ? tm.b * 4 / tm.t : 0, sum = function (b) { return b.reduce(function (s, x) { return s + x.q; }, 0); };
     var up = bars.length > 1 && sum(bars[0]) < (full || sum(bars[1])) - 0.01, no1 = up ? 0 : 1, X = '';
     bars.forEach(function (b, i) {
-      var st = {}, even = full && Math.abs(sum(b) - full) < 0.01;
+      sg.bar(); var even = full && Math.abs(sum(b) - full) < 0.01;
       X += '    <measure number="' + (i + no1) + '"' + (i === 0 && up ? ' implicit="yes"' : '') + '>\n';
       if (!i) X += '      <attributes><divisions>' + D + '</divisions><key><fifths>' + (km ? (km[2] === '#' ? +km[1] : -km[1]) : 0) + '</fifths></key>' +
         (tm ? '<time' + (tm.sym ? ' symbol="' + tm.sym + '"' : '') + '><beats>' + tm.b + '</beats><beat-type>' + tm.t + '</beat-type></time>' : '<time print-object="no"><senza-misura/></time>') +
@@ -1009,8 +1019,7 @@
         if (x.rest) s += '<rest/>';
         else {
           s += '<pitch><step>' + x.L + '</step>' + (x.a ? '<alter>' + x.a + '</alter>' : '') + '<octave>' + x.o + '</octave></pitch>';
-          var sk = x.L + x.o, cur = sk in st ? st[sk] : (ka[x.L] || 0);
-          if (cur !== x.a) { acc = '<accidental>' + ({ '0': 'natural', '1': 'sharp', '2': 'double-sharp', '-1': 'flat', '-2': 'flat-flat' })[x.a] + '</accidental>'; st[sk] = x.a; }
+          if (sg.need(x.L, x.o, x.a)) { acc = '<accidental>' + ({ '0': 'natural', '1': 'sharp', '2': 'double-sharp', '-1': 'flat', '-2': 'flat-flat' })[x.a] + '</accidental>'; }
         }
         if (!x.grace) s += '<duration>' + Math.round(x.q * D) + '</duration>';
         s += '<voice>1</voice><type>' + (x.grace ? 'eighth' : x.chant ? 'quarter' : NAME[x.base]) + '</type>' + (x.dot ? '<dot/>' : '') + acc;
@@ -1044,10 +1053,10 @@
       var draw = function () {
         var narrow = $('#wmel').clientWidth < 520, sq = readLengths(w[0], w[1]);
         if (!sq) return false;
-        window.ABCJS.renderAbc($('#wmel'), abcLengths(lineBreaks(sq, w[2], narrow), u[10], u[11]).replace(/\s*$/, '').replace(/([^:|])\s*\|?$/, '$1 |]') + '\n', { responsive: 'resize', staffwidth: narrow ? 400 : 760, paddingtop: 0, paddingbottom: 0, paddingleft: 0, paddingright: 0, add_classes: true });
+        window.ABCJS.renderAbc($('#wmel'), abcLengths(lineBreaks(sq, w[2], narrow), u[10], u[11], no).replace(/\s*$/, '').replace(/([^:|])\s*\|?$/, '$1 |]') + '\n', { responsive: 'resize', staffwidth: narrow ? 400 : 760, paddingtop: 0, paddingbottom: 0, paddingleft: 0, paddingright: 0, add_classes: true });
         return true;
       };
-      el.innerHTML = '<h2 style="margin-bottom:var(--s2)">Whole melody</h2><div class="incipit"><div id="wmel"></div><p class="incipit-cap"><b>Read by program, not checked note by note.</b> The opening and the final note are checked; in between, a note may be wrong' + (u[16] ? ': compare the <a href="' + esc(u[16]) + '" rel="noopener">scan</a>' : '') + '. Slurs, fermatas and small ornaments are left out. <button type="button" class="linkish" id="wmxl">Download as MusicXML</button></p></div>';
+      el.innerHTML = '<h2 style="margin-bottom:var(--s2)">Whole melody</h2><div class="incipit"><div id="wmel"></div><p class="incipit-cap"><b>Read by program, not checked note by note.</b> The opening and the final note are checked; in between, a note may be wrong' + (u[16] ? ': compare the <a href="' + esc(u[16]) + '" rel="noopener">scan</a>' : '') + '. Slurs, fermatas and small ornaments are left out. Sharps, flats and naturals stand as Zahn prints them: each counts for its own note and for the same note repeated right after it. <button type="button" class="linkish" id="wmxl">Download as MusicXML</button></p></div>';
       try { if (!draw()) { el.innerHTML = ''; return; } } catch (e) { el.innerHTML = ''; return; }
       $('#wmxl').addEventListener('click', function () { saveText('Zahn_' + no + '.musicxml', toMusicXml(no, u, w), 'application/vnd.recordare.musicxml+xml'); });
     });
@@ -1087,6 +1096,9 @@
     var chm = chg.map(function (c) {
       return esc(c[0]) + ' (from the <a href="http://www.hymntime.com/tch/" target="_blank" rel="noopener">Cyber Hymnal</a>' + (c[1] ? ', another form' : '') + ')' + (c[2].length ? ' · ' : '') + c[2].map(function (x, i) { return '<a href="' + esc(x) + '" download title="From the Cyber Hymnal">MIDI' + (c[2].length > 1 ? ' ' + (i + 1) : '') + '</a>'; }).join(' · ');
     });
+    var zl = function (x) { return esc(x || '').replace(/Zahn (\d+[a-z]*)/, function (m, n) { return S.tunes[n] ? tuneLink(n) : m; }); };
+    var also = [], ar = /(\d+[a-z]*)(?: \(([^)]*)\))?(?:, |$)/g, am;   // found by comparing the whole melodies (2026-12-31)
+    while ((am = ar.exec(u[23] || ''))) if (S.tunes[am[1]]) also.push(am);
     var same = (u[15] || '').split(/[\s,;]+/).filter(function (x) { return S.tunes[x]; });
     var fact = function (k, v) { return v ? '<div><span class="k">' + k + '</span><span>' + v + '</span></div>' : ''; };
     var de = (S.byTune[no] || []).filter(function (l) { return (l[2] === 'own' || l[2] === 'supp') && T(l[0]) && T(l[0])[1] === 'de'; });
@@ -1100,14 +1112,16 @@
       '<div id="whole"></div>' +
       '<div class="card facts">' + fact('Text in Zahn', esc(u[5]) + (de.length ? ' · ' + de.slice(0, 2).map(function (l) { return textLink(l[0]); }).join(', ') : '')) +
       fact('Text author', esc(u[6])) + fact('Composer / attribution', esc(u[7]) + (S.pByTune[u[0]] ? (u[7] ? ' → ' : '') + S.pByTune[u[0]].map(function (p) { return '<a href="#person-' + p.slug + '">' + esc(p.name) + '</a>'; }).join('; ') : '')) + fact('First source', esc(u[8]) + (u[18] ? ' · ' + sourceLink(u[18]) + badge(BIBL[u[19]]) : '') + (u[20] ? ' · <a href="' + esc(u[20][0]) + '" rel="noopener" title="' + (/^later edition/.test(u[20][1]) ? 'No scan of the book Zahn cites is known; this is a later edition of the same piece' : 'Scan of the leaf or page Zahn cites, in a digitized copy') + '">▶ ' + (/^later edition/.test(u[20][1]) ? 'the tune in a ' : 'the page in the source (') + esc(u[20][1]) + (/^later edition/.test(u[20][1]) ? '' : ')') + '</a>' + (u[20][2] ? badge(u[20][2] === 2 ? 'p' : 'c') : '') : '')) + fact('Year', esc(u[9])) +
-      fact('Meter type', esc(u[3])) + fact('Time', esc(u[11])) + fact('Same melody as', same.map(tuneLink).join(', ')) +
+      fact('Meter type', esc(u[3])) + fact('Time', esc(u[11])) + fact('Same melody as (Zahn)', same.map(tuneLink).join(', ')) +
+      fact('Composer, from the same melody', S.pFrom[no] ? zl(u[24]).replace(esc(S.pFrom[no].name), '<a href="#person-' + S.pFrom[no].slug + '">' + esc(S.pFrom[no].name) + '</a>') : zl(u[24])) + fact('Older source of the melody', zl(u[25])) +
+      fact('Same melody also under', also.map(function (x) { return tuneLink(x[1]) + (x[2] ? ' <span class="muted">(' + esc(x[2]) + ')</span>' : ''); }).join(', ')) +
       fact('Duplicate of', esc(u[17] ? 'master row ' + u[17] : '')) + '</div>' +
       '<div id="tune-life"></div>' + settingsHtml(no, u) + nordicNamesForTune(no) +
       '<div class="section"><h2>Listen / scores</h2>' + (listen.length ? '<p class="muted">Settings of this tune or text on hymnary.org. A setting may follow a different variant than Zahn ' + esc(no) + '.</p><ul class="plain">' +
         listen.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : chm.length ? '' : '<p class="muted">No hymnary.org tune is matched to this Zahn number yet. The scan above shows the full melody.</p>') + (chm.length ? '<ul class="plain">' + chm.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
       '</div><div class="section"><h2>Texts sung to this tune <span class="count">' + ls.length + ' links</span></h2>' + (textsHtml || '<p class="muted">No text is linked to this tune.</p>') + '</div></div>' +
       '<div class="section scholar-only"><h2>Source record</h2><div class="record-src" id="rec"></div></div>');
-    if (u[12]) drawIncipit($('#inc'), u[12], u[10], false, u[21], u[11]);
+    if (u[12]) drawIncipit($('#inc'), u[12], u[10], false, u[21], u[11], no);
     if ($('#mxl')) $('#mxl').addEventListener('click', function () { saveText('Zahn_' + no + '_opening.musicxml', toMusicXml(no, u), 'application/vnd.recordare.musicxml+xml'); });
     wholeMelody(no, u, $('#whole'));
     if (window.TTCharts) window.TTCharts.tuneLife(no, $('#tune-life'));
@@ -1240,6 +1254,7 @@
     S.current = { kind: 'person', id: slug, label: p.name };
     var texts = p.t.filter(T).sort(function (a, b) { var A = T(a), B = T(b); return (LORDER.indexOf(A[1]) - LORDER.indexOf(B[1])) || natcmp(A[2], B[2]); });
     var tunes = p.m.slice().sort(natcmp);
+    var more = (p.d || []).filter(function (x) { return S.tunes[x[0]]; }).sort(function (a, b) { return natcmp(a[0], b[0]); });   // 2026-12-31
     view('<div class="crumbs"><a href="#people-' + p.letter + '">Authors</a><span>›</span></div><h1>' + esc(p.name) + '</h1>' +
       (p.born || p.died ? '<p class="lede">' + esc((p.born || '?') + '–' + (p.died || '?')) + (p.role ? ' · ' + esc(p.role) : '') + '</p>' : '') +
       (p.variants && p.variants.length ? '<p class="variants">Also printed as: ' + p.variants.map(esc).join(' · ') + '</p>' : '') +
@@ -1247,7 +1262,9 @@
       '<div class="two"><div class="section"><h2>Texts <span class="count">' + texts.length + '</span></h2>' +
       (texts.length ? '<ul class="rows">' + texts.map(textRow).join('') + '</ul>' : '<p class="muted">None.</p>') + '</div>' +
       '<div class="section"><h2>Tunes (as composer or source) <span class="count">' + tunes.length + '</span></h2>' +
-      (tunes.length ? '<ul class="rows">' + tunes.map(tuneRow).join('') + '</ul>' : '<p class="muted">None.</p>') + '</div></div>');
+      (tunes.length ? '<ul class="rows">' + tunes.map(tuneRow).join('') + '</ul>' : '<p class="muted">None.</p>') +
+      (more.length ? '<h3>From the same melody <span class="count">' + more.length + '</span></h3><p class="muted">Zahn names ' + esc(p.name) + ' for this melody under another number, not under this one. The match was found by comparing the melodies.</p><ul class="rows">' +
+        more.map(function (x) { return tuneRow(x[0]).replace(/<\/div><\/li>$/, '</div><div class="sub">same melody as ' + tuneLink(x[1]) + badge(x[2]) + '</div></li>'); }).join('') + '</ul>' : '') + '</div></div>');
   }
 
   // hymnals
@@ -1432,7 +1449,7 @@
             '<div class="sub mini" id="mi' + i + '"></div></li>';
         }).join('') + '</ul>' + (r.length > lim ? '<p class="muted">First ' + lim + ' shown. Add a note to narrow the search.</p>' : '')
           : '<p class="muted">No Zahn tune opens with these steps. Try “Up/down only”, or “Anywhere in the opening”.</p>') + '</div>';
-      r.slice(0, lim).forEach(function (x, i) { var u = S.tunes[x[0]]; if (u[12]) drawIncipit($('#mi' + i), u[12], u[10], true, u[21], u[11]); });
+      r.slice(0, lim).forEach(function (x, i) { var u = S.tunes[x[0]]; if (u[12]) drawIncipit($('#mi' + i), u[12], u[10], true, u[21], u[11], x[0]); });
     }
     $('#keys', v).addEventListener('click', function (e) {
       var b = e.target.closest('button[data-m]');

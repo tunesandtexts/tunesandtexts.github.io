@@ -313,7 +313,7 @@ for r in rd('zahn_tunes.csv'):
                   clean(r.get('Text incipit (corrected)')) or clean(r['Text incipit']), author, comp, src, yr, clean(r['Key signature']),
                   clean(r['Time signature']), clean(r['Melodic incipit']), clean(r['Confidence']),
                   clean(r['Intervals (semitones)']), clean(r['Same melody as (Zahn)']), scan,
-                  clean(r['Duplicate of row']), clean(r['Bibl. no.']), clean(r['Bibl. link']), TSP.get(r['Zahn no.'], ''), clean(r.get('Opening: note lengths')), {'h': '', 'm': 'medium'}.get(clean(r.get('Lengths: confidence'))[:1], '')])   # 20: scan of the cited page (2026-12-17); 21, 22: note lengths of the opening and how sure (2026-12-28)   # 18, 19: Zahn vol. 6 source no. and how it was tied (2026-12-16)
+                  clean(r['Duplicate of row']), clean(r['Bibl. no.']), clean(r['Bibl. link']), TSP.get(r['Zahn no.'], ''), clean(r.get('Opening: note lengths')), {'h': '', 'm': 'medium'}.get(clean(r.get('Lengths: confidence'))[:1], ''), clean(r.get('Same melody as (whole melodies compared, 2026-12-31)')), clean(r.get('Composer from the same melody under another number (2026-12-31)')), clean(r.get('Older source under another number (2026-12-31)'))])   # 20: scan of the cited page (2026-12-17); 21, 22: note lengths of the opening and how sure (2026-12-28); 23: same melody under another number, 24: its composer, 25: its older source (2026-12-31)   # 18, 19: Zahn vol. 6 source no. and how it was tied (2026-12-16)
     tune_ids.add(no)
     add_detail(no, 'Zahn tune (zahn_tunes.csv)', row_fields(r))
 
@@ -324,21 +324,27 @@ def tune_nos(s):
 
 # ---------------------------------------------------------------- links
 links = []
-seen = set()
+seen = {}
 ev = []
 evi = {}
 
 
 def link(tid, no, rel, b, e=''):
     key = (tid, no, rel)
-    if key in seen or tid not in texts:
+    if tid not in texts:
         return
-    seen.add(key)
+    old = seen.get(key)
+    if old is not None and not ('x' not in (b, old[3]) and 'pc'.find(b) < 'pc'.find(old[3]) if b else old[3] in ('p', 'c')):
+        return
     e = clean(e)[:300]
     if e not in evi:
         evi[e] = len(ev)
         ev.append(e)
-    links.append([tid, no, rel, b, evi[e]])
+    if old is not None:   # 2026-12-31: the same link twice: the surer one is shown
+        old[3:] = [b, evi[e]]
+        return
+    seen[key] = [tid, no, rel, b, evi[e]]
+    links.append(seen[key])
 
 
 for r in rd('zahn_text_tune_links.csv'):
@@ -530,6 +536,9 @@ print(f'people joined by hand: {_n_same}; addresses not found: {_same_missing}')
 import people_full                      # 2026-12-28: shortened names of German writers written out
 plist, _n_full, _n_join, _full_missing = people_full.apply(plist, slug)
 print(f'names in full: {_n_full}; entries joined: {_n_join}; addresses not found: {_full_missing}')
+import people_tunes                     # 2026-12-31: composers' tunes: credits the program could not read, and tunes from the same melody under another number
+_nh, _nd, _tm = people_tunes.apply(plist, tunes)
+print(f"composers' pages: {_nh} tunes added by hand, {_nd} from the same melody; no page for: {_tm}")
 plist.sort(key=lambda p: slug(p['sort']))
 with open(os.path.join(OUT, '..', 'build', 'people_rejected.tsv') if os.path.isdir(os.path.join(OUT, '..', 'build')) else os.devnull, 'w', encoding='utf-8') as f:
     f.write('credit as printed\tcount\n' + ''.join(f'{k}\t{v}\n' for k, v in rejected_credits.most_common()))

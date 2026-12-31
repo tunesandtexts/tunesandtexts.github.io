@@ -55,6 +55,10 @@ for u in tunes:
            'time': u[11] or None, 'opening_notes': u[12] or None, 'opening_notes_confidence': u[13] or None, 'scan': u[16] or None,
            'source_no': (u[18] if len(u) > 18 and u[18] else None), 'texts': [{'id': l[0], 'relation': REL.get(l[2], l[2]), 'link': BADGE.get(l[3], l[3])} for l in byTune.get(no, []) if l[3] != 'x'],
            'nordic_names': [{'name': x[0], 'source': x[1], 'status': x[2]} for x in nordic['z'].get(no, [])]}
+    sm = [{'zahn': m[0], 'how': m[1] or 'the same notes', 'url': f'{SITE}api/tune/{safe(m[0])}.json'} for m in re.findall(r'(\d+[a-z]*)(?: \(([^)]*)\))?(?:, |$)', u[23] if len(u) > 23 else '')]
+    if sm: rec['same_melody'] = sm   # 2026-12-31
+    if len(u) > 24 and u[24]: rec['composer_from_same_melody'] = u[24]
+    if len(u) > 25 and u[25]: rec['older_source_from_same_melody'] = u[25]
     w(f'tune/{safe(no)}.json', rec)
 for n in nordic['t']:
     w(f'nordic/{n[0]}.json', {'id': n[0], 'url': f'{SITE}#ntune-{n[0]}', 'name': n[1], 'other_names': n[2], 'tradition': n[3], 'earliest_source': n[4] or None,

@@ -1,28 +1,28 @@
 # Tunes and Texts: Lutheran Hymns in German, Scandinavian and English
 
-Release 1.1, 2026-12-26, with later additions (data updated 2026-12-29). DOI: [10.5281/zenodo.25663174](https://doi.org/10.5281/zenodo.25663174) (it always opens the newest release; every release also has its own DOI there). Compiled by John Hutchins.
+Release 1.1, 2026-12-26, with later additions (data updated 2026-12-31). DOI: [10.5281/zenodo.25663174](https://doi.org/10.5281/zenodo.25663174) (it always opens the newest release; every release also has its own DOI there). Compiled by John Hutchins.
 
-Built 2026-12-29 from the working database DATA v290, Zahn master v36 and Zahn texts and links v34. Links marked *probable* or *check* may still change in later releases; the changes are listed in `CHANGELOG.md`.
+Built 2026-12-31 from the working database DATA v298, Zahn master v39 and Zahn texts and links v34. Links marked *probable* or *check* may still change in later releases; the changes are listed in `CHANGELOG.md`.
 
 ## What this is
 A linked index of Lutheran hymn **tunes** and **texts**. The question it answers: *which tune goes with this text, where does the text come from, and is there already a translation?*
 
-- **9,459 tunes**: every melody in Johannes Zahn, *Die Melodien der deutschen evangelischen Kirchenlieder* (6 vols., 1889–1893), with number, source, meter, opening notes and a link to the scan. (9,538 rows in `zahn_tunes.csv`; 79 are marked as duplicate extractions of another row.) Beside them, 681 Nordic melodies.
+- **9,459 tunes**: every melody in Johannes Zahn, *Die Melodien der deutschen evangelischen Kirchenlieder* (6 vols., 1889–1893), with number, source, meter, opening notes and a link to the scan. (9,538 rows in `zahn_tunes.csv`; 79 are marked as duplicate extractions of another row.) Beside them, 685 Nordic melodies.
 - **8,157 German texts**: 5,897 from Zahn's register and 2,260 added by this project (37 of them marked as duplicates and kept only for the record), with 11,789 text–tune links from Zahn.
 - **7,631 English texts**, 6,481 linked to the text they translate.
-- **3,206 Danish, Norwegian and Swedish texts** (Danish 1,748, Swedish 1,063, Norwegian 320, Nynorsk 75), linked to their originals, to tunes in Zahn (1,763 links), to Nordic tunes and to English translations. The hymnals of Thomissøn (1569), Kingo (1699), Pontoppidan (1740), Guldberg (1778) and Landstad (1869) are listed hymn by hymn; for Kingo, Pontoppidan and Landstad also with writer, origin and tune.
+- **3,206 Danish, Norwegian and Swedish texts** (Danish 1,748, Swedish 1,063, Norwegian 320, Nynorsk 75), linked to their originals, to tunes in Zahn (1,784 links), to Nordic tunes and to English translations. The hymnals of Thomissøn (1569), Kingo (1699), Pontoppidan (1740), Guldberg (1778) and Landstad (1869) are listed hymn by hymn; for Kingo, Pontoppidan and Landstad also with writer, origin and tune.
 - **3,226 texts in other languages**: Finnish 1,200, Icelandic 742, Greenlandic 603, Polish 321, Czech 236, Lithuanian 62, Slovak 58, Spanish 3, Faroese 1.
 
 **No hymn texts are included**: only first lines, authors, translators and sources, as in Julian's *Dictionary of Hymnology*.
 
 ## Scope
-The index is meant for **Lutheran hymns written up to 1900**, with the same cut-off for every language: the German hymns with Zahn's melodies, their translations, and the hymns first written in Danish, Norwegian, Swedish, Finnish, Icelandic and the other languages of the Lutheran north and east. A few later texts stay where a hymnal of the period prints them or they carry an older tune; folk melodies come in only with a trustworthy source. Beside Zahn's melodies stands the Nordic tune index (681 melodies of the Nordic traditions that are not in Zahn, `data/core/nordic_tunes.csv`).
+The index is meant for **Lutheran hymns written up to 1900**, with the same cut-off for every language: the German hymns with Zahn's melodies, their translations, and the hymns first written in Danish, Norwegian, Swedish, Finnish, Icelandic and the other languages of the Lutheran north and east. A few later texts stay where a hymnal of the period prints them or they carry an older tune; folk melodies come in only with a trustworthy source. Beside Zahn's melodies stands the Nordic tune index (685 melodies of the Nordic traditions that are not in Zahn, `data/core/nordic_tunes.csv`).
 
 Originals first written in a Nordic or other non-German language (rows whose relation is '… original', including those marked only probable), by the year the data give for the text (a text with no year but found in a hymnal printed before 1900 counts as up to 1900):
 
 | Language of the original | Up to 1900 | After 1900 | No date |
 |---|---|---|---|
-| Danish | 981 | 8 | 0 |
+| Danish | 983 | 8 | 0 |
 | Swedish | 569 | 11 | 0 |
 | Icelandic | 472 | 0 | 0 |
 | Finnish | 210 | 0 | 0 |
@@ -46,7 +46,7 @@ Evidence tags for links taken from Julian: **PR** printed page (certain), **SC/J
 - **QC #2** (2026-11-14 to 11-19): seeded random samples in 16 batches, one per way the data were made. A batch passed at no more than 1 serious error in 60 or more rows; every error found was fixed and looked for wherever else it could occur.
 - **QC #3** (2026-11-20): an automated check of every row, a full read of the latest changes, and a 500-row random sample with 1 serious error, so the serious-error rate is at most about 1 % at 95 % confidence. That error and 25 mislabelled rows found by the sweep were fixed.
 - **Last additions** (DATA v89): Finnish melodies re-read from the hymnal's printed music and Czech links checked against the Evangelický zpěvník 2021; 2 serious errors found and fixed in DATA v90.
-- **Since 2026-12-08** (DATA v99–v290): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
+- **Since 2026-12-08** (DATA v99–v298): each batch of additions was checked when it was made, against the source and by a script that looks for links to missing or duplicate texts; matches marked *check* were read again, and the compiler decided the open questions. See `CHANGELOG.md`.
 - **QC #4** (2026-12-26, DATA v265, before release 1.0): a random sample of 288 links of every kind, read one by one. Translation links: 202 read, 2 wrong (none of the 92 without a label, 2 of the 110 marked probable). Tune links: 45 read, English links to Danish and Norwegian hymns: 25, links to a scanned page: 16 opened; none wrong. At 95 % confidence at most about 2.5 % of all links are wrong. The writers of 1,501 German hymns were compared with hymnary.org; the differences that a second source confirmed are corrected in DATA v266.
 
 **Not checked, and known to be weaker:**
@@ -88,19 +88,19 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/core/en_texts.csv` | 7,631 | EN Texts |
 | `data/core/en_tune_links.csv` | 4,214 | EN-Tune links |
 | `data/core/scandinavian_texts.csv` | 3,206 | Scandinavian texts |
-| `data/core/scandinavian_tune_links.csv` | 1,850 | Scandinavian–Tune links |
+| `data/core/scandinavian_tune_links.csv` | 1,884 | Scandinavian–Tune links |
 | `data/core/scandinavian_english_links.csv` | 383 | Scandinavian–English links |
 | `data/core/de_texts_added.csv` | 2,260 | New DE texts |
 | `data/core/becker_psalter_schuetz.csv` | 159 | Becker Psalter (Schütz) |
 | `data/core/translators.csv` | 29 | Translators |
 | `data/core/hymnal_appearances.csv` | 8,402 | Hymnal appearances |
-| `data/core/scandinavian_appearances.csv` | 3,830 | Scandinavian appearances |
+| `data/core/scandinavian_appearances.csv` | 3,831 | Scandinavian appearances |
 | `data/core/other_language_texts.csv` | 3,226 | Other-language texts |
 | `data/core/other_language_tune_links.csv` | 1,110 | Other-language–Tune links |
 | `data/core/other_language_appearances.csv` | 2,107 | Other-language appearances |
 | `data/core/tune_names_to_zahn.csv` | 1,881 | Tune names → Zahn |
 | `data/core/tune_evidence.csv` | 531 | Tune evidence |
-| `data/sources/breitendich_1764_melodies.csv` | 194 | Breitendich 1764 melodies |
+| `data/sources/breitendich_1764_melodies.csv` | 195 | Breitendich 1764 melodies |
 | `data/sources/breitendich_cross_references.csv` | 280 | Breitendich cross-references |
 | `data/sources/foltmar_1785_melodies.csv` | 93 | Foltmar 1785 melodies |
 | `data/sources/foltmar_1785_register.csv` | 301 | Foltmar 1785 register |
@@ -135,7 +135,7 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/sources/tucher_1848_melodies.csv` | 471 | Tucher 1848 melodies |
 | `data/sources/schrader_1731_register.csv` | 1,158 | Schrader 1731 register |
 | `data/sources/koenig_1738_melodies.csv` | 723 | König 1738 melodies |
-| `data/sources/pontoppidan_1740_hymns.csv` | 549 | Pontoppidan 1740 hymns |
+| `data/sources/pontoppidan_1740_hymns.csv` | 550 | Pontoppidan 1740 hymns |
 | `data/sources/guldberg_1778_hymns.csv` | 438 | Guldberg 1778 hymns |
 | `data/sources/kingo_1699_hymns.csv` | 303 | Kingo 1699 hymns |
 | `data/sources/landstad_1869_hymns.csv` | 634 | Landstad 1869 hymns |
@@ -151,8 +151,8 @@ All files are UTF-8 CSV. A column ending in **URL** holds the link that the spre
 | `data/core/zahn_tunes.csv` | 9,538 | Sheet1 |
 | `data/core/zahn_texts.csv` | 5,897 | Texts |
 | `data/core/zahn_text_tune_links.csv` | 11,789 | Text-Tune |
-| `data/core/nordic_tunes.csv` | 681 | Tunes |
-| `data/core/nordic_names_for_zahn_tunes.csv` | 431 | Nordic names for Zahn tunes |
+| `data/core/nordic_tunes.csv` | 685 | Tunes |
+| `data/core/nordic_names_for_zahn_tunes.csv` | 445 | Nordic names for Zahn tunes |
 | `data/core/zahn_sources.csv` | 1,585 | (CSV) |
 | `data/core/zahn_source_scans.csv` | 575 | (CSV) |
 | `data/core/zahn_tune_source_pages.csv` | 4,785 | (CSV) |
